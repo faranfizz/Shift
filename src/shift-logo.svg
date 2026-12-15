@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="260" height="72" viewBox="0 0 260 72"><rect width="260" height="72" fill="none"/><text x="2" y="53" fill="#eef2ed" font-family="Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="-4">SHIFT</text><circle cx="181" cy="48" r="4" fill="#c9ed70"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 552 120" fill="none" role="img" aria-label="SHIFT">
+  <rect x="28" y="16" width="84" height="24" rx="12" fill="#FFFFFF" />
+  <rect x="0" y="48" width="112" height="24" rx="12" fill="#FFFFFF" />
+  <rect x="28" y="80" width="84" height="24" rx="12" fill="#FFFFFF" />
+  <path d="M 124 30 Q 124 26 128 26 H 134 C 164 26 184 48 184 78 V 90 C 184 98 178 104 170 104 H 128 Q 124 104 124 100 Z" fill="#00E676" />
+  <g stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 268 37 C 263 28 254 26 245 26 C 231 26 223 33 223 43 C 223 53 231 57 246 60 C 262 63 271 68 271 78 C 271 88 261 94 246 94 C 235 94 226 90 222 83" />
+    <path d="M 300 26 V 94 M 350 26 V 94 M 300 60 H 350" />
+    <path d="M 408 94 V 26 H 454 M 408 60 H 446" />
+    <path d="M 483 26 H 535 M 509 26 V 94" />
+  </g>
+  <path d="M 372.5 26 A 6.5 6.5 0 0 1 385.5 26 V 38 H 372.5 Z" fill="#00E676" />
+  <path d="M 372.5 45 H 385.5 V 94 A 6.5 6.5 0 0 1 372.5 94 Z" fill="#FFFFFF" />
+</svg>
