@@ -130,6 +130,18 @@ footer{padding:55px 0 25px;background:#060807}.footerTop{display:flex;justify-co
 @media(max-width:1000px){.capabilities{gap:26px 22px}}
 @media(max-width:680px){.drop{padding:18px;border-radius:14px}.dropMain{align-items:flex-start}.uploadControls{padding-left:59px}.capabilities{gap:25px 16px}.cap p{font-size:13px}.heroAction{padding:14px 18px}}
 @media(prefers-reduced-motion:reduce){.capabilities.reveal-enabled .cap{opacity:1;transform:none;transition:none}.heroAction,.filePick,.drop{transition:none}}
+
+/* Capability section layout correction */
+.intro .wrap{display:block}
+.introHead{display:grid;grid-template-columns:1fr .72fr;gap:8vw;align-items:end}
+.introHead h2{max-width:600px}
+.introHead>p{max-width:560px}
+.capabilities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin:62px 0 0}
+.cap{min-width:0;padding:0}
+.cap h3{font-size:18px;line-height:1.3;margin:0 0 12px}
+.cap p{max-width:290px;font-size:14px;line-height:1.75}
+@media(max-width:900px){.capabilities{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}}
+@media(max-width:680px){.introHead{grid-template-columns:1fr;gap:20px}.capabilities{grid-template-columns:1fr;gap:25px;margin-top:38px}.cap p{max-width:520px}}
 </style></head><body>
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
 <section class="hero"><div class="heroInner"><div class="heroCopy"><h1>Your entire logistics, finally on the same page.</h1><p>Turn your messy supply chain data into a clean visual screen with live data tracking and AI intelligence.</p><a class="heroAction" href="#upload">Try SHIFT <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></section>
