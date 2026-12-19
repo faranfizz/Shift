@@ -326,7 +326,7 @@ function render(){
 }
 function showShipment(ref){
  const r=cleaned.find(x=>String(x.reference||"")===String(ref||""));if(!r)return;
- const stage=stageOf(r),fields=[["Lifecycle stage",stageName(stage)],["Carrier",r.carrier],["Mode",r.mode],["Supplied status",r.status],["Supplied ETA",r.eta],["Freight cost",r.cost],["Container / tracking reference",r.container||r.tracking||r.trackingNumber],["Vessel / service",r.vessel||r.service],["Source row",r.sourceRow]];
+ const stage=stageOf(r),fields=[["Lifecycle stage",stageName(stage)],["Carrier",r.carrier],["Mode",r.mode],["Supplied status",r.status],["Planned departure",r.plannedDeparture],["Actual departure",r.actualDeparture],["Actual delivery",r.actualDelivery],["Supplied ETA",r.eta],["Freight cost",r.cost],["Container / tracking reference",r.container||r.tracking||r.trackingNumber],["Vessel / service",r.vessel||r.service],["Source row",r.sourceRow]];
  document.getElementById("detailReference").textContent=r.reference||"Shipment";
  document.getElementById("detailRoute").textContent=(r.origin||"Origin not supplied")+" → "+(r.destination||"Destination not supplied");
  document.getElementById("detailMeta").innerHTML=fields.filter(x=>x[1]!=null&&x[1]!=="").map(x=>"<div class='detailField'><span>"+esc(x[0])+"</span><strong>"+esc(x[1])+"</strong></div>").join("")+"<div class='detailField'><span>Data quality</span><strong>"+esc((r.issues||[]).join(" · ")||"No detected issues")+"</strong></div>";
