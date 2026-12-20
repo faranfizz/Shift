@@ -638,7 +638,7 @@ function setupIntelligence(){
  async function searchWeather(){
   const place=query.value.trim();if(!place){results.innerHTML="<p class='quiet'>Enter a port, city or coastal location to check its weather.</p>";return;}
   results.innerHTML="<p class='quiet'>Loading current conditions and short-range forecast…</p>";
-  const places=place.split(/\\s+(?:to|→)\\s+/i).map(x=>x.trim()).filter(Boolean).slice(0,2);
+  const places=place.split(/\s+(?:to|→)\s+/i).map(x=>x.trim()).filter(Boolean).slice(0,2);
   try{
    const reports=await Promise.all(places.map(async name=>{
     const geo=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)+"&count=1&language=en&format=json");
