@@ -208,6 +208,22 @@ footer{padding:55px 0 25px;background:#060807}.footerTop{display:flex;justify-co
 @media(max-width:680px){.workspace{padding:42px 0 65px}.workspaceHead{align-items:flex-start;flex-direction:column;gap:18px}.workspaceNav{gap:22px;margin-bottom:27px}.overviewLead{grid-template-columns:1fr;gap:16px;padding-bottom:24px}.overviewLead h3{font-size:30px}.overviewColumns{grid-template-columns:1fr;gap:27px}.overviewBlock:first-child{grid-column:auto}.lifecycleLegend{gap:12px 18px}.viewIntro{align-items:flex-start;flex-direction:column;gap:12px}.shipmentRow,.listHead{grid-template-columns:1fr 1.3fr .8fr;gap:9px}.shipmentRow>*:nth-child(3),.listHead>*:nth-child(3){display:none}.shipmentRow .shipDate{grid-column:2}.shipmentRow .shipState{grid-column:3;grid-row:1}.detailMeta{grid-template-columns:1fr 1fr}.dataSummary{gap:10px 18px}}
 
 body.workspace-page .hero,body.workspace-page .intro,body.workspace-page .uploadSection,body.workspace-page .intelligence,body.workspace-page .docs,body.workspace-page footer{display:none!important}body.workspace-page .workspace{display:block;padding-top:38px}body.workspace-page header{border-bottom:1px solid var(--line)}
+
+/* White operational workspace */
+body.workspace-page{--bg:#f7f8f5;--ink:#20251f;--muted:#737b72;--line:#e3e6df;--display:Arial,sans-serif;--body:Arial,sans-serif;--mono:Arial,sans-serif;background:#f7f8f5;color:#20251f;color-scheme:light}
+body.workspace-page html{background:#f7f8f5}body.workspace-page header{position:relative;height:72px;padding:0 max(5vw,24px);background:#fff;border-bottom:1px solid #e7e9e3;backdrop-filter:none}body.workspace-page .brandLogo{filter:brightness(.15) sepia(.15)}
+body.workspace-page .workspace{background:#f7f8f5;color:#20251f;padding:38px 0 90px}body.workspace-page .wrap{width:min(1240px,calc(100% - 9vw))}
+body.workspace-page .workspaceHead{align-items:center;margin-bottom:35px}body.workspace-page .workspaceHead h2{font:700 27px/1.1 Arial,sans-serif;letter-spacing:-.045em;margin:8px 0 5px;color:#20251f}body.workspace-page .workspaceHead .eyebrow{color:#858d81;font:600 10px Arial,sans-serif;letter-spacing:.12em}body.workspace-page .workspaceHead p{font:12px Arial,sans-serif;color:#7a8178}
+body.workspace-page .workActions{gap:18px}body.workspace-page .textBtn{color:#444c42;border-color:#c9cec5;font-size:12px}body.workspace-page .textBtn.accent{background:#202a22;color:white;border:1px solid #202a22;padding:10px 15px}
+body.workspace-page .workspaceNav{gap:27px;border-bottom:1px solid #dfe3db;margin-bottom:34px}body.workspace-page .workspaceNavBtn{color:#737b72;font:13px Arial,sans-serif;padding:13px 0 15px}body.workspace-page .workspaceNavBtn.active{color:#20251f;border-color:#344b37;font-weight:700}
+body.workspace-page .morningSummary{padding:8px 0 28px;max-width:900px}.greeting{font:600 15px Arial,sans-serif;color:#737b72;margin-bottom:12px}.morningSummary h3{font:700 clamp(27px,3.1vw,39px)/1.22 Arial,sans-serif;letter-spacing:-.055em;color:#20251f;margin:0;max-width:850px}.morningSummary p{font:13px/1.7 Arial,sans-serif;color:#737b72;margin:12px 0 0;max-width:680px}
+body.workspace-page .overviewVisual{background:#fff;border:1px solid #e5e8e1;padding:22px 25px 20px;margin:4px 0 34px}.visualTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.visualTop strong{font:700 15px Arial,sans-serif;color:#272e27}.visualTop span{font:12px Arial,sans-serif;color:#7d857b}.visualTrack{height:13px;display:flex;gap:3px;background:#eef0eb;overflow:hidden}.visualTrack span{height:100%;width:0;transition:width .25s}.visualTrack #planningSegment{background:#9eae83}.visualTrack #activeSegment{background:#718da0}.visualTrack #deliveredSegment{background:#9aab9b}.visualTrack #unknownSegment{background:#d5d8d1}.visualLegend{display:flex;gap:38px;flex-wrap:wrap;margin-top:18px}.visualLegend>div{display:grid;grid-template-columns:9px auto;column-gap:8px;align-items:center}.visualLegend i{grid-row:span 2;width:8px;height:8px;border-radius:50%}.visualLegend strong{font:700 16px Arial,sans-serif;color:#242b24}.visualLegend span{font:11px Arial,sans-serif;color:#7b8379;margin-top:3px}
+body.workspace-page .overviewColumns{grid-template-columns:1.1fr 1fr 1fr;gap:34px;margin-top:0}body.workspace-page .overviewBlock{background:#fff;border:1px solid #e5e8e1;padding:20px 21px;min-height:190px}body.workspace-page .blockHeading{border-bottom:1px solid #eceee9;padding-bottom:14px}body.workspace-page .blockHeading h3{font:700 14px Arial,sans-serif;color:#293029}body.workspace-page .blockHeading>span{font:700 12px Arial,sans-serif;color:#4d6349;background:#edf2e9;padding:4px 8px}body.workspace-page .inlineLink{font:12px Arial,sans-serif;color:#566b4e}body.workspace-page .finding,body.workspace-page .shipmentRow{color:#303830;border-color:#edf0eb}body.workspace-page .finding strong,body.workspace-page .shipRef{color:#273027}body.workspace-page .finding small,body.workspace-page .findingWhy,body.workspace-page .shipRoute,body.workspace-page .shipCarrier,body.workspace-page .shipDate{color:#737b72}body.workspace-page .quiet{font:12px/1.6 Arial,sans-serif;color:#858c82}
+body.workspace-page .viewIntro h3{font:700 30px Arial,sans-serif;letter-spacing:-.05em;color:#20251f}body.workspace-page .viewIntro p{font:13px/1.6 Arial,sans-serif;color:#737b72}body.workspace-page .viewCount{font:12px Arial,sans-serif;color:#687266}body.workspace-page .listHead{color:#858c82;border-color:#e2e6df}body.workspace-page .shipmentList{border-color:#e2e6df}body.workspace-page .shipmentRow:hover{background:#eef1eb}body.workspace-page .shipState{color:#536d4b}body.workspace-page .shipmentDetail{background:#fff;color:#20251f;border:1px solid #e2e6df}body.workspace-page .detailField span{color:#7b8379}body.workspace-page .detailField strong{color:#293029}
+body.workspace-page .dataSummary,body.workspace-page .tabs,body.workspace-page .tableScroll{color:#20251f;border-color:#e2e6df}body.workspace-page th{color:#737b72;border-color:#e2e6df}body.workspace-page td{color:#343c34;border-color:#edf0eb}body.workspace-page .tab{color:#737b72}body.workspace-page .tab.active{color:#293b2b;border-color:#536d4b}body.workspace-page .publicResearch{border-color:#e2e6df;color:#394238}body.workspace-page .publicResearch p{color:#737b72}
+body.workspace-page .moduleIntro{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding:28px 0;border-top:1px solid #e1e5dd;border-bottom:1px solid #e1e5dd}.moduleIntro>div:first-child{max-width:650px}.moduleIntro strong{font:700 21px Arial,sans-serif;letter-spacing:-.035em;color:#273027}.moduleIntro p{font:13px/1.8 Arial,sans-serif;color:#737b72;margin:12px 0 0}.moduleStatus{font:12px Arial,sans-serif;color:#777f75;display:flex;align-items:center;gap:9px;max-width:260px}.statusDot{width:7px;height:7px;border-radius:50%;background:#c4a46d;flex:none}
+body.workspace-page .toast{background:#263629;color:#fff;border-radius:3px;font:12px Arial,sans-serif}
+@media(max-width:760px){body.workspace-page .wrap{width:calc(100% - 36px)}body.workspace-page .workspaceHead{align-items:flex-start;flex-direction:column;gap:15px}body.workspace-page .workspaceNav{gap:22px}.morningSummary h3{font-size:28px}.visualLegend{gap:17px 25px}body.workspace-page .overviewColumns{grid-template-columns:1fr;gap:13px}.moduleIntro{flex-direction:column;gap:22px}}
 </style></head><body class="workspace-page">
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
 <section class="hero"><div class="heroInner"><div class="heroCopy"><h1>Your entire logistics, finally on the same page.</h1><p>Turn your messy supply chain data into a clean visual screen with live data tracking and AI intelligence.</p><a class="heroAction" href="#upload">Try SHIFT <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></section>
@@ -220,25 +236,37 @@ body.workspace-page .hero,body.workspace-page .intro,body.workspace-page .upload
 <section class="workspace" id="workspace">
   <div class="wrap">
     <div class="workspaceHead">
-      <div><span class="eyebrow">OPERATIONS WORKSPACE</span><h2>Operations</h2><p id="fileName">No shipment data loaded</p></div>
+      <div><span class="eyebrow">SHIFT WORKSPACE</span><h2>Operations</h2><p id="fileName">No shipment data loaded</p></div>
       <div class="workActions"><button class="textBtn" id="reset">Start again</button><button class="textBtn accent" id="export">Export shipment data ↗</button></div>
     </div>
     <nav class="workspaceNav" aria-label="Workspace sections">
       <button class="workspaceNavBtn active" data-view="overview">Overview</button>
       <button class="workspaceNavBtn" data-view="planning">Planning</button>
       <button class="workspaceNavBtn" data-view="tracking">Tracking</button>
+      <button class="workspaceNavBtn" data-view="intelligence">Intelligence</button>
+      <button class="workspaceNavBtn" data-view="documents">Documents</button>
       <button class="workspaceNavBtn" data-view="data">Source data</button>
     </nav>
     <div class="workspaceView active" id="view-overview">
-      <div class="overviewLead"><div><span class="eyebrow">OPERATIONAL PICTURE</span><h3 id="overviewStatement">Upload shipment data to see your operation.</h3></div><p id="overviewSource">SHIFT will separate future shipments from shipments confirmed as dispatched or in transit. Uploaded estimates are not live tracking updates.</p></div>
-      <div class="lifecycleBand" aria-label="Shipment lifecycle distribution">
-        <div class="lifecycleTrack"><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
-        <div class="lifecycleLegend"><span><i class="plannedDot"></i><b id="planningCount">0</b> Planning</span><span><i class="activeDot"></i><b id="activeCount">0</b> Active</span><span><i class="deliveredDot"></i><b id="deliveredCount">0</b> Delivered</span><span><i class="unknownDot"></i><b id="unknownCount">0</b> Unclassified</span></div>
+      <div class="morningSummary">
+        <div class="greeting" id="greeting">Good morning,</div>
+        <h3 id="overviewStatement">Your operation is ready for review.</h3>
+        <p id="overviewSource">Upload shipment data to see a clear picture of what is planned, moving and needs attention.</p>
+      </div>
+      <div class="overviewVisual">
+        <div class="visualTop"><strong>Your shipments</strong><span id="visualTotal">0 shipments</span></div>
+        <div class="visualTrack" aria-label="Shipment lifecycle distribution"><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
+        <div class="visualLegend">
+          <div><i class="plannedDot"></i><strong id="planningCount">0</strong><span>Planned</span></div>
+          <div><i class="activeDot"></i><strong id="activeCount">0</strong><span>In transit</span></div>
+          <div><i class="deliveredDot"></i><strong id="deliveredCount">0</strong><span>Delivered</span></div>
+          <div><i class="unknownDot"></i><strong id="unknownCount">0</strong><span>Unclassified</span></div>
+        </div>
       </div>
       <div class="overviewColumns">
-        <section class="overviewBlock"><div class="blockHeading"><h3>Needs attention</h3><span id="attentionCount">0</span></div><div id="attentionList" class="findingList"><p class="quiet">No shipment data loaded.</p></div></section>
-        <section class="overviewBlock"><div class="blockHeading"><h3>Next in planning</h3><button class="inlineLink" data-open-view="planning">View planning ↗</button></div><div id="overviewPlanning" class="miniList"><p class="quiet">No planned shipments yet.</p></div></section>
-        <section class="overviewBlock"><div class="blockHeading"><h3>Currently moving</h3><button class="inlineLink" data-open-view="tracking">View tracking ↗</button></div><div id="overviewTracking" class="miniList"><p class="quiet">No active shipments yet.</p></div></section>
+        <section class="overviewBlock attentionBlock"><div class="blockHeading"><h3>Needs attention</h3><span id="attentionCount">0</span></div><div id="attentionList" class="findingList"><p class="quiet">No shipment data loaded.</p></div></section>
+        <section class="overviewBlock"><div class="blockHeading"><h3>Coming up</h3><button class="inlineLink" data-open-view="planning">All planning →</button></div><div id="overviewPlanning" class="miniList"><p class="quiet">No planned shipments yet.</p></div></section>
+        <section class="overviewBlock"><div class="blockHeading"><h3>On the move</h3><button class="inlineLink" data-open-view="tracking">All tracking →</button></div><div id="overviewTracking" class="miniList"><p class="quiet">No active shipments yet.</p></div></section>
       </div>
     </div>
     <div class="workspaceView" id="view-planning">
@@ -248,6 +276,14 @@ body.workspace-page .hero,body.workspace-page .intro,body.workspace-page .upload
     <div class="workspaceView" id="view-tracking">
       <div class="viewIntro"><div><span class="eyebrow">AFTER DISPATCH</span><h3>Tracking</h3><p>Shipments with a supplied status confirming dispatch or movement. Live carrier events are not connected yet.</p></div><span class="viewCount" id="trackingViewCount">0 shipments</span></div>
       <div id="trackingList" class="shipmentList"><p class="quiet">No confirmed active shipments.</p></div>
+    </div>
+    <div class="workspaceView" id="view-intelligence">
+      <div class="viewIntro"><div><span class="eyebrow">CONNECTED CONTEXT</span><h3>Intelligence</h3><p>Understand what is changing around your actual shipment routes.</p></div><span class="viewCount">Planned capability</span></div>
+      <div class="moduleIntro"><div><strong>From public signal to shipment impact.</strong><p>Port conditions, route disruptions, weather and trade developments will be matched against your shipment lanes. Each finding will show its source, relevance and whether the impact is confirmed or only possible.</p></div><div class="moduleStatus"><span class="statusDot"></span> External data connections not yet enabled</div></div>
+    </div>
+    <div class="workspaceView" id="view-documents">
+      <div class="viewIntro"><div><span class="eyebrow">PAPERWORK &amp; READINESS</span><h3>Documents</h3><p>Prepare shipment paperwork from the information already in your records.</p></div><span class="viewCount">Planned capability</span></div>
+      <div class="moduleIntro"><div><strong>Documents built from verified shipment data.</strong><p>Choose a shipment, select a document template and review the fields SHIFT can populate. Missing information will be flagged for you to complete before export.</p></div><div class="moduleStatus"><span class="statusDot"></span> Templates and document generation not yet enabled</div></div>
     </div>
     <div class="workspaceView" id="view-data">
       <div class="viewIntro"><div><span class="eyebrow">SOURCE &amp; VALIDATION</span><h3>Imported data</h3><p>Keep the original spreadsheet available without making it the main workspace.</p></div><span class="viewCount" id="rowCount">0 records</span></div>
@@ -314,8 +350,12 @@ function render(){
  document.getElementById("activeSegment").style.width=(active.length/total*100)+"%";
  document.getElementById("deliveredSegment").style.width=(delivered.length/total*100)+"%";
  document.getElementById("unknownSegment").style.width=(unknown.length/total*100)+"%";
- document.getElementById("overviewStatement").textContent=cleaned.length?cleaned.length+" shipments across your planning and execution pipeline.": "Upload shipment data to see your operation.";
- document.getElementById("overviewSource").textContent=cleaned.length?"Classification is based on supplied status values. Dates and ETAs remain uploaded estimates until confirmed by a carrier event.":"No shipment data has been imported yet.";
+ const now=new Date(),hour=now.getHours(),greeting=hour<12?"Good morning,":hour<17?"Good afternoon,":"Good evening,";document.getElementById("greeting").textContent=greeting;
+ const weekStart=new Date(now);weekStart.setHours(0,0,0,0);weekStart.setDate(now.getDate()-((now.getDay()+6)%7));const weekEnd=new Date(weekStart);weekEnd.setDate(weekStart.getDate()+7);
+ const plannedThisWeek=planning.filter(r=>{const d=new Date(r.plannedDeparture||"");return !isNaN(d)&&d>=weekStart&&d<weekEnd}).length;
+ document.getElementById("overviewStatement").textContent=cleaned.length?active.length+" shipments in transit, "+plannedThisWeek+" planned this week, "+attention.length+" need attention.":"Upload your shipment data to see what is planned, moving and needs attention.";
+ document.getElementById("visualTotal").textContent=cleaned.length+" shipments";
+ document.getElementById("overviewSource").textContent=cleaned.length?"Here is the current picture from your uploaded records. Open any shipment for its details. Dates and ETAs are supplied values until confirmed by a carrier event.":"No shipment data has been imported yet.";
  document.getElementById("attentionCount").textContent=attention.length;
  document.getElementById("attentionList").innerHTML=attention.length?attention.slice(0,4).map(r=>findingButton(r,r.duplicate?"Duplicate reference":/delay|late|breach/i.test(String(r.status))?"Delayed status":/risk/i.test(String(r.status))?"At-risk status":"Data needs review",(r.issues||[]).join(" · ")||"Review the supplied shipment status and source details.")).join(""):"<p class='quiet'>No detected exceptions in the imported records.</p>";
  document.getElementById("overviewPlanning").innerHTML=planning.length?planning.slice(0,4).map(r=>rowButton(r,"planning")).join(""):"<p class='quiet'>No shipments currently classified as planned.</p>";
