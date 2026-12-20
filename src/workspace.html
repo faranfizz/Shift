@@ -649,7 +649,7 @@ function setupIntelligence(){
    const data=await response.json(),articles=Array.isArray(data.articles)?data.articles:[];
    if(!articles.length){results.innerHTML="<p class='quiet'>No matching reports were returned. Try a broader place name or another topic.</p>";return;}
    results.innerHTML=articles.map(a=>{
-    const date=String(a.seendate||"").replace(/^(d{4})(d{2})(d{2}).*$/,"$1-$2-$3");
+    const rawDate=String(a.seendate||"");const date=rawDate.length>=8?rawDate.slice(0,4)+"-"+rawDate.slice(4,6)+"-"+rawDate.slice(6,8):rawDate;
     const domain=a.domain||(()=>{try{return new URL(a.url).hostname.replace(/^www\./,"")}catch(e){return "External source"}})();
     return "<article class='intelResult'><a href='"+esc(a.url||"#")+"' target='_blank' rel='noopener'>"+esc(a.title||"Untitled report")+"</a><small>"+esc(domain)+" · "+esc(date||"Publication date not supplied")+"</small><span>Public report · Review source before treating as operationally confirmed</span></article>";
    }).join("");
