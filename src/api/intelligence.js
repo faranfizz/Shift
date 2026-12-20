@@ -11,7 +11,14 @@ export default async function handler(req, res) {
         const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(name) + "&count=1&language=en&format=json";
         const geoRes = await fetch(geoUrl, { signal: AbortSignal.timeout(10000) });
         if (!geoRes.ok) throw new Error("Weather location lookup failed.");
-        const found = (await geoRes.json()).results || [];
+        let found = (await geoRes.json()).results || [];
+        let fallbackName = "";
+        const portAliases = { "nhava sheva": "Navi Mumbai", "port of nhava sheva": "Navi Mumbai", "jnpt": "Navi Mumbai", "jawaharlal nehru port": "Navi Mumbai", "port of antwerp": "Antwerp", "port of rotterdam": "Rotterdam", "port of hamburg": "Hamburg", "port of singapore": "Singapore", "port of los angeles": "Los Angeles" };
+        if (!found.length && portAliases[name.toLowerCase()]) {
+          fallbackName = portAliases[name.toLowerCase()];
+          const fallbackRes = await fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(fallbackName) + "&count=1&language=en&format=json", { signal: AbortSignal.timeout(10000) });
+          if (fallbackRes.ok) found = (await fallbackRes.json()).results || [];
+        }
         if (!found.length) return { name, missing: true };
         const p = found[0];
         const forecastUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + p.latitude + "&longitude=" + p.longitude + "&current=temperature_2m,wind_speed_10m,wind_direction_10m,precipitation,weather_code&hourly=precipitation_probability,wind_gusts_10m&forecast_days=2&timezone=auto";
@@ -20,7 +27,7 @@ export default async function handler(req, res) {
         const data = await forecastRes.json(), hourly = data.hourly || {};
         const peakGust = Math.max(...(hourly.wind_gusts_10m || []).slice(0, 24).filter(Number.isFinite), 0);
         const peakRain = Math.max(...(hourly.precipitation_probability || []).slice(0, 24).filter(Number.isFinite), 0);
-        return { name: p.name + (p.country ? ", " + p.country : ""), current: data.current || {}, units: data.current_units || {}, peakGust, peakRain, source: "Open-Meteo" };
+        return { requested: name, name: p.name + (p.country ? ", " + p.country : ""), fallback: !!fallbackName, current: data.current || {}, units: data.current_units || {}, peakGust, peakRain, source: "Open-Meteo" };
       }));
       return res.status(200).json({ locations, source: "Open-Meteo" });
     }
