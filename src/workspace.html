@@ -269,6 +269,100 @@ body.workspace-page .moduleIntro{display:flex;justify-content:space-between;alig
 body.workspace-page .toast{background:#263629;color:#fff;border-radius:3px;font:12px Arial}
 @media(max-width:1050px){body.workspace-page .workspaceShell{grid-template-columns:190px minmax(0,1fr)}body.workspace-page .workspaceMain{padding:28px 25px 55px}body.workspace-page .overviewMainGrid{grid-template-columns:1fr}body.workspace-page .networkPlaceholder{height:150px}}
 @media(max-width:760px){body.workspace-page .workspaceShell{grid-template-columns:1fr}body.workspace-page .workspaceSidebar{position:relative;height:auto;padding:12px 16px;border-right:0;border-bottom:1px solid #e5e8e2}body.workspace-page .sideBrand{height:32px;margin:0 0 10px;padding:0}body.workspace-page .sideBrand img{height:29px;width:95px}body.workspace-page .sideLabel,body.workspace-page .sidebarBottom{display:none}body.workspace-page .workspaceNav{flex-direction:row;overflow-x:auto;gap:5px}body.workspace-page .workspaceNavBtn{white-space:nowrap;width:auto;padding:9px 10px;font-size:11px}body.workspace-page .workspaceMain{padding:24px 18px 45px}body.workspace-page .workspaceHead{align-items:flex-start;gap:14px;flex-direction:column}body.workspace-page .overviewMetrics{grid-template-columns:1fr 1fr}body.workspace-page .metricItem:nth-child(2){border-right:0}body.workspace-page .metricItem:nth-child(-n+2){border-bottom:1px solid #edf0eb}body.workspace-page .overviewColumns{grid-template-columns:1fr;gap:12px}body.workspace-page .moduleIntro{flex-direction:column;gap:20px}}
+
+/* SHIFT workspace refinement: editorial, data-first, no dashboard-card chrome */
+body.workspace-page{--shift-ink:#202820;--shift-muted:#727b70;--shift-rule:#d9ded6;--shift-accent:#52694b;background:#f7f8f5;color:var(--shift-ink);font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+body.workspace-page .workspaceShell{grid-template-columns:206px minmax(0,1fr)}
+body.workspace-page .workspaceSidebar{padding:30px 16px 22px;background:#f1f2ed;border-right:1px solid #dfe3db}
+body.workspace-page .sideBrand{margin-bottom:54px;padding-left:10px}
+body.workspace-page .sideBrand img{width:108px}
+body.workspace-page .workspaceNavBtn{border-radius:0;padding:11px 10px;border-left:2px solid transparent;font-size:13px}
+body.workspace-page .workspaceNavBtn.active{background:transparent;border-left-color:#52694b;color:#263526}
+body.workspace-page .sideIcon{font-size:14px}
+body.workspace-page .workspaceMain{padding:34px clamp(30px,4.5vw,76px) 80px}
+body.workspace-page .workspaceHead{border:0;padding:0 0 20px;margin-bottom:34px}
+body.workspace-page .workspaceHead .eyebrow{font-size:10px;letter-spacing:.09em;color:#788273}
+body.workspace-page .workspaceHead h2{font:600 23px/1.15 "Source Sans 3","Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}
+body.workspace-page .workspaceHead p{font-size:12px}
+body.workspace-page .textBtn{font-size:12px}
+body.workspace-page .textBtn.accent{background:#52694b;border-color:#52694b;border-radius:0;padding:9px 13px}
+body.workspace-page .morningSummary{max-width:1040px;padding:0 0 31px}
+body.workspace-page .greeting{font:400 15px Georgia,serif;color:#687462;margin-bottom:13px}
+body.workspace-page .morningSummary h3{font:600 clamp(34px,4vw,52px)/1.04 "Source Sans 3","Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;max-width:960px;color:#202820}
+body.workspace-page .morningSummary p{font:13px/1.65 "Source Sans 3","Helvetica Neue",Arial,sans-serif;color:#737c70;margin-top:13px}
+body.workspace-page .overviewMetrics{background:transparent;border:0;border-top:1px solid var(--shift-rule);border-bottom:1px solid var(--shift-rule);margin:0 0 38px;grid-template-columns:repeat(4,minmax(0,1fr))}
+body.workspace-page .metricItem{padding:16px 18px 17px 0;border-right:0;position:relative}
+body.workspace-page .metricItem+.metricItem{padding-left:23px;border-left:1px solid var(--shift-rule)}
+body.workspace-page .metricItem>span{font:600 9px "Source Sans 3",Arial,sans-serif;letter-spacing:.08em;color:#7a8376}
+body.workspace-page .metricItem strong{font:600 34px/1 "Source Sans 3",Arial,sans-serif;letter-spacing:-.04em;color:#263126;margin-top:9px}
+body.workspace-page .metricItem small{font:11px "Source Sans 3",Arial,sans-serif;color:#8a9287;margin-top:7px}
+body.workspace-page .overviewMainGrid{grid-template-columns:minmax(0,1.65fr) minmax(250px,.75fr);gap:0;margin-bottom:44px;align-items:start}
+body.workspace-page .networkPanel,body.workspace-page .updatesPanel{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+body.workspace-page .networkPanel{padding-right:34px}
+body.workspace-page .updatesPanel{padding:0 0 0 30px;border-left:1px solid var(--shift-rule)}
+body.workspace-page .panelTop{align-items:end;margin-bottom:22px;padding-bottom:13px;border-bottom:1px solid var(--shift-rule)}
+body.workspace-page .panelEyebrow{font:600 9px "Source Sans 3",Arial,sans-serif;letter-spacing:.09em;color:#7c8678}
+body.workspace-page .panelTop h3{font:600 21px "Source Sans 3",Arial,sans-serif;letter-spacing:-.025em;color:#273127}
+body.workspace-page .panelTop>span{font:11px "Source Sans 3",Arial,sans-serif;color:#7e887c}
+body.workspace-page .visualTrack{height:13px;gap:1px;background:#e7eae4}
+body.workspace-page .visualLegend{gap:12px 24px;margin:15px 0 26px}
+body.workspace-page .visualLegend strong{font:600 14px "Source Sans 3",Arial,sans-serif}
+body.workspace-page .visualLegend span{font:11px "Source Sans 3",Arial,sans-serif}
+body.workspace-page .lifecycleReadout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #e2e6df;padding-top:18px;gap:14px}
+body.workspace-page .lifecycleReadout>div{display:flex;flex-direction:column;gap:5px}
+body.workspace-page .lifecycleReadout span{font:600 8px "Source Sans 3",Arial,sans-serif;letter-spacing:.06em;color:#899185}
+body.workspace-page .lifecycleReadout strong{font:600 25px/1 "Source Sans 3",Arial,sans-serif;color:#2b382a}
+body.workspace-page .lifecycleReadout small{font:11px "Source Sans 3",Arial,sans-serif;color:#7b8578}
+body.workspace-page .networkFoot{display:flex;gap:12px;align-items:center;margin-top:28px;padding-top:13px;border-top:1px solid var(--shift-rule);font:10px "Source Sans 3",Arial,sans-serif;color:#899185}
+body.workspace-page .networkFoot strong{font-weight:600;color:#4b5748}
+body.workspace-page .updatesIntro{font:12px/1.6 "Source Sans 3",Arial,sans-serif;color:#7a8378;margin:0 0 12px}
+body.workspace-page .findingList .findingButton{border-radius:0;background:transparent;border:0;border-bottom:1px solid #e5e8e2;padding:13px 0}
+body.workspace-page .findingList .findingButton:hover{background:transparent}
+body.workspace-page .updateNote{margin-top:23px;padding-top:15px;border-top:1px solid var(--shift-rule)}
+body.workspace-page .updateNote p{font:11px/1.65 "Source Sans 3",Arial,sans-serif;color:#7c857a}
+body.workspace-page .overviewColumns{grid-template-columns:1fr 1fr;gap:34px;margin-top:0;padding-top:28px;border-top:1px solid var(--shift-rule)}
+body.workspace-page .overviewColumns>.overviewBlock:first-child{display:none}
+body.workspace-page .overviewBlock{padding:0;background:transparent;border:0;border-radius:0}
+body.workspace-page .blockHeading{padding-bottom:12px;border-bottom:1px solid var(--shift-rule)}
+body.workspace-page .blockHeading h3{font:600 19px "Source Sans 3",Arial,sans-serif;color:#283328}
+body.workspace-page .blockHeading .inlineLink{font:11px "Source Sans 3",Arial,sans-serif;color:#52694b}
+body.workspace-page .miniList .shipmentRow,body.workspace-page .shipmentList .shipmentRow{border-bottom:1px solid #e4e8e1;border-radius:0;padding:13px 0;background:transparent}
+body.workspace-page .miniList .shipmentRow:hover,body.workspace-page .shipmentList .shipmentRow:hover{background:#f0f2ed}
+body.workspace-page .shipmentRow strong{font-weight:600}
+body.workspace-page .viewIntro{border-bottom:1px solid var(--shift-rule);padding-bottom:21px;margin-bottom:25px}
+body.workspace-page .viewIntro h3{font:600 34px "Source Sans 3",Arial,sans-serif;letter-spacing:-.04em}
+body.workspace-page .viewIntro p{font:13px/1.6 "Source Sans 3",Arial,sans-serif}
+body.workspace-page .moduleIntro{border:0;border-top:1px solid var(--shift-rule);border-bottom:1px solid var(--shift-rule);border-radius:0;background:transparent;padding:24px 0}
+body.workspace-page .moduleIntro strong{font:600 20px "Source Sans 3",Arial,sans-serif}
+body.workspace-page .moduleIntro p{font:13px/1.7 "Source Sans 3",Arial,sans-serif}
+body.workspace-page .tabs{border-color:var(--shift-rule)}
+body.workspace-page .tab{font:12px "Source Sans 3",Arial,sans-serif}
+body.workspace-page th{font:600 9px "Source Sans 3",Arial,sans-serif;color:#788273}
+body.workspace-page td{font:12px "Source Sans 3",Arial,sans-serif;border-color:#e6e9e3}
+body.workspace-page .shipmentDetail{border:0;border-left:1px solid var(--shift-rule);border-radius:0;box-shadow:-18px 0 40px rgba(33,42,31,.06)}
+@media(max-width:900px){
+ body.workspace-page .workspaceShell{grid-template-columns:180px minmax(0,1fr)}
+ body.workspace-page .overviewMainGrid{grid-template-columns:1fr;gap:28px}
+ body.workspace-page .networkPanel{padding-right:0}
+ body.workspace-page .updatesPanel{padding:25px 0 0;border-left:0;border-top:1px solid var(--shift-rule)}
+}
+@media(max-width:680px){
+ body.workspace-page .workspaceShell{grid-template-columns:1fr}
+ body.workspace-page .workspaceSidebar{position:relative;height:auto;padding:14px 18px;border-right:0;border-bottom:1px solid #dfe3db}
+ body.workspace-page .sideBrand{margin:0 0 10px;height:32px}
+ body.workspace-page .workspaceNav{flex-direction:row;overflow:auto;gap:8px}
+ body.workspace-page .workspaceNavBtn{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}
+ body.workspace-page .workspaceNavBtn.active{border-left:0;border-bottom-color:#52694b}
+ body.workspace-page .sidebarBottom{display:none}
+ body.workspace-page .workspaceMain{padding:26px 20px 60px}
+ body.workspace-page .overviewMetrics{grid-template-columns:1fr 1fr}
+ body.workspace-page .metricItem+.metricItem{padding-left:0;border-left:0}
+ body.workspace-page .metricItem:nth-child(even){padding-left:16px;border-left:1px solid var(--shift-rule)}
+ body.workspace-page .metricItem:nth-child(n+3){border-top:1px solid var(--shift-rule)}
+ body.workspace-page .lifecycleReadout{grid-template-columns:1fr 1fr}
+ body.workspace-page .overviewColumns{grid-template-columns:1fr;gap:25px}
+ body.workspace-page .updatesPanel{padding-top:20px}
+}
 </style></head><body class="workspace-page">
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
 <section class="hero"><div class="heroInner"><div class="heroCopy"><h1>Your entire logistics, finally on the same page.</h1><p>Turn your messy supply chain data into a clean visual screen with live data tracking and AI intelligence.</p><a class="heroAction" href="#upload">Try SHIFT <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></section>
@@ -300,7 +394,7 @@ body.workspace-page .toast{background:#263629;color:#fff;border-radius:3px;font:
 <section class="networkPanel"><div class="panelTop"><div><span class="panelEyebrow">OPERATION SNAPSHOT</span><h3>Shipment overview</h3></div><span id="visualTotal">0 shipments</span></div>
 <div class="visualTrack" aria-label="Shipment lifecycle distribution"><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
 <div class="visualLegend"><div><i class="plannedDot"></i><strong id="unknownCount">0</strong><span>Unclassified</span></div><div><i class="plannedDot"></i><strong id="planningCountMirror">0</strong><span>Planned</span></div><div><i class="activeDot"></i><strong id="activeCountMirror">0</strong><span>In transit</span></div><div><i class="deliveredDot"></i><strong id="deliveredCountMirror">0</strong><span>Delivered</span></div></div>
-<div class="networkPlaceholder"><div class="networkGrid"></div><svg class="networkMap" viewBox="0 0 900 360" aria-hidden="true"><g fill="#dce4d9" stroke="#cbd5c8" stroke-width="1.2"><path d="M65 92 105 62 155 52 190 68 215 95 203 123 177 132 160 160 139 174 126 213 105 221 92 190 72 167 58 131Z"/><path d="M190 222 220 231 245 263 257 302 244 339 224 321 216 286 197 256Z"/><path d="M355 78 390 58 432 64 456 82 483 79 511 93 537 83 572 96 590 119 575 141 548 144 533 165 508 166 493 187 465 182 448 160 421 158 406 137 378 133 361 110Z"/><path d="M450 184 484 181 514 198 530 231 520 270 495 306 473 293 461 258 443 224Z"/><path d="M587 95 630 76 680 79 715 95 752 89 791 108 816 133 796 151 759 146 738 166 705 157 682 176 654 160 630 140 600 132Z"/><path d="M720 207 750 198 777 211 789 235 770 252 742 245 725 229Z"/></g></svg><div class="networkPlaceholderText"><span class="networkGlyph">◎</span><strong>Shipment routes</strong><p>Route lines will appear when shipment locations can be reliably resolved. No unverified routes are shown.</p></div></div>
+<div class="lifecycleReadout"><div><span>BEFORE DEPARTURE</span><strong id="planningReadout">0</strong><small>Planned</small></div><div><span>ON THE MOVE</span><strong id="activeReadout">0</strong><small>In transit</small></div><div><span>COMPLETED</span><strong id="deliveredReadout">0</strong><small>Delivered</small></div><div><span>UNRESOLVED</span><strong id="unknownReadout">0</strong><small>Needs classification</small></div></div>
 <div class="networkFoot"><span>DATA SOURCE</span><strong>Uploaded shipment records</strong><span id="overviewSourceFoot">No records loaded</span></div></section>
 <section class="updatesPanel"><div class="panelTop"><div><span class="panelEyebrow">WHAT NEEDS A LOOK</span><h3>Key updates</h3></div><span class="updatesCount" id="attentionCountMirror">0</span></div><p class="updatesIntro">Exceptions detected in the imported shipment records.</p><div id="attentionList" class="findingList"><p class="quiet">No shipment data loaded.</p></div><div class="updatesRule"></div><div class="updateNote"><span class="panelEyebrow">DATA STATUS</span><p>Uploaded values are shown as supplied. Live carrier events and verified route positions are not connected.</p></div></section></div>
 <div class="overviewColumns">
@@ -358,7 +452,7 @@ function render(){
  document.getElementById("planningCount").textContent=planning.length;
  document.getElementById("activeCount").textContent=active.length;
  document.getElementById("deliveredCount").textContent=delivered.length;
- document.getElementById("unknownCount").textContent=unknown.length;
+ document.getElementById("unknownCount").textContent=unknown.length;document.getElementById("planningReadout").textContent=planning.length;document.getElementById("activeReadout").textContent=active.length;document.getElementById("deliveredReadout").textContent=delivered.length;document.getElementById("unknownReadout").textContent=unknown.length;
  document.getElementById("planningSegment").style.width=(planning.length/total*100)+"%";
  document.getElementById("activeSegment").style.width=(active.length/total*100)+"%";
  document.getElementById("deliveredSegment").style.width=(delivered.length/total*100)+"%";
