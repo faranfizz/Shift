@@ -32,8 +32,11 @@ export default async function handler(req, res) {
     const xml = await upstream.text();
     const decode = value => String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
     const tag = (block, name) => {
-      const match = block.match(new RegExp("<" + name + "(?:\s[^>]*)?>([\s\S]*?)</" + name + ">", "i"));
-      return match ? decode(match[1].trim()) : "";
+      const lower = block.toLowerCase(), open = "<" + name.toLowerCase(), close = "</" + name.toLowerCase() + ">";
+      const start = lower.indexOf(open);
+      if (start < 0) return "";
+      const contentStart = block.indexOf(">", start) + 1, contentEnd = lower.indexOf(close, contentStart);
+      return contentEnd < 0 ? "" : decode(block.slice(contentStart, contentEnd).trim());
     };
     const articles = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => {
       const block = match[1], link = tag(block, "link"), title = tag(block, "title"), published = tag(block, "pubDate"), source = block.match(/<source[^>]*>([\s\S]*?)<\/source>/i);
