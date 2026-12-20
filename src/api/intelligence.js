@@ -20,14 +20,7 @@ export default async function handler(req, res) {
         const data = await forecastRes.json(), hourly = data.hourly || {};
         const peakGust = Math.max(...(hourly.wind_gusts_10m || []).slice(0, 24).filter(Number.isFinite), 0);
         const peakRain = Math.max(...(hourly.precipitation_probability || []).slice(0, 24).filter(Number.isFinite), 0);
-        return {
-          name: p.name + (p.country ? ", " + p.country : ""),
-          current: data.current || {},
-          units: data.current_units || {},
-          peakGust,
-          peakRain,
-          source: "Open-Meteo"
-        };
+        return { name: p.name + (p.country ? ", " + p.country : ""), current: data.current || {}, units: data.current_units || {}, peakGust, peakRain, source: "Open-Meteo" };
       }));
       return res.status(200).json({ locations, source: "Open-Meteo" });
     }
@@ -37,15 +30,15 @@ export default async function handler(req, res) {
     const upstream = await fetch(rssUrl, { headers: { Accept: "application/rss+xml, application/xml, text/xml" }, signal: AbortSignal.timeout(10000) });
     if (!upstream.ok) throw new Error("News source returned " + upstream.status);
     const xml = await upstream.text();
-    const decode = value => String(value || "").replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+    const decode = value => String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
     const tag = (block, name) => {
-      const match = block.match(new RegExp("<" + name + "(?:\\\\s[^>]*)?>([\\\\s\\S]*?)</" + name + ">", "i"));
+      const match = block.match(new RegExp("<" + name + "(?:\s[^>]*)?>([\s\S]*?)</" + name + ">", "i"));
       return match ? decode(match[1].trim()) : "";
     };
-    const articles = [...xml.matchAll(/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi)].map(match => {
-      const block = match[1], link = tag(block, "link"), title = tag(block, "title"), published = tag(block, "pubDate"), source = block.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/i);
+    const articles = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => {
+      const block = match[1], link = tag(block, "link"), title = tag(block, "title"), published = tag(block, "pubDate"), source = block.match(/<source[^>]*>([\s\S]*?)<\/source>/i);
       let domain = source ? decode(source[1].trim()) : "";
-      if (!domain) { try { domain = new URL(link).hostname.replace(/^www\\./, ""); } catch {} }
+      if (!domain) { try { domain = new URL(link).hostname.replace(/^www\./, ""); } catch {} }
       return { title, url: link, domain, seendate: published };
     }).filter(item => item.title && item.url).slice(0, 12);
     return res.status(200).json({ articles, source: "Google News RSS", count: articles.length });
