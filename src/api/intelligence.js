@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     }
     const q = String(req.query?.q || "").trim();
     if (!q) return res.status(400).json({ error: "Enter a search term." });
-    const rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(q) + "&hl=en-US&gl=US&ceid=US:en";
+    const rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(q + " when:30d") + "&hl=en-US&gl=US&ceid=US:en";
     const upstream = await fetch(rssUrl, { headers: { Accept: "application/rss+xml, application/xml, text/xml" }, signal: AbortSignal.timeout(10000) });
     if (!upstream.ok) throw new Error("News source returned " + upstream.status);
     const xml = await upstream.text();
