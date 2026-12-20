@@ -33,17 +33,22 @@ export default async function handler(req, res) {
     }
     const q = String(req.query?.q || "").trim();
     if (!q) return res.status(400).json({ error: "Enter a search term." });
-    const url = "https://api.gdeltproject.org/api/v2/doc/doc?query=" + encodeURIComponent(q) + "&mode=ArtList&maxrecords=12&format=json&sort=DateDesc";
-    const upstream = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
-    if (!upstream.ok) throw new Error("External reporting source returned " + upstream.status);
-    const data = await upstream.json();
-    const articles = (Array.isArray(data.articles) ? data.articles : []).map(a => ({
-      title: String(a.title || "Untitled report"),
-      url: String(a.url || ""),
-      domain: String(a.domain || ""),
-      seendate: String(a.seendate || "")
-    })).filter(a => a.url);
-    return res.status(200).json({ articles, source: "GDELT", count: articles.length });
+    const rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(q) + "&hl=en-US&gl=US&ceid=US:en";
+    const upstream = await fetch(rssUrl, { headers: { Accept: "application/rss+xml, application/xml, text/xml" }, signal: AbortSignal.timeout(10000) });
+    if (!upstream.ok) throw new Error("News source returned " + upstream.status);
+    const xml = await upstream.text();
+    const decode = value => String(value || "").replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+    const tag = (block, name) => {
+      const match = block.match(new RegExp("<" + name + "(?:\\\\s[^>]*)?>([\\\\s\\S]*?)</" + name + ">", "i"));
+      return match ? decode(match[1].trim()) : "";
+    };
+    const articles = [...xml.matchAll(/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi)].map(match => {
+      const block = match[1], link = tag(block, "link"), title = tag(block, "title"), published = tag(block, "pubDate"), source = block.match(/<source[^>]*>([\\s\\S]*?)<\\/source>/i);
+      let domain = source ? decode(source[1].trim()) : "";
+      if (!domain) { try { domain = new URL(link).hostname.replace(/^www\\./, ""); } catch {} }
+      return { title, url: link, domain, seendate: published };
+    }).filter(item => item.title && item.url).slice(0, 12);
+    return res.status(200).json({ articles, source: "Google News RSS", count: articles.length });
   } catch (error) {
     console.error("SHIFT intelligence source error", error);
     return res.status(502).json({ error: "External intelligence source is temporarily unavailable." });
