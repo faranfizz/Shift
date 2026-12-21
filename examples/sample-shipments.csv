@@ -1,0 +1,9 @@
+Shipment ID,Shipping Line,POL,POD,Transport Mode,Shipment Status,Planned Departure,Estimated Arrival,Freight Charges,Container Number,Air Waybill
+SHP 1048,Maersk,Nhava Sheva,Rotterdam,Ocean,In transit,02 Dec 2026,18 Dec 2026,"₹48,500",MSKU1234567,
+SHP-1052,Lufthansa Cargo,Mumbai,Frankfurt,Air,Moving,,12 Dec 2026,"₹72,300",,020-12345678
+SHP1061,Maersk,Kochi,Rotterdam,Ocean,At risk,,21 Dec 2026,"₹61,200",TCLU7654321,
+SHP1068,Blue Dart,Bengaluru,Delhi,Air,Delivered,,08 Dec 2026,"₹8,400",,176-87654321
+SHP1073,Delhivery,Delhi,Singapore,Road,Awaiting pickup,14 Dec 2026,19 Dec 2026,"₹2,150",,
+SHP1081,Maersk,Chennai,Antwerp,Ocean,Late,,16 Dec 2026,"₹54,800",BEAU2468101,
+SHP1081,Maersk,Chennai,Antwerp,Ocean,In transit,,17 Dec 2026,"₹54,800",BEAU2468101,
+SHP1090,,Mumbai,,Ocean,Booked,22 Dec 2026,,"₹39,900",,
