@@ -1,0 +1,9 @@
+AWB,Shipping Line,POL,POD,Transport Mode,Shipment Status,Estimated Arrival,Freight Charges
+SHP 1048,Maersk,Nhava Sheva,Rotterdam,Ocean,In transit,18 Dec 2026,"₹48,500"
+SHP-1052,Lufthansa Cargo,Mumbai,Frankfurt,Air,Moving,12 Dec 2026,"₹72,300"
+SHP1061,Maersk,Kochi,Rotterdam,Ocean,At risk,21 Dec 2026,"₹61,200"
+SHP1068,Blue Dart,Bengaluru,Delhi,Air,Delivered,08 Dec 2026,"₹8,400"
+SHP1073,Delhivery,Delhi,Singapore,Road,Awaiting pickup,14 Dec 2026,"₹2,150"
+SHP1081,Maersk,Chennai,Antwerp,Ocean,Late,16 Dec 2026,"₹54,800"
+SHP1081,Maersk,Chennai,Antwerp,Ocean,In transit,17 Dec 2026,"₹54,800"
+SHP1090,,Mumbai,,Ocean,Booked,,"₹39,900"
