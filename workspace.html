@@ -251,248 +251,7 @@ body.workspace-page .metricItem{padding:17px 21px 16px;border-right:1px solid #e
 body.workspace-page .metricItem>span{display:block;font:600 9px Arial;letter-spacing:.1em;color:#818a7e}body.workspace-page .metricItem strong{display:block;font:700 27px Arial;letter-spacing:-.05em;color:#283128;margin-top:8px}body.workspace-page .metricItem small{display:block;font:11px Arial;color:#92998f;margin-top:5px}
 body.workspace-page .overviewMainGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr);gap:18px;margin-bottom:22px}
 body.workspace-page .networkPanel,body.workspace-page .updatesPanel{background:#fff;border:1px solid #e5e9e2;padding:21px 23px;min-width:0}
-body.workspace-page .panelTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}body.workspace-page .panelEyebrow{display:block;font:600 8px Arial;letter-spacing:.12em;color:#8b9488;margin-bottom:7px}body.workspace-page .panelTop h3{font:700 16px Arial;color:#293129;letter-spacing:-.025em;margin:0}body.workspace-page .panelTop>span{font:11px Arial;color:#7e887c}
-body.workspace-page .visualTrack{height:10px;display:flex;gap:3px;background:#eef1ec;overflow:hidden}body.workspace-page .visualTrack span{height:100%;width:0;transition:width .25s}
-body.workspace-page .visualTrack #planningSegment{background:#aab996}body.workspace-page .visualTrack #activeSegment{background:#8299a5}body.workspace-page .visualTrack #deliveredSegment{background:#9eafa0}body.workspace-page .visualTrack #unknownSegment{background:#d6d9d2}
-body.workspace-page .visualLegend{display:flex;gap:20px 27px;flex-wrap:wrap;margin:14px 0 18px}body.workspace-page .visualLegend>div{display:grid;grid-template-columns:8px auto;column-gap:7px;align-items:center}body.workspace-page .visualLegend i{grid-row:span 2;width:7px;height:7px;border-radius:50%;background:#aab996}body.workspace-page .visualLegend .activeDot{background:#8299a5}body.workspace-page .visualLegend .deliveredDot{background:#9eafa0}body.workspace-page .visualLegend strong{font:700 13px Arial;color:#313a30}body.workspace-page .visualLegend span{font:10px Arial;color:#8a9288;margin-top:3px}
-body.workspace-page .networkPlaceholder{height:188px;position:relative;overflow:hidden;background:#f5f7f3;border:1px solid #eef0eb;display:grid;place-items:center}body.workspace-page .networkMap{position:absolute;inset:8% 3%;width:94%;height:84%;opacity:.78}body.workspace-page .networkGrid{position:absolute;inset:0;background-image:linear-gradient(rgba(132,148,126,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(132,148,126,.08) 1px,transparent 1px);background-size:36px 36px}
-body.workspace-page .networkPlaceholderText{position:relative;text-align:center;max-width:310px;padding:16px}body.workspace-page .networkGlyph{display:block;font:24px Arial;color:#9aa88e;margin-bottom:9px}body.workspace-page .networkPlaceholderText strong{font:600 13px Arial;color:#4c5849}body.workspace-page .networkPlaceholderText p{font:11px/1.6 Arial;color:#899286;margin:7px 0 0}
-body.workspace-page .networkFoot{display:flex;align-items:center;gap:12px;padding-top:14px;margin-top:13px;border-top:1px solid #edf0eb;flex-wrap:wrap}body.workspace-page .networkFoot span{font:8px Arial;letter-spacing:.1em;color:#9aa197}body.workspace-page .networkFoot strong{font:10px Arial;color:#566052;font-weight:600}
-body.workspace-page .updatesCount{background:#f0f2ed;padding:5px 8px;color:#4c5d48!important}body.workspace-page .updatesIntro{font:11px/1.6 Arial;color:#8a9288;margin:-7px 0 12px}body.workspace-page .updatesPanel .finding{padding:13px 0;border-bottom:1px solid #edf0eb}body.workspace-page .updatesPanel .finding strong{font:600 11px Arial;color:#333d32}body.workspace-page .updatesPanel .finding small,body.workspace-page .updatesPanel .findingWhy{font:10px/1.5 Arial;color:#818a7f}body.workspace-page .updatesRule{height:1px;background:#edf0eb;margin:18px 0}body.workspace-page .updateNote p{font:11px/1.65 Arial;color:#7c8579;margin:7px 0 0}
-body.workspace-page .overviewColumns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}body.workspace-page .overviewBlock{background:#fff;border:1px solid #e5e9e2;padding:17px 19px;min-height:170px}
-body.workspace-page .blockHeading{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #edf0eb}body.workspace-page .blockHeading h3{font:700 13px Arial;color:#30392f;margin:0}body.workspace-page .blockHeading>span{font:700 11px Arial;color:#65765d;background:#f0f3ed;padding:4px 7px}body.workspace-page .inlineLink{font:11px Arial;color:#65765d}
-body.workspace-page .finding,body.workspace-page .shipmentRow{color:#303830;border-color:#edf0eb}body.workspace-page .finding strong,body.workspace-page .shipRef{color:#273027}body.workspace-page .finding small,body.workspace-page .findingWhy,body.workspace-page .shipRoute,body.workspace-page .shipCarrier,body.workspace-page .shipDate{color:#737b72}body.workspace-page .quiet{font:11px/1.6 Arial;color:#858c82}
-body.workspace-page .viewIntro h3{font:700 29px Arial;letter-spacing:-.05em;color:#20251f}body.workspace-page .viewIntro p{font:12px/1.6 Arial;color:#737b72}body.workspace-page .viewCount{font:11px Arial;color:#687266}body.workspace-page .listHead{color:#858c82;border-color:#e2e6df}body.workspace-page .shipmentList{border-color:#e2e6df}body.workspace-page .shipmentRow:hover{background:#eef1eb}
-body.workspace-page .shipmentDetail{background:#fff;color:#20251f;border:1px solid #e2e6df}body.workspace-page .detailField span{color:#7b8379}body.workspace-page .detailField strong{color:#293029}
-body.workspace-page .dataSummary,body.workspace-page .tabs,body.workspace-page .tableScroll{color:#20251f;border-color:#e2e6df}body.workspace-page th{color:#737b72;border-color:#e2e6df}body.workspace-page td{color:#343c34;border-color:#edf0eb}body.workspace-page .tab{color:#737b72}body.workspace-page .tab.active{color:#293b2b;border-color:#536d4b}body.workspace-page .publicResearch{border-color:#e2e6df;color:#394238}body.workspace-page .publicResearch p{color:#737b72}
-body.workspace-page .moduleIntro{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding:28px 0;border-block:1px solid #e1e5dd}body.workspace-page .moduleIntro>div:first-child{max-width:650px}body.workspace-page .moduleIntro strong{font:700 20px Arial;color:#273027}body.workspace-page .moduleIntro p{font:12px/1.8 Arial;color:#737b72;margin:12px 0 0}body.workspace-page .moduleStatus{font:11px Arial;color:#777f75;display:flex;align-items:center;gap:9px;max-width:260px}body.workspace-page .statusDot{width:7px;height:7px;border-radius:50%;background:#c4a46d;flex:none}
-body.workspace-page .toast{background:#263629;color:#fff;border-radius:3px;font:12px Arial}
-@media(max-width:1050px){body.workspace-page .workspaceShell{grid-template-columns:190px minmax(0,1fr)}body.workspace-page .workspaceMain{padding:28px 25px 55px}body.workspace-page .overviewMainGrid{grid-template-columns:1fr}body.workspace-page .networkPlaceholder{height:150px}}
-@media(max-width:760px){body.workspace-page .workspaceShell{grid-template-columns:1fr}body.workspace-page .workspaceSidebar{position:relative;height:auto;padding:12px 16px;border-right:0;border-bottom:1px solid #e5e8e2}body.workspace-page .sideBrand{height:32px;margin:0 0 10px;padding:0}body.workspace-page .sideBrand img{height:29px;width:95px}body.workspace-page .sideLabel,body.workspace-page .sidebarBottom{display:none}body.workspace-page .workspaceNav{flex-direction:row;overflow-x:auto;gap:5px}body.workspace-page .workspaceNavBtn{white-space:nowrap;width:auto;padding:9px 10px;font-size:11px}body.workspace-page .workspaceMain{padding:24px 18px 45px}body.workspace-page .workspaceHead{align-items:flex-start;gap:14px;flex-direction:column}body.workspace-page .overviewMetrics{grid-template-columns:1fr 1fr}body.workspace-page .metricItem:nth-child(2){border-right:0}body.workspace-page .metricItem:nth-child(-n+2){border-bottom:1px solid #edf0eb}body.workspace-page .overviewColumns{grid-template-columns:1fr;gap:12px}body.workspace-page .moduleIntro{flex-direction:column;gap:20px}}
-
-/* SHIFT workspace refinement: editorial, data-first, no dashboard-card chrome */
-body.workspace-page{--shift-ink:#202820;--shift-muted:#727b70;--shift-rule:#d9ded6;--shift-accent:#52694b;background:#f7f8f5;color:var(--shift-ink);font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
-body.workspace-page .workspaceShell{grid-template-columns:206px minmax(0,1fr)}
-body.workspace-page .workspaceSidebar{padding:30px 16px 22px;background:#f1f2ed;border-right:1px solid #dfe3db}
-body.workspace-page .sideBrand{margin-bottom:54px;padding-left:10px}
-body.workspace-page .sideBrand img{width:108px}
-body.workspace-page .workspaceNavBtn{border-radius:0;padding:11px 10px;border-left:2px solid transparent;font-size:13px}
-body.workspace-page .workspaceNavBtn.active{background:transparent;border-left-color:#52694b;color:#263526}
-body.workspace-page .sideIcon{font-size:14px}
-body.workspace-page .workspaceMain{padding:34px clamp(30px,4.5vw,76px) 80px}
-body.workspace-page .workspaceHead{border:0;padding:0 0 20px;margin-bottom:34px}
-body.workspace-page .workspaceHead .eyebrow{font-size:10px;letter-spacing:.09em;color:#788273}
-body.workspace-page .workspaceHead h2{font:600 23px/1.15 "Source Sans 3","Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}
-body.workspace-page .workspaceHead p{font-size:12px}
-body.workspace-page .textBtn{font-size:12px}
-body.workspace-page .textBtn.accent{background:#52694b;border-color:#52694b;border-radius:0;padding:9px 13px}
-body.workspace-page .morningSummary{max-width:1040px;padding:0 0 31px}
-body.workspace-page .greeting{font:400 15px Georgia,serif;color:#687462;margin-bottom:13px}
-body.workspace-page .morningSummary h3{font:600 clamp(34px,4vw,52px)/1.04 "Source Sans 3","Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;max-width:960px;color:#202820}
-body.workspace-page .morningSummary p{font:13px/1.65 "Source Sans 3","Helvetica Neue",Arial,sans-serif;color:#737c70;margin-top:13px}
-body.workspace-page .overviewMetrics{background:transparent;border:0;border-top:1px solid var(--shift-rule);border-bottom:1px solid var(--shift-rule);margin:0 0 38px;grid-template-columns:repeat(4,minmax(0,1fr))}
-body.workspace-page .metricItem{padding:16px 18px 17px 0;border-right:0;position:relative}
-body.workspace-page .metricItem+.metricItem{padding-left:23px;border-left:1px solid var(--shift-rule)}
-body.workspace-page .metricItem>span{font:600 9px "Source Sans 3",Arial,sans-serif;letter-spacing:.08em;color:#7a8376}
-body.workspace-page .metricItem strong{font:600 34px/1 "Source Sans 3",Arial,sans-serif;letter-spacing:-.04em;color:#263126;margin-top:9px}
-body.workspace-page .metricItem small{font:11px "Source Sans 3",Arial,sans-serif;color:#8a9287;margin-top:7px}
-body.workspace-page .overviewMainGrid{grid-template-columns:minmax(0,1.65fr) minmax(250px,.75fr);gap:0;margin-bottom:44px;align-items:start}
-body.workspace-page .networkPanel,body.workspace-page .updatesPanel{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
-body.workspace-page .networkPanel{padding-right:34px}
-body.workspace-page .updatesPanel{padding:0 0 0 30px;border-left:1px solid var(--shift-rule)}
-body.workspace-page .panelTop{align-items:end;margin-bottom:22px;padding-bottom:13px;border-bottom:1px solid var(--shift-rule)}
-body.workspace-page .panelEyebrow{font:600 9px "Source Sans 3",Arial,sans-serif;letter-spacing:.09em;color:#7c8678}
-body.workspace-page .panelTop h3{font:600 21px "Source Sans 3",Arial,sans-serif;letter-spacing:-.025em;color:#273127}
-body.workspace-page .panelTop>span{font:11px "Source Sans 3",Arial,sans-serif;color:#7e887c}
-body.workspace-page .visualTrack{height:13px;gap:1px;background:#e7eae4}
-body.workspace-page .visualLegend{gap:12px 24px;margin:15px 0 26px}
-body.workspace-page .visualLegend strong{font:600 14px "Source Sans 3",Arial,sans-serif}
-body.workspace-page .visualLegend span{font:11px "Source Sans 3",Arial,sans-serif}
-body.workspace-page .lifecycleReadout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #e2e6df;padding-top:18px;gap:14px}
-body.workspace-page .lifecycleReadout>div{display:flex;flex-direction:column;gap:5px}
-body.workspace-page .lifecycleReadout span{font:600 8px "Source Sans 3",Arial,sans-serif;letter-spacing:.06em;color:#899185}
-body.workspace-page .lifecycleReadout strong{font:600 25px/1 "Source Sans 3",Arial,sans-serif;color:#2b382a}
-body.workspace-page .lifecycleReadout small{font:11px "Source Sans 3",Arial,sans-serif;color:#7b8578}
-body.workspace-page .networkFoot{display:flex;gap:12px;align-items:center;margin-top:28px;padding-top:13px;border-top:1px solid var(--shift-rule);font:10px "Source Sans 3",Arial,sans-serif;color:#899185}
-body.workspace-page .networkFoot strong{font-weight:600;color:#4b5748}
-body.workspace-page .updatesIntro{font:12px/1.6 "Source Sans 3",Arial,sans-serif;color:#7a8378;margin:0 0 12px}
-body.workspace-page .findingList .findingButton{border-radius:0;background:transparent;border:0;border-bottom:1px solid #e5e8e2;padding:13px 0}
-body.workspace-page .findingList .findingButton:hover{background:transparent}
-body.workspace-page .updateNote{margin-top:23px;padding-top:15px;border-top:1px solid var(--shift-rule)}
-body.workspace-page .updateNote p{font:11px/1.65 "Source Sans 3",Arial,sans-serif;color:#7c857a}
-body.workspace-page .overviewColumns{grid-template-columns:1fr 1fr;gap:34px;margin-top:0;padding-top:28px;border-top:1px solid var(--shift-rule)}
-body.workspace-page .overviewColumns>.overviewBlock:first-child{display:none}
-body.workspace-page .overviewBlock{padding:0;background:transparent;border:0;border-radius:0}
-body.workspace-page .blockHeading{padding-bottom:12px;border-bottom:1px solid var(--shift-rule)}
-body.workspace-page .blockHeading h3{font:600 19px "Source Sans 3",Arial,sans-serif;color:#283328}
-body.workspace-page .blockHeading .inlineLink{font:11px "Source Sans 3",Arial,sans-serif;color:#52694b}
-body.workspace-page .miniList .shipmentRow,body.workspace-page .shipmentList .shipmentRow{border-bottom:1px solid #e4e8e1;border-radius:0;padding:13px 0;background:transparent}
-body.workspace-page .miniList .shipmentRow:hover,body.workspace-page .shipmentList .shipmentRow:hover{background:#f0f2ed}
-body.workspace-page .shipmentRow strong{font-weight:600}
-body.workspace-page .viewIntro{border-bottom:1px solid var(--shift-rule);padding-bottom:21px;margin-bottom:25px}
-body.workspace-page .viewIntro h3{font:600 34px "Source Sans 3",Arial,sans-serif;letter-spacing:-.04em}
-body.workspace-page .viewIntro p{font:13px/1.6 "Source Sans 3",Arial,sans-serif}
-body.workspace-page .moduleIntro{border:0;border-top:1px solid var(--shift-rule);border-bottom:1px solid var(--shift-rule);border-radius:0;background:transparent;padding:24px 0}
-body.workspace-page .moduleIntro strong{font:600 20px "Source Sans 3",Arial,sans-serif}
-body.workspace-page .moduleIntro p{font:13px/1.7 "Source Sans 3",Arial,sans-serif}
-body.workspace-page .tabs{border-color:var(--shift-rule)}
-body.workspace-page .tab{font:12px "Source Sans 3",Arial,sans-serif}
-body.workspace-page th{font:600 9px "Source Sans 3",Arial,sans-serif;color:#788273}
-body.workspace-page td{font:12px "Source Sans 3",Arial,sans-serif;border-color:#e6e9e3}
-body.workspace-page .shipmentDetail{border:0;border-left:1px solid var(--shift-rule);border-radius:0;box-shadow:-18px 0 40px rgba(33,42,31,.06)}
-@media(max-width:900px){
- body.workspace-page .workspaceShell{grid-template-columns:180px minmax(0,1fr)}
- body.workspace-page .overviewMainGrid{grid-template-columns:1fr;gap:28px}
- body.workspace-page .networkPanel{padding-right:0}
- body.workspace-page .updatesPanel{padding:25px 0 0;border-left:0;border-top:1px solid var(--shift-rule)}
-}
-@media(max-width:680px){
- body.workspace-page .workspaceShell{grid-template-columns:1fr}
- body.workspace-page .workspaceSidebar{position:relative;height:auto;padding:14px 18px;border-right:0;border-bottom:1px solid #dfe3db}
- body.workspace-page .sideBrand{margin:0 0 10px;height:32px}
- body.workspace-page .workspaceNav{flex-direction:row;overflow:auto;gap:8px}
- body.workspace-page .workspaceNavBtn{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}
- body.workspace-page .workspaceNavBtn.active{border-left:0;border-bottom-color:#52694b}
- body.workspace-page .sidebarBottom{display:none}
- body.workspace-page .workspaceMain{padding:26px 20px 60px}
- body.workspace-page .overviewMetrics{grid-template-columns:1fr 1fr}
- body.workspace-page .metricItem+.metricItem{padding-left:0;border-left:0}
- body.workspace-page .metricItem:nth-child(even){padding-left:16px;border-left:1px solid var(--shift-rule)}
- body.workspace-page .metricItem:nth-child(n+3){border-top:1px solid var(--shift-rule)}
- body.workspace-page .lifecycleReadout{grid-template-columns:1fr 1fr}
- body.workspace-page .overviewColumns{grid-template-columns:1fr;gap:25px}
- body.workspace-page .updatesPanel{padding-top:20px}
-}
-
-/* SHIFT operations — plain, typographic, centred on shipment work */
-body.workspace-page{background:#f8f8f5;color:#20251f;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .workspaceHead{display:none}
-body.workspace-page .workspaceMain{padding:46px clamp(24px,4vw,68px) 84px}
-body.workspace-page .workspaceShell{grid-template-columns:194px minmax(0,1fr)}
-body.workspace-page .workspaceSidebar{background:#f0f1ec;border-right:1px solid #dfe2da;padding:28px 15px}
-body.workspace-page .sideBrand{margin:0 0 48px 8px;padding:0}
-body.workspace-page .sideBrand img{width:104px}
-body.workspace-page .workspaceNav{gap:0;border:0;display:flex;flex-direction:column}
-body.workspace-page .workspaceNavBtn{display:block;width:100%;text-align:left;border:0;border-left:2px solid transparent;border-radius:0;background:none;padding:12px;color:#626a60;font:500 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .workspaceNavBtn.active{background:none;border-left-color:#425b42;color:#202b20;font-weight:650}
-body.workspace-page .sideIcon{display:none}
-body.workspace-page .morningSummary{padding:0 0 26px;max-width:1000px}
-body.workspace-page .greeting{font:700 clamp(30px,3.4vw,42px)/1.1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.045em;color:#20251f;margin:0 0 12px}
-body.workspace-page .morningSummary h3{font:500 clamp(18px,1.8vw,22px)/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;color:#596257;margin:0}
-body.workspace-page .morningSummary p{display:none}
-body.workspace-page .overviewMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #d9ded5;background:none;margin:0 0 38px}
-body.workspace-page .metricItem{padding:13px 20px 14px 0;border:0}
-body.workspace-page .metricItem+.metricItem{padding-left:20px;border-left:1px solid #d9ded5}
-body.workspace-page .metricItem>span{font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#687164}
-body.workspace-page .metricItem strong{font:600 27px/1.1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.04em;color:#252d24;margin-top:5px}
-body.workspace-page .metricItem small{display:none}
-body.workspace-page .updatesPanel{padding:0 0 28px;border:0;border-bottom:1px solid #d9ded5;background:none;margin:0 0 35px}
-body.workspace-page .panelTop{padding:0 0 12px;margin:0 0 3px;border-bottom:1px solid #d9ded5}
-body.workspace-page .panelTop h3{font:650 22px/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.025em;color:#202820}
-body.workspace-page .panelEyebrow,body.workspace-page .updatesIntro{display:none}
-body.workspace-page .updatesCount{background:none;padding:0;color:#5e685a!important;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .findingList .finding{display:grid;grid-template-columns:minmax(180px,.65fr) minmax(240px,1fr) auto;align-items:center;gap:6px 22px;padding:13px 0;border:0;border-bottom:1px solid #e5e8e1;background:none;text-align:left}
-body.workspace-page .findingList .finding strong{font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#252d24}
-body.workspace-page .findingList .finding em{grid-column:3;grid-row:1/3;font:500 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#65715f}
-body.workspace-page .findingList .finding small{font:12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#657064}
-body.workspace-page .findingList .findingWhy{font:12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#858d82}
-body.workspace-page .updateNote{border:0;margin:13px 0 0;padding:0}
-body.workspace-page .updateNote p{font:12px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#7b8378;margin:0}
-body.workspace-page .overviewColumns{display:grid;grid-template-columns:1fr;gap:34px;padding:0;border:0}
-body.workspace-page .overviewBlock{padding:0;border:0;background:none;min-height:0}
-body.workspace-page .blockHeading{padding:0 0 12px;border-bottom:1px solid #d9ded5}
-body.workspace-page .blockHeading h3{font:650 24px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#202820}
-body.workspace-page .blockHeading .inlineLink{font:500 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#56694f}
-body.workspace-page .miniList .shipmentRow,body.workspace-page .shipmentList .shipmentRow{display:grid;grid-template-columns:130px minmax(220px,1.6fr) minmax(110px,.7fr) minmax(110px,.7fr) 100px;align-items:center;gap:15px;width:100%;padding:14px 0;border:0;border-bottom:1px solid #e5e8e1;border-radius:0;background:none;text-align:left}
-body.workspace-page .shipmentRow:hover{background:#f0f2ed}
-body.workspace-page .shipRef{font:650 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#273027}
-body.workspace-page .shipRoute{font:13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#454e43}
-body.workspace-page .shipCarrier,body.workspace-page .shipDate,body.workspace-page .shipState{font:12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#747d70}
-body.workspace-page .shipState{justify-self:end}
-body.workspace-page .viewIntro{padding:0 0 20px;margin:0 0 28px;border-bottom:1px solid #d9ded5}
-body.workspace-page .viewIntro h3{font:700 36px/1.1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.045em;color:#20251f;margin:0}
-body.workspace-page .viewIntro p{font:15px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#697265;margin:8px 0 0}
-body.workspace-page .viewCount{font:12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#697265}
-body.workspace-page .planningRegister{margin-bottom:38px}
-body.workspace-page .sectionLine{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 0 12px;border-bottom:1px solid #d9ded5}
-body.workspace-page .sectionLine h4{font:650 21px/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#202820;margin:0}
-body.workspace-page .sectionLine>span{font:12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#7b8378}
-body.workspace-page .planningLower{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-body.workspace-page .scheduleItem,body.workspace-page .readinessItem{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid #e5e8e1;font:13px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .scheduleDate{font-weight:650;color:#394337}
-body.workspace-page .scheduleRoute,body.workspace-page .readinessText{color:#697265}
-body.workspace-page .readinessItem strong{display:block;color:#30392f;font-weight:600}
-body.workspace-page .readinessItem span{display:block;margin-top:3px;color:#858d82;font-size:12px}
-body.workspace-page .documentControls{display:flex;align-items:end;gap:18px;padding:0 0 24px;border-bottom:1px solid #d9ded5}
-body.workspace-page .documentControls label{display:flex;flex-direction:column;gap:8px;min-width:220px;font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f}
-body.workspace-page .documentControls select{height:40px;padding:0 10px;border:1px solid #cfd5cb;border-radius:0;background:#fff;color:#293128;font:13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .documentControls button,body.workspace-page .documentEditor button{height:40px;padding:0 16px;border:1px solid #354a35;border-radius:0;background:#354a35;color:#fff;font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .documentControls button:disabled,body.workspace-page .documentEditor button:disabled{opacity:.4}
-body.workspace-page .documentWorkspace{display:grid;grid-template-columns:.7fr 1.3fr;gap:42px;padding-top:27px}
-body.workspace-page .documentInfo h4{font:650 18px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0 0 10px}
-body.workspace-page .documentInfo p{font:13px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#6c7569;margin:0}
-body.workspace-page .documentMissing{margin-top:18px;font:12px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626d5e}
-body.workspace-page .documentEditor .sectionLine{align-items:center}
-body.workspace-page .documentEditor .sectionLine>div{display:flex;gap:8px}
-body.workspace-page .documentEditor button{height:34px;padding:0 11px;background:transparent;color:#354a35}
-body.workspace-page #documentPreview{width:100%;min-height:540px;margin-top:14px;padding:24px;border:1px solid #d9ded5;border-radius:0;background:#fff;color:#283027;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;white-space:pre-wrap}
-body.workspace-page .workspace:not(.show){display:none!important}body.workspace-page .legacyMetrics{display:none!important}
-@media(max-width:950px){body.workspace-page .planningLower,body.workspace-page .documentWorkspace{grid-template-columns:1fr;gap:28px}}
-@media(max-width:680px){body.workspace-page .workspaceShell{grid-template-columns:1fr}body.workspace-page .workspaceSidebar{padding:14px 18px;border-right:0;border-bottom:1px solid #dfe3db}body.workspace-page .sideBrand{margin:0 0 10px}body.workspace-page .workspaceNav{flex-direction:row;overflow:auto;gap:6px}body.workspace-page .workspaceNavBtn{white-space:nowrap;width:auto;border-left:0;border-bottom:2px solid transparent;padding:9px 10px}body.workspace-page .workspaceNavBtn.active{border-left:0;border-bottom-color:#425b42}body.workspace-page .workspaceMain{padding:27px 18px 55px}body.workspace-page .overviewMetrics{grid-template-columns:1fr 1fr}body.workspace-page .metricItem+.metricItem{padding-left:0;border-left:0}body.workspace-page .metricItem:nth-child(even){padding-left:15px;border-left:1px solid #d9ded5}body.workspace-page .metricItem:nth-child(n+3){border-top:1px solid #d9ded5}body.workspace-page .findingList .finding{grid-template-columns:1fr auto}body.workspace-page .findingList .finding em{grid-column:2;grid-row:1/3}body.workspace-page .miniList .shipmentRow,body.workspace-page .shipmentList .shipmentRow{grid-template-columns:1fr 1.3fr;gap:6px 12px}body.workspace-page .shipmentRow .shipCarrier{grid-column:1}body.workspace-page .shipmentRow .shipDate{grid-column:2}body.workspace-page .shipmentRow .shipState{grid-column:2;justify-self:start}body.workspace-page .documentControls{align-items:stretch;flex-direction:column}body.workspace-page .documentControls label{min-width:0}}
-body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}body.workspace-page .sourceAction{border:1px solid #cfd5cb;border-radius:0;background:transparent;color:#3b4c38;padding:10px 14px;font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body.workspace-page .sourceAction:hover{background:#eef1eb}body.workspace-page,body.workspace-page *{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;letter-spacing:normal}body.workspace-page .eyebrow,body.workspace-page .panelEyebrow,body.workspace-page .sideLabel{display:none!important}
-.intelTopics{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}.intelTopics button{border:1px solid rgba(32,36,31,.25);background:transparent;color:#343b33;padding:9px 13px;font-size:11px}.intelTopics button.active,.intelTopics button:hover{background:#252c23;color:#f3f1e9;border-color:#252c23}.intelScope{font-size:11px;color:#687166;line-height:1.6;margin:12px 0 18px}.intelResult{padding:15px 0;border-top:1px solid rgba(32,36,31,.15)}.intelResult a{display:block;color:#222820;font-size:14px;font-weight:600;line-height:1.45}.intelResult small,.intelResult span{display:block;margin-top:6px;color:#6c756a;font-size:10px}.intelResult span{font-size:10px}
-.intelRelated{margin-top:24px;padding-top:14px;border-top:1px solid rgba(32,36,31,.2)}.intelRelated h4{font-size:12px;margin:0 0 8px}.intelRelated button{display:flex;gap:14px;justify-content:space-between;width:100%;padding:10px 0;background:transparent;border:0;border-bottom:1px solid rgba(32,36,31,.12);text-align:left;color:#252b24;font-size:11px}.intelRelated button span{color:#687166}.intelRelated p{font-size:10px;color:#747b70}</style>
-<style>
-body.workspace-page .detailActions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
-body.workspace-page .detailActions button,body.workspace-page .intelSearch button{background:#344b37;color:white;border:0;padding:10px 14px;cursor:pointer}
-body.workspace-page .detailEditGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-body.workspace-page .detailEditGrid label,body.workspace-page .documentFields label{display:grid;gap:5px;color:#687166;font-size:11px}
-body.workspace-page .detailEditGrid input,body.workspace-page .documentFields input,body.workspace-page .intelSearch input{width:100%;padding:9px;border:1px solid #d8ddd4;background:white;color:#20251f;font:13px Arial,sans-serif}
-body.workspace-page .detailSubhead{margin:20px 0 10px;font-size:13px}
-body.workspace-page .detailMetaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-body.workspace-page .detailTimeline{border-left:1px solid #cbd3c8;margin:10px 0 22px 5px;padding-left:18px;display:grid;gap:13px}
-body.workspace-page .detailTimeline div{display:grid;gap:3px;position:relative}
-body.workspace-page .detailTimeline div:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#71866e;left:-22px;top:4px}
-body.workspace-page .detailTimeline span{font-size:12px;color:#697368}
-body.workspace-page .documentFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
-body.workspace-page .documentFields button{align-self:end;padding:10px 14px;background:#344b37;color:white;border:0}
-body.workspace-page .intelWorkspace{margin-top:24px;max-width:900px}
-body.workspace-page .intelSearch{display:grid;grid-template-columns:1fr auto;gap:8px}
-body.workspace-page .intelSuggestions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-body.workspace-page .intelSuggestions button{background:transparent;border:1px solid #d8ddd4;padding:7px 10px;color:#354a35;cursor:pointer}
-body.workspace-page .intelResult{padding:15px 0;border-bottom:1px solid var(--line)}
-body.workspace-page .intelResult a{color:#263d2a;font-weight:600;text-decoration:none}
-body.workspace-page .intelResult small{display:block;color:#788176;margin-top:6px}
-.trackingSetup{margin:26px 0 34px;padding:22px 0;border-block:1px solid var(--line)}.trackingSetupHead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}.trackingSetupHead h4,.trackingSources h5{margin:0;color:var(--ink);font-size:14px;font-weight:600}.trackingSetupHead p,.trackingSources p{margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.65}.trackingCoverage{white-space:nowrap;color:var(--accent);font-size:11px}.trackingSources{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:22px}.trackingSources>div+div{border-left:1px solid var(--line);padding-left:30px}.trackingSources ul{margin:12px 0 0;padding-left:17px;color:var(--muted);font-size:11px;line-height:1.8}.trackingSources li strong{color:var(--ink);font-weight:600}.trackingSources .trackingSourceNote{font-size:10px;color:var(--muted);margin-top:14px}.trackingComing{display:inline-block;margin-top:13px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px}.trackingListHeading{margin-top:6px}@media(max-width:700px){.trackingSetupHead{display:block}.trackingCoverage{display:block;margin-top:10px}.trackingSources{grid-template-columns:1fr;gap:22px}.trackingSources>div+div{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}@media(max-width:650px){body.workspace-page .detailEditGrid,body.workspace-page .detailMetaGrid,body.workspace-page .documentFields{grid-template-columns:1fr}}
-</style><style>
-/* Direct workspace route: keep the public landing page on / and open operations here. */
-body.workspace-page>header,body.workspace-page>.hero,body.workspace-page>.uploadSection{display:none!important}
-body.workspace-page .workspace{display:block!important;min-height:100vh;padding:0}
-</style>
-<style id="overview-editorial-refinement">
-body.workspace-page .overviewMetrics{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:34px}
-body.workspace-page .metricItem{padding-top:14px;padding-bottom:15px}
-body.workspace-page .metricItem>span{font-size:11px}
-body.workspace-page .metricItem strong{font-size:30px}
-body.workspace-page .overviewMainGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.9fr);gap:42px;align-items:start;margin:0 0 42px}
-body.workspace-page .routeActivity,body.workspace-page .updatesPanel{min-width:0;background:transparent;border:0;padding:0}
-body.workspace-page .updatesPanel{padding-left:34px;border-left:1px solid #d9ded5;margin:0}
-body.workspace-page .panelTop{align-items:end;padding:0 0 13px;margin:0 0 4px;border-bottom:1px solid #d9ded5}
-body.workspace-page .panelTop h3{font:650 22px/1.25 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.025em;color:#202820}
-body.workspace-page .panelEyebrow{display:block!important;font:600 9px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.09em;color:#7c8678;margin-bottom:7px}
-body.workspace-page .panelTop>span{font:12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#707a6d}
-body.workspace-page .routeIntro{font:12px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#7a8378;margin:10px 0 9px}
-body.workspace-page .routeList{display:grid}
-body.workspace-page .routeRow{display:block;width:100%;padding:13px 0 12px;border:0;border-bottom:1px solid #e5e8e1;background:transparent;text-align:left;color:#263026;cursor:pointer}
-body.workspace-page .routeRow:hover{background:#f0f2ed}
-body.workspace-page .routeRowTop{display:flex;align-items:center;justify-content:space-between;gap:18px}
-body.workspace-page .routeRowTop strong{font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .routeRowTop b{font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#52694b}
-body.workspace-page .routeBar{display:block;height:4px;background:#e9ece6;margin:9px 0 7px}
-body.workspace-page .routeBar i{display:block;height:100%;background:#879a7b}
-body.workspace-page .routeMeta{font:11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#828b7f}
-body.workspace-page .routeFoot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:13px;color:#858d82;font:10px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-body.workspace-page .updatesPanel .panelTop{margin-bottom:3px}
+body.workspace-page .panelTop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}body.workspace-page .updatesPanel .panelTop{margin-bottom:3px}
 body.workspace-page .updatesPanel .findingList .finding{grid-template-columns:minmax(130px,.7fr) minmax(140px,1fr) auto;gap:5px 12px;padding:12px 0}
 body.workspace-page .updatesPanel .findingList .finding strong{font-size:12px}
 body.workspace-page .updatesPanel .findingList .finding small{font-size:11px}
@@ -507,8 +266,8 @@ body.workspace-page .miniList .shipmentRow{grid-template-columns:110px minmax(16
 body.workspace-page .miniList .shipmentRow>*:nth-child(4){display:block}
 body.workspace-page .miniList .shipmentRow .shipState{display:none}
 @media(max-width:1050px){
- body.workspace-page .overviewMainGrid{grid-template-columns:1fr;gap:30px}
- body.workspace-page .updatesPanel{padding:25px 0 0;border-left:0;border-top:1px solid #d9ded5}
+ body.workspace-page .overviewMainGrid{grid-template-columns:1fr;gap:0}
+ body.workspace-page .updatesPanel{padding:0;border:0}
  body.workspace-page .overviewMetrics{grid-template-columns:repeat(3,minmax(0,1fr))}
  body.workspace-page .metricItem:nth-child(4){border-left:0;padding-left:0}
 }
@@ -524,6 +283,13 @@ body.workspace-page .miniList .shipmentRow .shipState{display:none}
  body.workspace-page .updatesPanel .findingList .finding{grid-template-columns:1fr auto}
  body.workspace-page .updatesPanel .findingList .finding em{grid-column:2;grid-row:1/3}
 }
+body.workspace-page .overviewShipmentItem{border-bottom:1px solid #e5e8e1}
+body.workspace-page .overviewShipmentItem .shipmentRow{border:0}
+body.workspace-page .overviewActions{display:flex;justify-content:flex-end;gap:18px;padding:0 0 10px}
+body.workspace-page .overviewAction{border:0;border-bottom:1px solid #aeb9a8;padding:3px 0;background:none;color:#52694b;font:600 10px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
+body.workspace-page .overviewAction:hover{color:#263b25;border-color:#52694b}
+body.workspace-page .overviewColumns{padding-top:25px}
+@media(max-width:760px){body.workspace-page .overviewActions{justify-content:flex-start;padding-left:0}}
 </style>
 </head><body class="workspace-page">
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
@@ -551,7 +317,7 @@ body.workspace-page .miniList .shipmentRow .shipState{display:none}
 <div class="workspaceView active" id="view-overview">
 <div class="morningSummary"><div class="greeting" id="greeting">Good afternoon</div><h3 id="overviewStatement">Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
 <div class="overviewMetrics"><div class="metricItem"><span>Total shipments</span><strong id="overviewTotal">0</strong></div><div class="metricItem"><span>In transit</span><strong id="activeCount">0</strong></div><div class="metricItem"><span>Planned</span><strong id="planningCount">0</strong></div><div class="metricItem"><span>Needs attention</span><strong id="attentionCount">0</strong></div><div class="metricItem"><span>Delivered</span><strong id="deliveredCount">0</strong></div></div>
-<div class="overviewMainGrid"><section class="routeActivity"><div class="panelTop"><div><span class="panelEyebrow">REGISTER OVERVIEW</span><h3>Route activity</h3></div><span id="routeCountLabel">0 lanes</span></div><p class="routeIntro">The busiest origin and destination pairs in the uploaded register.</p><div id="overviewRoutes" class="routeList"><p class="quiet">Import shipment data to see route activity.</p></div><div class="routeFoot"><span id="routeShipmentTotal">0 shipments across 0 lanes</span><span>Based on uploaded records</span></div></section><section class="updatesPanel"><div class="panelTop"><h3>Needs attention</h3><span class="updatesCount" id="attentionCountMirror">0</span></div><div id="attentionList" class="findingList"><p class="quiet">No shipment data loaded.</p></div><div class="updateNote"><p>Exceptions reflect the supplied shipment status and detected data issues. Carrier events and verified route positions are not connected.</p></div></section></div>
+<div class="overviewMainGrid"><section class="updatesPanel"><div class="panelTop"><h3>Needs attention</h3><span class="updatesCount" id="attentionCountMirror">0</span></div><div id="attentionList" class="findingList"><p class="quiet">No shipment data loaded.</p></div><div class="updateNote"><p>Exceptions reflect the supplied shipment status and detected data issues. Carrier events and verified route positions are not connected.</p></div></section></div>
 <div class="overviewColumns"><section class="overviewBlock"><div class="blockHeading"><h3>In transit</h3><button class="inlineLink" data-open-view="tracking">View all</button></div><div id="overviewTracking" class="miniList"><p class="quiet">No active shipments yet.</p></div></section><section class="overviewBlock"><div class="blockHeading"><h3>Upcoming departures</h3><button class="inlineLink" data-open-view="planning">View all</button></div><div id="overviewPlanning" class="miniList"><p class="quiet">No planned shipments yet.</p></div></section></div>
 <div class="legacyMetrics" aria-hidden="true"><span id="unknownCount">0</span><span id="activeCountMirror">0</span><span id="planningCountMirror">0</span><span id="deliveredCountMirror">0</span><span id="planningReadout">0</span><span id="activeReadout">0</span><span id="deliveredReadout">0</span><span id="unknownReadout">0</span><span id="visualTotal">0</span><span id="overviewSourceFoot"></span><span id="attentionCountBottom">0</span><div id="attentionListBottom"></div><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
 </div><div class="workspaceView" id="view-planning"><div class="viewIntro"><div><h3>Planning</h3><p>Upcoming shipments</p></div><span class="viewCount" id="planningViewCount">0 shipments</span></div><div class="planningTools"><section class="planningRegister"><div class="sectionLine"><h4>Upcoming shipments</h4><span>Planned departure</span></div><div id="planningList" class="shipmentList"><p class="quiet">No upcoming shipments.</p></div></section><section class="planningLower"><div><div class="sectionLine"><h4>Departure schedule</h4><span>By planned date</span></div><div id="planningSchedule" class="scheduleList"><p class="quiet">No scheduled departures.</p></div></div><div><div class="sectionLine"><h4>Readiness review</h4><span>Information to complete</span></div><div id="readinessList" class="readinessList"><p class="quiet">No shipments to review.</p></div></div></section></div></div><div class="workspaceView" id="view-tracking"><div class="viewIntro"><div><h3>Tracking</h3><p>Tracking readiness across all imported shipments. Carrier updates are not connected yet.</p></div><span class="viewCount" id="trackingViewCount">0 shipments</span></div>
@@ -597,6 +363,7 @@ function stageName(stage){return stage==="planning"?"Planning":stage==="active"?
 function isAttention(r){return !!(r.duplicate||(r.issues&&r.issues.length)||/delay|at risk|late|breach/i.test(String(r.status||"")))}
 function safeDate(v){return String(v||"Not supplied")}
 function rowButton(r,kind){const stage=stageOf(r),state=stage==="active"?"active":stage==="delivered"?"delivered":stage==="unknown"?"unknown":"",date=kind==="planning"?r.plannedDeparture:r.eta;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-kind='"+kind+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc(r.origin||"Origin unknown")+" → "+esc(r.destination||"Destination unknown")+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(date||"Date not supplied")+"</span><span class='shipState "+state+"'>"+esc(stageName(stage))+"</span></button>"}
+function overviewRowButton(r,kind){const stage=stageOf(r),date=kind==="planning"?r.plannedDeparture:r.eta,ref=esc(r.reference||""),source=esc(r.sourceRow||"");const actions=kind==="tracking"?"<button type='button' class='overviewAction' data-overview-view='tracking'>Tracking</button>":"<button type='button' class='overviewAction' data-overview-view='planning'>Planning</button><button type='button' class='overviewAction' data-overview-document='"+ref+"'>Prepare document</button>";return "<div class='overviewShipmentItem'><button class='shipmentRow' type='button' data-shipment-ref='"+ref+"' data-source-row='"+source+"' data-kind='"+kind+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(date||"Date not supplied")+"</span><span class='shipState'>"+esc(stageName(stage))+"</span></button><div class='overviewActions'>"+actions+"</div></div>"}
 function findingButton(r,title,why){return "<button class='finding' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"'><strong>"+esc(title)+" · "+esc(r.reference||"Unreferenced record")+"</strong><em>Open</em><small>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</small><span class='findingWhy'>"+esc(why)+"</span></button>"}
 function render(){
  const data=currentTab==="original"?original:currentTab==="issues"?cleaned.filter(r=>r.issues&&r.issues.length):cleaned;
@@ -634,15 +401,8 @@ function render(){
  document.getElementById("activeCountMirror").textContent=active.length;
  document.getElementById("deliveredCountMirror").textContent=delivered.length;
  document.getElementById("overviewSourceFoot").textContent=cleaned.length?cleaned.length+" imported records":"No records loaded";
- const routeGroups=new Map();
- cleaned.forEach(r=>{const origin=String(r.origin||"").trim(),destination=String(r.destination||"").trim();if(!origin||!destination)return;const key=origin+" → "+destination;if(!routeGroups.has(key))routeGroups.set(key,[]);routeGroups.get(key).push(r)});
- const routeRows=[...routeGroups.entries()].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).slice(0,6);
- const routeMax=routeRows.length?routeRows[0][1].length:1;
- document.getElementById("routeCountLabel").textContent=routeGroups.size+" "+(routeGroups.size===1?"lane":"lanes");
- document.getElementById("routeShipmentTotal").textContent=cleaned.filter(r=>String(r.origin||"").trim()&&String(r.destination||"").trim()).length+" shipments across "+routeGroups.size+" lanes";
- document.getElementById("overviewRoutes").innerHTML=routeRows.length?routeRows.map(([route,rows])=>{const first=rows[0],share=Math.max(8,rows.length/routeMax*100),carriers=[...new Set(rows.map(r=>String(r.carrier||"").trim()).filter(Boolean))];return "<button class='routeRow' type='button' data-shipment-ref='"+esc(first.reference||"")+"' data-source-row='"+esc(first.sourceRow||"")+"'><span class='routeRowTop'><strong>"+esc(route)+"</strong><b>"+rows.length+"</b></span><span class='routeBar'><i style='width:"+share+"%'></i></span><span class='routeMeta'>"+esc(rows.length+" shipment"+(rows.length===1?"":"s"))+" · "+esc(carriers.length?carriers.slice(0,2).join(", "):"Carrier not supplied")+"</span></button>"}).join(""):"<p class='quiet'>No complete origin and destination pairs were found. Add both locations to shipment records to build route activity.</p>";
- document.getElementById("overviewPlanning").innerHTML=planning.length?planning.slice(0,4).map(r=>rowButton(r,"planning")).join(""):"<p class='quiet'>No shipments currently classified as planned.</p>";
- document.getElementById("overviewTracking").innerHTML=active.length?active.slice(0,8).map(r=>rowButton(r,"tracking")).join(""):"<p class='quiet'>No shipments explicitly marked as dispatched or in transit.</p>";
+ document.getElementById("overviewPlanning").innerHTML=planning.length?planning.slice(0,4).map(r=>overviewRowButton(r,"planning")).join(""):"<p class='quiet'>No shipments currently classified as planned.</p>";
+ document.getElementById("overviewTracking").innerHTML=active.length?active.slice(0,8).map(r=>overviewRowButton(r,"tracking")).join(""):"<p class='quiet'>No shipments explicitly marked as dispatched or in transit.</p>";
  document.getElementById("planningList").innerHTML=planning.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned date</span><span>Stage</span></div>"+planning.map(r=>rowButton(r,"planning")).join(""):"<p class='quiet'>No future shipments were identified. Booked, pending, preparing and planned statuses appear here.</p>";
  document.getElementById("trackingList").innerHTML=cleaned.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Supplied ETA</span><span>Tracking details</span></div>"+cleaned.map(r=>{const ids=[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].filter(Boolean);const ready=ids.length>0;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(r.eta||"Date not supplied")+"</span><span class='shipState "+(ready?"active":"unknown")+"'>"+(ready?esc(ids.length+" identifier"+(ids.length===1?"":"s")):"Add identifier")+"</span></button>"}).join(""):"<p class='quiet'>No shipment data loaded. Import a spreadsheet to start tracking readiness.</p>";const readyCount=cleaned.filter(r=>[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].some(Boolean)).length;document.getElementById("trackingCoverage").textContent=readyCount+" of "+cleaned.length+" shipments have identifiers";
  document.getElementById("planningViewCount").textContent=planning.length+" shipments";
@@ -652,7 +412,7 @@ function showShipment(ref,sourceRow){if(!ref)return;window.location.href="/shipm
 document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".workspaceNavBtn").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".workspaceView").forEach(x=>x.classList.toggle("active",x.id==="view-"+btn.dataset.view));document.getElementById("shipmentDetail").hidden=true}));
 document.querySelectorAll("[data-open-view]").forEach(btn=>btn.addEventListener("click",()=>document.querySelector(".workspaceNavBtn[data-view='"+btn.dataset.openView+"']").click()));
 document.getElementById("closeDetail").onclick=()=>document.getElementById("shipmentDetail").hidden=true;
-document.getElementById("workspace").addEventListener("click",e=>{const btn=e.target.closest("[data-shipment-ref]");if(btn)showShipment(btn.dataset.shipmentRef,btn.dataset.sourceRow)});
+document.getElementById("workspace").addEventListener("click",e=>{const view=e.target.closest("[data-overview-view]");if(view){e.stopPropagation();document.querySelector(".workspaceNavBtn[data-view='"+view.dataset.overviewView+"']").click();return;}const doc=e.target.closest("[data-overview-document]");if(doc){e.stopPropagation();document.querySelector(".workspaceNavBtn[data-view='documents']").click();const select=document.getElementById("documentShipment");select.value=doc.dataset.overviewDocument;prepareDocument();return;}const btn=e.target.closest("[data-shipment-ref]");if(btn)showShipment(btn.dataset.shipmentRef,btn.dataset.sourceRow)});
 function loadRows(rows,name,processed){if(!rows.length)throw new Error("No shipment rows found.");if(!document.body.classList.contains("workspace-page")){sessionStorage.setItem("shiftWorkspacePayload",JSON.stringify({rows,name,processed}));window.location.href="/workspace.html";return;}original=rows.map(r=>({...r}));const local=cleanData(rows),server=processed||[];cleaned=local.map((r,i)=>({...r,...(server[i]||{}),actualDeparture:r.actualDeparture,actualDelivery:r.actualDelivery,plannedDeparture:r.plannedDeparture,tracking:r.tracking,container:r.container,vessel:r.vessel,service:r.service,sourceRow:r.sourceRow||i+1}));document.getElementById("fileName").textContent=name+" · "+rows.length+" imported rows";document.getElementById("workspace").classList.add("show");document.querySelector(".workspaceNavBtn[data-view='overview']").click();currentTab="clean";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="clean"));render();document.getElementById("workspace").scrollIntoView({behavior:"smooth"});toast("Shipment data organised. Planning and active movement are separated by supplied status.");}
 function parseCSV(text){const lines=[];let row=[],field="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===","&&!quoted){row.push(field);field=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&n==="\n")i++;row.push(field);if(row.some(v=>v.trim()))lines.push(row);row=[];field=""}else field+=c}row.push(field);if(row.some(v=>v.trim()))lines.push(row);if(lines.length<2)return[];const headers=lines.shift().map(x=>x.trim());return lines.map(line=>Object.fromEntries(headers.map((h,i)=>[h,line[i]??""])))}
 async function readFile(file){let rows;if(/\.xlsx?$/i.test(file.name)){if(!window.XLSX)await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";s.onload=resolve;s.onerror=()=>reject(new Error("Excel reader could not load. Try a CSV file."));document.head.appendChild(s)});const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""})}else rows=parseCSV(await file.text());if(!rows.length)throw new Error("No shipment rows found in the first sheet.");const result=await processRows(rows);loadRows(rows,file.name,result.rows)}
