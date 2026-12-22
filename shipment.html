@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Shipment record | SHIFT</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6f3;--paper:#fff;--ink:#252c25;--muted:#737d72;--line:#e4e8e1;--green:#40583e;--red:#b63830;--red-bg:#fff3f1;--red-line:#efc9c4}
@@ -59,6 +59,11 @@ h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.06em;line-height:1.05;margi
 .actions a{border-bottom:1px solid #c4cec0;color:#536a4c;padding:5px 0;font-size:10px}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}.heroTop{display:block}.issueHead{align-items:flex-start}.issueAction{margin-top:8px}}
 @media(max-width:600px){.page{width:calc(100% - 36px);padding-top:18px}.fields{grid-template-columns:1fr}.issueHead{display:block}.issueAction{margin-top:12px}.event{grid-template-columns:80px 1fr}.subline{gap:8px 12px}}
+
+:root{--display:"Manrope",Arial,sans-serif;--body:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace}
+body{font-family:var(--body)}
+h1,.section h2,.issuePanel h2,.eventForm h3{font-family:var(--display)}
+.crumb,.issueLabel,.field label,.event time{font-family:var(--mono)}
 </style>
 </head>
 <body><main class="page">
