@@ -687,7 +687,89 @@ byId("downloadDocument").disabled=false;byId("printDocument").disabled=false;
 }
 
 byId("downloadDocument").addEventListener("click",()=>{const blob=new Blob([byId("documentPreview").value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(byId("documentType").value+"-"+(byId("documentShipment").value||"shipment")+".txt").replace(/[^a-z0-9._-]/gi,"-");a.click();URL.revokeObjectURL(url)});
-byId("printDocument").addEventListener("click",()=>{const w=window.open("","_blank");if(!w)return;const escaped=byId("documentPreview").value.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));w.document.write("<!doctype html><html><head><title>SHIFT document draft</title><style>body{font:13px/1.65 Arial,sans-serif;padding:36px;white-space:pre-wrap;color:#222}</style></head><body>"+escaped+"</body></html>");w.document.close();w.print()});
+byId("printDocument").addEventListener("click",()=>{const w=window.open("","_blank");if(!w)return;const escaped=byId("documentPreview").value.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));w.document.write("<!doctype html><html><head><title>SHIFT document draft</title><style>body{font:13px/1.65 Arial,sans-serif;padding:36px;white-space:pre-wrap;color:#222}</style></head><body>"+escaped+"<script>
+/* Preview-only register: loaded only when ?demo=1 is present. */
+(()=> {
+  if(new URLSearchParams(location.search).get("demo")!=="1") return;
+  const lanes=[
+    ["Nhava Sheva","Antwerp","MSC","Ocean"],
+    ["Nhava Sheva","Rotterdam","Maersk","Ocean"],
+    ["Chennai","Hamburg","Hapag-Lloyd","Ocean"],
+    ["Kochi","Felixstowe","CMA CGM","Ocean"],
+    ["Mumbai","Frankfurt","Lufthansa Cargo","Air"],
+    ["Singapore","Los Angeles","ONE","Ocean"]
+  ];
+  const active=[
+    ["SHP-24001",0,"In transit","2026-12-14","2026-12-30"],
+    ["SHP-24002",0,"Delayed","2026-12-13","2027-01-04"],
+    ["SHP-24003",1,"In transit","2026-12-16","2026-12-29"],
+    ["SHP-24004",1,"At risk","2026-12-15","2026-12-28"],
+    ["SHP-24005",2,"In transit","2026-12-17","2027-01-03"],
+    ["SHP-24006",2,"In transit","2026-12-18","2027-01-05"],
+    ["SHP-24007",3,"In transit","2026-12-18","2027-01-02"],
+    ["SHP-24008",3,"In transit","2026-12-19","2027-01-06"],
+    ["SHP-24009",4,"In transit","2026-12-19","2026-12-24"],
+    ["SHP-24010",4,"In transit","2026-12-20","2026-12-25"],
+    ["SHP-24011",5,"In transit","2026-12-18","2027-01-08"],
+    ["SHP-24012",5,"At risk","2026-12-17","2027-01-09"],
+    ["SHP-24013",0,"In transit","2026-12-20","2027-01-07"],
+    ["SHP-24014",1,"In transit","2026-12-20","2027-01-02"],
+    ["SHP-24015",2,"In transit","2026-12-21","2027-01-10"],
+    ["SHP-24016",3,"In transit","2026-12-21","2027-01-11"],
+    ["SHP-24017",4,"In transit","2026-12-21","2026-12-27"]
+  ];
+  const rows=active.map(([reference,lane,status,departure,eta],i)=>{
+    const [origin,destination,carrier,mode]=lanes[lane];
+    return {reference,origin,destination,carrier,mode,status,actualDeparture:departure,eta,
+      vessel:["MSC Aurora","Maersk Elara","Hapag Horizon","CMA CGM Atlas","LH Cargo 782","ONE Harmony"][lane],
+      container:"DEMO"+String(740100+i),billOfLading:"DEMO-BL-"+(8800+i),
+      goodsDescription:["Cotton yarn","Auto components","Industrial valves","Tea cartons","Pharmaceutical samples","Consumer electronics"][lane],
+      packageCount:120+i*8,grossWeight:(8400+i*275)+" kg",cost:"USD "+(12800+i*640),
+      source:"DEMO REGISTER"
+    };
+  });
+  rows.push({...rows[7]}); // deliberate duplicate reference to exercise exception handling
+  const planned=[
+    ["SHP-24018",0,"2026-12-26"],["SHP-24019",2,"2026-12-28"],
+    ["SHP-24020",4,"2026-12-24"],["SHP-24021",5,"2026-12-30"]
+  ];
+  planned.forEach(([reference,lane,date],i)=>{
+    const [origin,destination,carrier,mode]=lanes[lane];
+    rows.push({reference,origin,destination,carrier,mode,status:"Planned",plannedDeparture:date,
+      eta:"2027-01-"+String(8+i).padStart(2,"0"),goodsDescription:"Scheduled freight",
+      packageCount:80+i*12,grossWeight:(5200+i*430)+" kg",source:"DEMO REGISTER"});
+  });
+  const delivered=[
+    ["SHP-24022",1,"2026-12-17"],["SHP-24023",3,"2026-12-18"],["SHP-24024",4,"2026-12-19"]
+  ];
+  delivered.forEach(([reference,lane,date])=>{
+    const [origin,destination,carrier,mode]=lanes[lane];
+    rows.push({reference,origin,destination,carrier,mode,status:"Delivered",actualDeparture:"2026-12-10",
+      actualDelivery:date,eta:date,goodsDescription:"Delivered shipment",packageCount:64,
+      grossWeight:"3,200 kg",source:"DEMO REGISTER"});
+  });
+  const unknown=[
+    ["SHP-24025",0,"Delayed","2027-01-06"],
+    ["SHP-24026",2,"Documentation hold","2027-01-12"],
+    ["SHP-24027",5,"Awaiting details",""]
+  ];
+  unknown.forEach(([reference,lane,status,eta])=>{
+    const [origin,destination,carrier,mode]=lanes[lane];
+    rows.push({reference,origin,destination,carrier,mode,status,eta,goodsDescription:"Shipment details pending",
+      packageCount:48,grossWeight:"2,100 kg",source:"DEMO REGISTER"});
+  });
+  loadRows(rows,"SHIFT demonstration register",[]);
+  const key="shift-workflow-v1:"+cleaned.map(r=>r.reference).join("|");
+  try{localStorage.setItem(key,JSON.stringify(cleaned));}catch(e){}
+  const banner=document.createElement("div");
+  banner.textContent="DEMO REGISTER · 28 sample records · Not live shipment or carrier data";
+  banner.style.cssText="padding:10px 13px;margin:0 0 24px;border:1px solid #d8dfd3;background:#eef1eb;color:#52634d;font:600 11px system-ui,-apple-system,Segoe UI,Arial,sans-serif;letter-spacing:.02em";
+  const main=document.querySelector(".workspaceContent");
+  if(main)main.insertBefore(banner,main.firstChild);
+  const source=document.getElementById("overviewSource");
+  if(source)source.textContent="Demonstration register with sample shipment records. No live carrier events or route positions are connected.";
+})();
+</script></body></html>");w.document.close();w.print()});
 byId("documentShipment").addEventListener("change",()=>{byId("documentPreview").value="";byId("documentMissing").textContent="Prepare a document to see available fields and missing information.";byId("downloadDocument").disabled=true;byId("printDocument").disabled=true});
 refreshPlanning();refreshDocumentShipments();
 })();</script>
