@@ -687,7 +687,79 @@ byId("downloadDocument").disabled=false;byId("printDocument").disabled=false;
 }
 
 byId("downloadDocument").addEventListener("click",()=>{const blob=new Blob([byId("documentPreview").value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(byId("documentType").value+"-"+(byId("documentShipment").value||"shipment")+".txt").replace(/[^a-z0-9._-]/gi,"-");a.click();URL.revokeObjectURL(url)});
-byId("printDocument").addEventListener("click",()=>{const w=window.open("","_blank");if(!w)return;const escaped=byId("documentPreview").value.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));w.document.write("<!doctype html><html><head><title>SHIFT document draft</title><style>body{font:13px/1.65 Arial,sans-serif;padding:36px;white-space:pre-wrap;color:#222}</style></head><body>"+escaped+"<script>
+byId("printDocument").addEventListener("click",()=>{const w=window.open("","_blank");if(!w)return;const escaped=byId("documentPreview").value.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));w.document.write("<!doctype html><html><head><title>SHIFT document draft</title><style>body{font:13px/1.65 Arial,sans-serif;padding:36px;white-space:pre-wrap;color:#222}</style></head><body>"+escaped+</body></html>");w.document.close();w.print()});
+byId("documentShipment").addEventListener("change",()=>{byId("documentPreview").value="";byId("documentMissing").textContent="Prepare a document to see available fields and missing information.";byId("downloadDocument").disabled=true;byId("printDocument").disabled=true});
+refreshPlanning();refreshDocumentShipments();
+})();</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const stateKey="shift-workflow-v1";
+function parseShiftDate(v){if(!v)return null;const str=String(v).trim();let d;if(/^\d{4}-\d{2}-\d{2}$/.test(str)){const [y,m,day]=str.split("-").map(Number);d=new Date(y,m-1,day)}else d=new Date(str);return Number.isNaN(d.getTime())?null:d}
+function openView(name){const b=document.querySelector(".workspaceNavBtn[data-view='"+name+"']");if(b)b.click();if(name==="documents")refreshDocumentOptions()}
+function snapshotKey(){return stateKey+":"+((cleaned||[]).map(r=>r.reference).join("|"))}
+function persist(){try{localStorage.setItem(snapshotKey(),JSON.stringify(cleaned))}catch(e){}}
+function restore(){try{const saved=JSON.parse(localStorage.getItem(snapshotKey())||"null");if(Array.isArray(saved)){const map=new Map(saved.map(r=>[String(r.reference),r]));cleaned=cleaned.map(r=>({...r,...(map.get(String(r.reference))||{})}))}}catch(e){}}
+function saveShipment(ref,patch){const i=cleaned.findIndex(r=>String(r.reference)===String(ref));if(i<0)return;cleaned[i]={...cleaned[i],...patch,_edited:true};persist();if(typeof render==="function")render();refreshPlanning();refreshDocumentOptions()}
+function refreshPlanning(){const list=$("planningList"),schedule=$("planningSchedule"),readiness=$("readinessList");if(!list)return;const rows=cleaned.filter(r=>stageOf(r)==="planning").sort((a,b)=>(parseShiftDate(a.plannedDeparture)?.getTime()||Infinity)-(parseShiftDate(b.plannedDeparture)?.getTime()||Infinity));const row=r=>"<button class='shipmentRow' data-shipment-ref='"+esc(r.reference)+"' type='button'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Not assigned")+"</span><span class='shipDate'>"+esc(r.plannedDeparture||"Not scheduled")+"</span><span class='shipState'>"+(r.plannedDeparture?"Scheduled":"Needs date")+"</span></button>";list.innerHTML=rows.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned departure</span><span>Readiness</span></div>"+rows.map(row).join(""):"<p class='quiet'>No upcoming shipments.</p>";if($("planningViewCount"))$("planningViewCount").textContent=rows.length+" shipments";const dated=rows.filter(r=>r.plannedDeparture);schedule.innerHTML=dated.length?dated.map(r=>"<div class='scheduleItem'><span class='scheduleDate'>"+esc(r.plannedDeparture)+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span></div>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";const checks=["plannedDeparture","origin","destination","carrier"];const labels={plannedDeparture:"planned departure",origin:"origin",destination:"destination",carrier:"carrier"};const incomplete=rows.map(r=>({r,missing:checks.filter(k=>!String(r[k]||"").trim())})).filter(x=>x.missing.length);readiness.innerHTML=incomplete.length?incomplete.map(x=>"<div class='readinessItem'><strong>"+esc(x.r.reference)+"</strong><div class='readinessText'>"+esc((x.r.origin||"?")+" → "+(x.r.destination||"?"))+"<span>Missing: "+esc(x.missing.map(k=>labels[k]).join(", "))+"</span><button type='button' data-shipment-ref='"+esc(x.r.reference)+"'>Complete shipment details</button></div></div>").join(""):"<p class='quiet'>All listed planning fields are complete.</p>"}
+function refreshDocumentOptions(){const sel=$("documentShipment");if(!sel)return;const value=sel.value;sel.innerHTML="<option value=''>Select a shipment</option>"+cleaned.map(r=>"<option value='"+esc(r.reference||"")+"'>"+esc((r.reference||"Shipment")+" — "+(r.origin||"?")+" to "+(r.destination||"?"))+"</option>").join("");if(cleaned.some(r=>String(r.reference)===value))sel.value=value}
+const docFields=[["exporter","Exporter / seller"],["consignee","Consignee / buyer"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["quantity","Quantity"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"]];
+function prepareDocument(){const ref=$("documentShipment").value,r=cleaned.find(x=>String(x.reference)===ref),type=$("documentType").value;if(!r){$("documentMissing").textContent="Select a shipment first.";return}const extra=docFields.map(([k,label])=>({k,label,value:r[k]||""}));const container=$("documentFields");container.innerHTML=extra.map(f=>"<label>"+esc(f.label)+"<input data-document-field='"+f.k+"' value='"+esc(f.value)+"' placeholder='Enter "+esc(f.label.toLowerCase())+"'></label>").join("")+"<button type='button' id='saveDocumentFields'>Save details to shipment</button>";$("saveDocumentFields").onclick=()=>{const patch={};container.querySelectorAll("[data-document-field]").forEach(el=>patch[el.dataset.documentField]=el.value.trim());saveShipment(ref,patch);buildDraft(ref,type)};buildDraft(ref,type)}
+function buildDraft(ref,type){const r=cleaned.find(x=>String(x.reference)===String(ref));if(!r)return;const missing=[];const v=(k,label)=>{const value=String(r[k]||"").trim();if(!value)missing.push(label);return value||"[MISSING]"};const headings={invoice:"COMMERCIAL INVOICE",packing:"PACKING LIST",bill:"BILL OF LADING — DRAFT",instructions:"SHIPPING INSTRUCTIONS"};const lines=["SHIFT — "+headings[type],"WORKING DRAFT — COMPLETE AND REVIEW BEFORE USE","", "Shipment reference: "+v("reference","Shipment reference"),"Exporter / seller: "+v("exporter","Exporter / seller"),"Consignee / buyer: "+v("consignee","Consignee / buyer"),"Carrier: "+v("carrier","Carrier"),"Mode: "+(r.mode||"[MISSING]"),"Origin: "+v("origin","Origin"),"Destination: "+v("destination","Destination"),"Planned departure: "+v("plannedDeparture","Planned departure"),"ETA: "+(r.eta||"Not supplied"),"Container / tracking reference: "+(r.container||r.tracking||"Not supplied"),"","GOODS AND COMMERCIAL DETAILS","Description: "+v("goodsDescription","Goods description"),"Quantity: "+v("quantity","Quantity"),"Unit value: "+v("unitValue","Unit value"),"Currency: "+v("currency","Currency"),"Total value: "+v("totalValue","Total value"),"Incoterms: "+v("incoterms","Incoterms"),"Invoice number: "+v("invoiceNumber","Invoice number"),"Invoice date: "+v("invoiceDate","Invoice date"),"","Source: uploaded register and user-completed fields.","Missing fields must be completed and verified before use. This is not a carrier-issued or legally validated document."];$("documentPreview").value=lines.join("\n");$("documentMissing").innerHTML=missing.length?"<strong>"+missing.length+" fields need completion</strong><br>"+missing.map(esc).join(" · "):"<strong>Required fields are populated.</strong> Review all details before use.";$("downloadDocument").disabled=false;$("printDocument").disabled=false}
+function setupIntelligence(){
+ const query=$("intelQuery"),results=$("intelResults"),topics=$("intelTopics"),suggestions=$("intelSuggestions");if(!query||!results||!topics)return;
+ const routes=[...new Set(cleaned.map(r=>[r.origin,r.destination].filter(Boolean).join(" → ")).filter(Boolean))].slice(0,6);
+ const carriers=[...new Set(cleaned.map(r=>r.carrier).filter(Boolean))].slice(0,3);
+ if(suggestions){suggestions.innerHTML=[...routes,...carriers].map(value=>"<button type='button'>"+esc(value)+"</button>").join("");suggestions.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{query.value=btn.textContent;searchIntel()})}
+ async function searchWeather(){
+  const place=query.value.trim();if(!place){results.innerHTML="<p class='quiet'>Enter a port, city or coastal location to check its weather.</p>";return;}
+  results.innerHTML="<p class='quiet'>Loading current conditions and short-range forecast…</p>";
+  try{
+   const response=await fetch("/api/intelligence?type=weather&place="+encodeURIComponent(place));
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"Weather source unavailable");
+   const locations=data.locations||[];
+   results.innerHTML=locations.map(x=>x.missing?"<article class='intelResult'><strong>"+esc(x.name)+"</strong><small>Location not found. Try a nearby city or port city.</small></article>":"<article class='intelResult'><strong>"+esc(x.requested||x.name)+"</strong><small>"+(x.fallback?"Nearby weather station: "+esc(x.name)+" · ":"")+"Current conditions · "+esc(x.current.time||"Latest available")+" · Open-Meteo</small><p>"+esc(String(x.current.temperature_2m??"—")+" "+(x.units.temperature_2m||"°C")+" · Wind "+String(x.current.wind_speed_10m??"—")+" "+(x.units.wind_speed_10m||"km/h")+" · Precipitation "+String(x.current.precipitation??"—")+" "+(x.units.precipitation||"mm"))+"</p><small>Next 24 hours · Peak gust "+esc(String(Math.round(x.peakGust))+" "+(x.units.wind_speed_10m||"km/h"))+" · Highest hourly precipitation probability "+esc(String(Math.round(x.peakRain))+"%")+"</small></article>").join("");
+  }catch(error){results.innerHTML="<p class='quiet'>Weather data could not be loaded. Try a nearby city or check the connection.</p>";}
+ }
+ async function searchIntel(topic){
+  const userTerm=query.value.trim(),topicTerm=topic||"port congestion OR port closure OR terminal disruption OR shipping route disruption OR maritime security OR carrier service advisory OR customs regulation OR trade restriction OR shipping strike OR severe weather";
+  if(!userTerm&&!topic){results.innerHTML="<p class='quiet'>Enter a location, route, carrier or choose a topic.</p>";return;}
+  const searchTerm=[userTerm,topicTerm,"shipping OR maritime OR logistics OR port OR freight"].filter(Boolean).join(" ");
+  results.innerHTML="<p class='quiet'>Searching recent external reporting…</p>";
+  try{
+   const response=await fetch("/api/intelligence?type=news&q="+encodeURIComponent(searchTerm));
+   const data=await response.json();if(!response.ok)throw new Error(data.error||"External reporting unavailable");
+   const articles=Array.isArray(data.articles)?data.articles:[];
+   if(!articles.length){results.innerHTML="<p class='quiet'>No matching reports from the last 30 days. Try a broader place name or another topic.</p>";return;}
+   const articleMarkup=articles.map(a=>{
+    const rawDate=String(a.seendate||"");const parsedDate=new Date(rawDate);const date=Number.isNaN(parsedDate.getTime())?rawDate:parsedDate.toLocaleString();
+    const domain=a.domain||(()=>{try{return new URL(a.url).hostname.replace(/^www\./,"")}catch(e){return "External source"}})();
+    return "<article class='intelResult'><a href='"+esc(a.url||"#")+"' target='_blank' rel='noopener'>"+esc(a.title||"Untitled report")+"</a><small>"+esc(domain)+" · "+esc(date||"Publication date not supplied")+"</small><span>Public report · Review source before treating as operationally confirmed</span></article>";
+   }).join("");
+   const terms=userTerm.toLowerCase().split(/\s+/).filter(x=>x.length>2);
+   const related=cleaned.filter(r=>{const hay=[r.origin,r.destination,r.carrier,r.vessel,r.service,[r.origin,r.destination].filter(Boolean).join(" ")].join(" ").toLowerCase();return terms.length>0&&terms.some(term=>hay.includes(term))});
+   const relatedMarkup=related.length?"<section class='intelRelated'><h4>Shipment records matching this search</h4>"+related.slice(0,8).map(r=>"<button type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"'><strong>"+esc(r.reference||"Shipment")+"</strong><span>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span></button>").join("")+"<p>These records match the search terms. This is not confirmation that a report affects the shipment.</p></section>":"";
+   results.innerHTML=articleMarkup+relatedMarkup;
+  }catch(error){results.innerHTML="<p class='quiet'>External reporting could not be loaded right now. Check the connection and try again.</p>";}
+ }
+ $("intelSearchButton").onclick=()=>searchIntel();
+ query.onkeydown=e=>{if(e.key==="Enter")searchIntel()};
+ topics.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{topics.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===btn));if(btn.dataset.topic==="weather")searchWeather();else searchIntel(btn.dataset.topic)});
+}
+restore();
+persist();
+if(typeof render==="function")render();
+refreshPlanning();refreshDocumentOptions();setupIntelligence();
+$("makeDocument").onclick=prepareDocument;
+$("documentShipment").addEventListener("change",()=>{$("documentFields").innerHTML="";$("documentPreview").value="";$("documentMissing").textContent="Select a document and prepare it to review available fields.";$("downloadDocument").disabled=true;$("printDocument").disabled=true});
+document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{if(btn.dataset.view==="intelligence")setupIntelligence()}));
+window.shiftSaveShipment=saveShipment;
+window.shiftRefreshPlanning=refreshPlanning;
+window.shiftPrepareDocument=prepareDocument;
+window.addEventListener("pageshow",()=>{try{const saved=JSON.parse(localStorage.getItem(snapshotKey())||"null");if(Array.isArray(saved)){const map=new Map(saved.map(r=>[String(r.reference),r]));cleaned=cleaned.map(r=>({...r,...(map.get(String(r.reference))||{})}));render();refreshPlanning();refreshDocumentOptions();}}catch(e){}});
+})();
+</script>
+<script>
 /* Preview-only register: loaded only when ?demo=1 is present. */
 (()=> {
   if(new URLSearchParams(location.search).get("demo")!=="1") return;
@@ -768,77 +840,6 @@ byId("printDocument").addEventListener("click",()=>{const w=window.open("","_bla
   if(main)main.insertBefore(banner,main.firstChild);
   const source=document.getElementById("overviewSource");
   if(source)source.textContent="Demonstration register with sample shipment records. No live carrier events or route positions are connected.";
-})();
-</script></body></html>");w.document.close();w.print()});
-byId("documentShipment").addEventListener("change",()=>{byId("documentPreview").value="";byId("documentMissing").textContent="Prepare a document to see available fields and missing information.";byId("downloadDocument").disabled=true;byId("printDocument").disabled=true});
-refreshPlanning();refreshDocumentShipments();
-})();</script>
-<script>
-(function(){
-const $=id=>document.getElementById(id);
-const stateKey="shift-workflow-v1";
-function parseShiftDate(v){if(!v)return null;const str=String(v).trim();let d;if(/^\d{4}-\d{2}-\d{2}$/.test(str)){const [y,m,day]=str.split("-").map(Number);d=new Date(y,m-1,day)}else d=new Date(str);return Number.isNaN(d.getTime())?null:d}
-function openView(name){const b=document.querySelector(".workspaceNavBtn[data-view='"+name+"']");if(b)b.click();if(name==="documents")refreshDocumentOptions()}
-function snapshotKey(){return stateKey+":"+((cleaned||[]).map(r=>r.reference).join("|"))}
-function persist(){try{localStorage.setItem(snapshotKey(),JSON.stringify(cleaned))}catch(e){}}
-function restore(){try{const saved=JSON.parse(localStorage.getItem(snapshotKey())||"null");if(Array.isArray(saved)){const map=new Map(saved.map(r=>[String(r.reference),r]));cleaned=cleaned.map(r=>({...r,...(map.get(String(r.reference))||{})}))}}catch(e){}}
-function saveShipment(ref,patch){const i=cleaned.findIndex(r=>String(r.reference)===String(ref));if(i<0)return;cleaned[i]={...cleaned[i],...patch,_edited:true};persist();if(typeof render==="function")render();refreshPlanning();refreshDocumentOptions()}
-function refreshPlanning(){const list=$("planningList"),schedule=$("planningSchedule"),readiness=$("readinessList");if(!list)return;const rows=cleaned.filter(r=>stageOf(r)==="planning").sort((a,b)=>(parseShiftDate(a.plannedDeparture)?.getTime()||Infinity)-(parseShiftDate(b.plannedDeparture)?.getTime()||Infinity));const row=r=>"<button class='shipmentRow' data-shipment-ref='"+esc(r.reference)+"' type='button'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Not assigned")+"</span><span class='shipDate'>"+esc(r.plannedDeparture||"Not scheduled")+"</span><span class='shipState'>"+(r.plannedDeparture?"Scheduled":"Needs date")+"</span></button>";list.innerHTML=rows.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned departure</span><span>Readiness</span></div>"+rows.map(row).join(""):"<p class='quiet'>No upcoming shipments.</p>";if($("planningViewCount"))$("planningViewCount").textContent=rows.length+" shipments";const dated=rows.filter(r=>r.plannedDeparture);schedule.innerHTML=dated.length?dated.map(r=>"<div class='scheduleItem'><span class='scheduleDate'>"+esc(r.plannedDeparture)+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span></div>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";const checks=["plannedDeparture","origin","destination","carrier"];const labels={plannedDeparture:"planned departure",origin:"origin",destination:"destination",carrier:"carrier"};const incomplete=rows.map(r=>({r,missing:checks.filter(k=>!String(r[k]||"").trim())})).filter(x=>x.missing.length);readiness.innerHTML=incomplete.length?incomplete.map(x=>"<div class='readinessItem'><strong>"+esc(x.r.reference)+"</strong><div class='readinessText'>"+esc((x.r.origin||"?")+" → "+(x.r.destination||"?"))+"<span>Missing: "+esc(x.missing.map(k=>labels[k]).join(", "))+"</span><button type='button' data-shipment-ref='"+esc(x.r.reference)+"'>Complete shipment details</button></div></div>").join(""):"<p class='quiet'>All listed planning fields are complete.</p>"}
-function refreshDocumentOptions(){const sel=$("documentShipment");if(!sel)return;const value=sel.value;sel.innerHTML="<option value=''>Select a shipment</option>"+cleaned.map(r=>"<option value='"+esc(r.reference||"")+"'>"+esc((r.reference||"Shipment")+" — "+(r.origin||"?")+" to "+(r.destination||"?"))+"</option>").join("");if(cleaned.some(r=>String(r.reference)===value))sel.value=value}
-const docFields=[["exporter","Exporter / seller"],["consignee","Consignee / buyer"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["quantity","Quantity"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"]];
-function prepareDocument(){const ref=$("documentShipment").value,r=cleaned.find(x=>String(x.reference)===ref),type=$("documentType").value;if(!r){$("documentMissing").textContent="Select a shipment first.";return}const extra=docFields.map(([k,label])=>({k,label,value:r[k]||""}));const container=$("documentFields");container.innerHTML=extra.map(f=>"<label>"+esc(f.label)+"<input data-document-field='"+f.k+"' value='"+esc(f.value)+"' placeholder='Enter "+esc(f.label.toLowerCase())+"'></label>").join("")+"<button type='button' id='saveDocumentFields'>Save details to shipment</button>";$("saveDocumentFields").onclick=()=>{const patch={};container.querySelectorAll("[data-document-field]").forEach(el=>patch[el.dataset.documentField]=el.value.trim());saveShipment(ref,patch);buildDraft(ref,type)};buildDraft(ref,type)}
-function buildDraft(ref,type){const r=cleaned.find(x=>String(x.reference)===String(ref));if(!r)return;const missing=[];const v=(k,label)=>{const value=String(r[k]||"").trim();if(!value)missing.push(label);return value||"[MISSING]"};const headings={invoice:"COMMERCIAL INVOICE",packing:"PACKING LIST",bill:"BILL OF LADING — DRAFT",instructions:"SHIPPING INSTRUCTIONS"};const lines=["SHIFT — "+headings[type],"WORKING DRAFT — COMPLETE AND REVIEW BEFORE USE","", "Shipment reference: "+v("reference","Shipment reference"),"Exporter / seller: "+v("exporter","Exporter / seller"),"Consignee / buyer: "+v("consignee","Consignee / buyer"),"Carrier: "+v("carrier","Carrier"),"Mode: "+(r.mode||"[MISSING]"),"Origin: "+v("origin","Origin"),"Destination: "+v("destination","Destination"),"Planned departure: "+v("plannedDeparture","Planned departure"),"ETA: "+(r.eta||"Not supplied"),"Container / tracking reference: "+(r.container||r.tracking||"Not supplied"),"","GOODS AND COMMERCIAL DETAILS","Description: "+v("goodsDescription","Goods description"),"Quantity: "+v("quantity","Quantity"),"Unit value: "+v("unitValue","Unit value"),"Currency: "+v("currency","Currency"),"Total value: "+v("totalValue","Total value"),"Incoterms: "+v("incoterms","Incoterms"),"Invoice number: "+v("invoiceNumber","Invoice number"),"Invoice date: "+v("invoiceDate","Invoice date"),"","Source: uploaded register and user-completed fields.","Missing fields must be completed and verified before use. This is not a carrier-issued or legally validated document."];$("documentPreview").value=lines.join("\n");$("documentMissing").innerHTML=missing.length?"<strong>"+missing.length+" fields need completion</strong><br>"+missing.map(esc).join(" · "):"<strong>Required fields are populated.</strong> Review all details before use.";$("downloadDocument").disabled=false;$("printDocument").disabled=false}
-function setupIntelligence(){
- const query=$("intelQuery"),results=$("intelResults"),topics=$("intelTopics"),suggestions=$("intelSuggestions");if(!query||!results||!topics)return;
- const routes=[...new Set(cleaned.map(r=>[r.origin,r.destination].filter(Boolean).join(" → ")).filter(Boolean))].slice(0,6);
- const carriers=[...new Set(cleaned.map(r=>r.carrier).filter(Boolean))].slice(0,3);
- if(suggestions){suggestions.innerHTML=[...routes,...carriers].map(value=>"<button type='button'>"+esc(value)+"</button>").join("");suggestions.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{query.value=btn.textContent;searchIntel()})}
- async function searchWeather(){
-  const place=query.value.trim();if(!place){results.innerHTML="<p class='quiet'>Enter a port, city or coastal location to check its weather.</p>";return;}
-  results.innerHTML="<p class='quiet'>Loading current conditions and short-range forecast…</p>";
-  try{
-   const response=await fetch("/api/intelligence?type=weather&place="+encodeURIComponent(place));
-   const data=await response.json();if(!response.ok)throw new Error(data.error||"Weather source unavailable");
-   const locations=data.locations||[];
-   results.innerHTML=locations.map(x=>x.missing?"<article class='intelResult'><strong>"+esc(x.name)+"</strong><small>Location not found. Try a nearby city or port city.</small></article>":"<article class='intelResult'><strong>"+esc(x.requested||x.name)+"</strong><small>"+(x.fallback?"Nearby weather station: "+esc(x.name)+" · ":"")+"Current conditions · "+esc(x.current.time||"Latest available")+" · Open-Meteo</small><p>"+esc(String(x.current.temperature_2m??"—")+" "+(x.units.temperature_2m||"°C")+" · Wind "+String(x.current.wind_speed_10m??"—")+" "+(x.units.wind_speed_10m||"km/h")+" · Precipitation "+String(x.current.precipitation??"—")+" "+(x.units.precipitation||"mm"))+"</p><small>Next 24 hours · Peak gust "+esc(String(Math.round(x.peakGust))+" "+(x.units.wind_speed_10m||"km/h"))+" · Highest hourly precipitation probability "+esc(String(Math.round(x.peakRain))+"%")+"</small></article>").join("");
-  }catch(error){results.innerHTML="<p class='quiet'>Weather data could not be loaded. Try a nearby city or check the connection.</p>";}
- }
- async function searchIntel(topic){
-  const userTerm=query.value.trim(),topicTerm=topic||"port congestion OR port closure OR terminal disruption OR shipping route disruption OR maritime security OR carrier service advisory OR customs regulation OR trade restriction OR shipping strike OR severe weather";
-  if(!userTerm&&!topic){results.innerHTML="<p class='quiet'>Enter a location, route, carrier or choose a topic.</p>";return;}
-  const searchTerm=[userTerm,topicTerm,"shipping OR maritime OR logistics OR port OR freight"].filter(Boolean).join(" ");
-  results.innerHTML="<p class='quiet'>Searching recent external reporting…</p>";
-  try{
-   const response=await fetch("/api/intelligence?type=news&q="+encodeURIComponent(searchTerm));
-   const data=await response.json();if(!response.ok)throw new Error(data.error||"External reporting unavailable");
-   const articles=Array.isArray(data.articles)?data.articles:[];
-   if(!articles.length){results.innerHTML="<p class='quiet'>No matching reports from the last 30 days. Try a broader place name or another topic.</p>";return;}
-   const articleMarkup=articles.map(a=>{
-    const rawDate=String(a.seendate||"");const parsedDate=new Date(rawDate);const date=Number.isNaN(parsedDate.getTime())?rawDate:parsedDate.toLocaleString();
-    const domain=a.domain||(()=>{try{return new URL(a.url).hostname.replace(/^www\./,"")}catch(e){return "External source"}})();
-    return "<article class='intelResult'><a href='"+esc(a.url||"#")+"' target='_blank' rel='noopener'>"+esc(a.title||"Untitled report")+"</a><small>"+esc(domain)+" · "+esc(date||"Publication date not supplied")+"</small><span>Public report · Review source before treating as operationally confirmed</span></article>";
-   }).join("");
-   const terms=userTerm.toLowerCase().split(/\s+/).filter(x=>x.length>2);
-   const related=cleaned.filter(r=>{const hay=[r.origin,r.destination,r.carrier,r.vessel,r.service,[r.origin,r.destination].filter(Boolean).join(" ")].join(" ").toLowerCase();return terms.length>0&&terms.some(term=>hay.includes(term))});
-   const relatedMarkup=related.length?"<section class='intelRelated'><h4>Shipment records matching this search</h4>"+related.slice(0,8).map(r=>"<button type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"'><strong>"+esc(r.reference||"Shipment")+"</strong><span>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span></button>").join("")+"<p>These records match the search terms. This is not confirmation that a report affects the shipment.</p></section>":"";
-   results.innerHTML=articleMarkup+relatedMarkup;
-  }catch(error){results.innerHTML="<p class='quiet'>External reporting could not be loaded right now. Check the connection and try again.</p>";}
- }
- $("intelSearchButton").onclick=()=>searchIntel();
- query.onkeydown=e=>{if(e.key==="Enter")searchIntel()};
- topics.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{topics.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===btn));if(btn.dataset.topic==="weather")searchWeather();else searchIntel(btn.dataset.topic)});
-}
-restore();
-persist();
-if(typeof render==="function")render();
-refreshPlanning();refreshDocumentOptions();setupIntelligence();
-$("makeDocument").onclick=prepareDocument;
-$("documentShipment").addEventListener("change",()=>{$("documentFields").innerHTML="";$("documentPreview").value="";$("documentMissing").textContent="Select a document and prepare it to review available fields.";$("downloadDocument").disabled=true;$("printDocument").disabled=true});
-document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{if(btn.dataset.view==="intelligence")setupIntelligence()}));
-window.shiftSaveShipment=saveShipment;
-window.shiftRefreshPlanning=refreshPlanning;
-window.shiftPrepareDocument=prepareDocument;
-window.addEventListener("pageshow",()=>{try{const saved=JSON.parse(localStorage.getItem(snapshotKey())||"null");if(Array.isArray(saved)){const map=new Map(saved.map(r=>[String(r.reference),r]));cleaned=cleaned.map(r=>({...r,...(map.get(String(r.reference))||{})}));render();refreshPlanning();refreshDocumentOptions();}}catch(e){}});
 })();
 </script>
 </body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_5v4cSNTt3XxRLxAPn73dA9yhntkS" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_2PcsHBC6Cfp7UeucQUUWTUZoQZMn" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_33xq6G1ELvwQCmdP8bhSYhCG7uQk" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_HJVBk7YohhjVU8cfXw6TRGy2XFSc" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_BiTSAK2CMXxgeSXFB3jjXg49WNMF" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_Hr8VRYq5pojwwhgswMLZj3a319SE" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_7QPZAB6tBzaPLVya1rHM7Z1AwzV3" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_2J8zeif7x3rHjjUFL3VKrS8yYnk9" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_Fum4Sh9DbwJ2FzN5E77FF1rCu4nA" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_9rQtfaNks21ab8jPKHnDFMKRUahN" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
