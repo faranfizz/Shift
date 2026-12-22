@@ -350,6 +350,10 @@ body.workspace-page .chartFilterResults .shipmentRow{color:#303830;border-color:
 @media(max-width:760px){body.workspace-page .flowCharts{grid-template-columns:1fr;gap:20px}body.workspace-page .flowChartBlock+.flowChartBlock{border-left:0;border-top:1px solid #edf0eb;padding:18px 0 0}body.workspace-page .flowPanel{padding:18px}body.workspace-page .dateChart{gap:4px}}
  
 /* Overview: quiet, editorial operations view */
+body.workspace-page .metricAction{appearance:none;-webkit-appearance:none;width:100%;background:transparent;text-align:left;cursor:pointer;color:inherit;font-family:inherit}
+body.workspace-page .metricAction:hover strong{color:#52694b}
+body.workspace-page .metricAction:focus-visible{outline:2px solid #52694b;outline-offset:3px}
+
 body.workspace-page .workspaceMain{padding-top:42px}
 body.workspace-page .morningSummary{padding:7px 0 29px;max-width:980px}
 body.workspace-page .greeting{font:500 13px/1.4 var(--body);color:#778174;margin-bottom:12px}
@@ -452,10 +456,10 @@ body.workspace-page .chartFilterResults,body.workspace-page .flowPanel{display:n
 <div class="workspaceContent">
 <div class="workspaceView active" id="view-overview">
 <div class="morningSummary"><div class="greeting" id="greeting">Good afternoon</div><h3 id="overviewStatement">Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
-<div class="overviewMetrics"><div class="metricItem"><span>Total shipments</span><strong id="overviewTotal">0</strong></div><div class="metricItem"><span>In transit</span><strong id="activeCount">0</strong></div><div class="metricItem"><span>Planned</span><strong id="planningCount">0</strong></div><div class="metricItem"><span>Needs attention</span><strong id="attentionCount">0</strong></div><div class="metricItem"><span>Delivered</span><strong id="deliveredCount">0</strong></div></div>
+<div class="overviewMetrics"><div class="metricItem"><span>Total shipments</span><strong id="overviewTotal">0</strong></div><button class="metricItem metricAction" type="button" data-open-view="tracking" aria-label="Open tracking"><span>In transit</span><strong id="activeCount">0</strong></button><div class="metricItem"><span>Planned</span><strong id="planningCount">0</strong></div><div class="metricItem"><span>Needs attention</span><strong id="attentionCount">0</strong></div><div class="metricItem"><span>Delivered</span><strong id="deliveredCount">0</strong></div></div>
 <div class="operationsGrid">
 <section class="operationsSchedule">
- <div class="operationsHeading"><div><span class="sectionKicker">UP NEXT</span><h3>Upcoming operations</h3></div><span class="operationsRange">Next 30 days</span></div>
+ <div class="operationsHeading"><div><span class="sectionKicker">UP NEXT</span><h3>Upcoming operations</h3></div><span class="operationsRange">Register dates · next 30 days</span></div>
  <div id="upcomingOperations" class="operationList"><p class="quiet">Upload a register with planned departure dates or ETAs to see upcoming movements.</p></div>
 </section>
 <section class="updatesPanel">
@@ -463,11 +467,8 @@ body.workspace-page .chartFilterResults,body.workspace-page .flowPanel{display:n
  <div id="attentionList" class="findingList"><p class="quiet">No shipment data loaded.</p></div>
 </section>
 </div>
-<section class="overviewTransit">
- <div class="transitHeading"><h3>In transit</h3><button class="inlineLink" data-open-view="tracking">View all</button></div>
- <div id="overviewTracking" class="miniList"><p class="quiet">No active shipments yet.</p></div>
-</section>
-<div class="legacyMetrics" aria-hidden="true"><div id="overviewPlanning"></div><span id="unknownCount">0</span><span id="activeCountMirror">0</span><span id="planningCountMirror">0</span><span id="deliveredCountMirror">0</span><span id="planningReadout">0</span><span id="activeReadout">0</span><span id="deliveredReadout">0</span><span id="unknownReadout">0</span><span id="visualTotal">0</span><span id="overviewSourceFoot"></span><span id="attentionCountBottom">0</span><div id="attentionListBottom"></div><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
+
+<div class="legacyMetrics" aria-hidden="true"><div id="overviewPlanning"></div><div id="overviewTracking"></div><span id="unknownCount">0</span><span id="activeCountMirror">0</span><span id="planningCountMirror">0</span><span id="deliveredCountMirror">0</span><span id="planningReadout">0</span><span id="activeReadout">0</span><span id="deliveredReadout">0</span><span id="unknownReadout">0</span><span id="visualTotal">0</span><span id="overviewSourceFoot"></span><span id="attentionCountBottom">0</span><div id="attentionListBottom"></div><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
 <div class="legacyMetrics" aria-hidden="true"><span id="unknownCount">0</span><span id="activeCountMirror">0</span><span id="planningCountMirror">0</span><span id="deliveredCountMirror">0</span><span id="planningReadout">0</span><span id="activeReadout">0</span><span id="deliveredReadout">0</span><span id="unknownReadout">0</span><span id="visualTotal">0</span><span id="overviewSourceFoot"></span><span id="attentionCountBottom">0</span><div id="attentionListBottom"></div><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
 </div><div class="workspaceView" id="view-planning"><div class="viewIntro"><div><h3>Planning</h3><p>Upcoming shipments</p></div><span class="viewCount" id="planningViewCount">0 shipments</span></div><div class="planningTools"><section class="planningRegister"><div class="sectionLine"><h4>Upcoming shipments</h4><span>Planned departure</span></div><div id="planningList" class="shipmentList"><p class="quiet">No upcoming shipments.</p></div></section><section class="planningLower"><div><div class="sectionLine"><h4>Departure schedule</h4><span>By planned date</span></div><div id="planningSchedule" class="scheduleList"><p class="quiet">No scheduled departures.</p></div></div><div><div class="sectionLine"><h4>Readiness review</h4><span>Information to complete</span></div><div id="readinessList" class="readinessList"><p class="quiet">No shipments to review.</p></div></div></section></div></div><div class="workspaceView" id="view-tracking"><div class="viewIntro"><div><h3>Tracking</h3><p>Tracking readiness across all imported shipments. Carrier updates are not connected yet.</p></div><span class="viewCount" id="trackingViewCount">0 shipments</span></div>
 <section class="trackingSetup"><div class="trackingSetupHead"><div><h4>Set up shipment tracking</h4><p>Add carrier identifiers in your spreadsheet, or connect an email account when that option becomes available.</p></div><span class="trackingCoverage" id="trackingCoverage">0 of 0 ready</span></div>
@@ -560,7 +561,7 @@ function render(){
  document.getElementById("deliveredSegment").style.width=(delivered.length/total*100)+"%";
  document.getElementById("unknownSegment").style.width=(unknown.length/total*100)+"%";
  const now=new Date(),hour=now.getHours(),greeting=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";document.getElementById("greeting").textContent=greeting;
- document.getElementById("overviewStatement").textContent=cleaned.length?"We have "+active.length+" shipments in transit, "+planning.length+" planned, "+delivered.length+" delivered and "+attention.length+" need attention.":"Upload your shipment data to see what is planned, moving and needs attention.";
+ document.getElementById("overviewStatement").textContent=cleaned.length?(attention.length?attention.length+" shipments need your attention.":"No detected issues across your shipment register."):"Upload your shipment data to get started.";
  document.getElementById("visualTotal").textContent=cleaned.length+" shipments";
  document.getElementById("overviewSource").textContent=cleaned.length?"Here is the current picture from your uploaded records. Open any shipment for its details. Dates and ETAs are supplied values until confirmed by a carrier event.":"No shipment data has been imported yet.";
  document.getElementById("attentionCount").textContent=attention.length;
