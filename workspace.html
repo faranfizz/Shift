@@ -451,7 +451,7 @@ body.workspace-page .workspaceView#view-planning,body.workspace-page .workspaceV
 
 
 /* Compact, balanced shipment overview */
-body.workspace-page .greeting{font:600 18px/1.2 var(--display);color:#747d72;margin-bottom:9px}
+body.workspace-page .greeting{font:700 18px/1.18 var(--display);letter-spacing:-.055em;color:#252c25;margin-bottom:9px}
 body.workspace-page .morningSummary h3{font:700 clamp(27px,3vw,36px)/1.18 var(--display);letter-spacing:-.055em}
 body.workspace-page .overviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #dfe4db;border-left:1px solid #dfe4db}
 body.workspace-page .overviewGroup{min-width:0;padding:22px 25px 20px;border-right:1px solid #dfe4db;border-bottom:1px solid #dfe4db;background:transparent}
@@ -498,7 +498,7 @@ body.workspace-page .operationDetails{gap:3px}
 body.workspace-page .operationDetails strong{font-size:12px}
 body.workspace-page .operationDetails small{font-size:11px}
 body.workspace-page .operationType{font-size:10px}
-body.workspace-page .operationFlag{display:inline-flex;align-items:center;margin-top:4px;padding:3px 7px;border-radius:3px;background:#f3eee9;color:#9a6657;font:500 10px/1.2 var(--body)}
+body.workspace-page .operationFlag{display:inline-flex;align-items:center;margin-top:4px;padding:3px 7px;border-radius:3px;background:#f6e3df;color:#b34f43;font:600 10px/1.2 var(--body)}
 body.workspace-page .operationFlag.clear{background:#eef1eb;color:#71806a}
 body.workspace-page .overviewFooter{display:flex;justify-content:space-between;gap:16px;padding-top:14px;color:#858d82;font:12px var(--body)}
 @media(max-width:760px){body.workspace-page .overviewOperationsGrid{grid-template-columns:1fr;gap:28px}}
@@ -597,8 +597,8 @@ function operationTimelineRow(r,type){const rawDate=type==="Planned departure"?(
 function renderUpcomingOperations(planning,active,delivered){
  const today=new Date();today.setHours(0,0,0,0);const limit=new Date(today);limit.setDate(limit.getDate()+30);
  const events=[];planning.forEach(r=>{const d=parseDateValue(r.plannedDeparture);if(d){d.setHours(0,0,0,0);if(d>=today&&d<=limit)events.push({r,date:d,type:"Planned departure"})}});active.forEach(r=>{const d=parseDateValue(r.eta);if(d){d.setHours(0,0,0,0);if(d>=today&&d<=limit)events.push({r,date:d,type:"Expected arrival"})}});
- events.sort((a,b)=>a.date-b.date);const upcoming=document.getElementById("upcomingOperations");if(upcoming){upcoming.innerHTML=events.length?events.map(x=>operationTimelineRow(x.r,x.type)).join(""):"<p class='quiet operationEmpty'>No upcoming departures or arrivals in the next 30 days.</p>"}const upcomingCount=document.getElementById("planningCount");if(upcomingCount)upcomingCount.textContent=events.length;
- const transit=document.getElementById("inTransitOperations");if(transit){const rows=active.slice().sort((a,b)=>(parseDateValue(a.eta)||new Date(8640000000000000))-(parseDateValue(b.eta)||new Date(8640000000000000)));transit.innerHTML=rows.length?rows.map(r=>operationTimelineRow(r,"Expected arrival")).join(""):"<p class='quiet operationEmpty'>No shipments currently in transit.</p>"}
+ events.sort((a,b)=>(Number(isAttention(b.r))-Number(isAttention(a.r)))||(a.date-b.date));const upcoming=document.getElementById("upcomingOperations");if(upcoming){upcoming.innerHTML=events.length?events.map(x=>operationTimelineRow(x.r,x.type)).join(""):"<p class='quiet operationEmpty'>No upcoming departures or arrivals in the next 30 days.</p>"}const upcomingCount=document.getElementById("planningCount");if(upcomingCount)upcomingCount.textContent=events.length;
+ const transit=document.getElementById("inTransitOperations");if(transit){const rows=active.slice().sort((a,b)=>(Number(isAttention(b))-Number(isAttention(a)))||((parseDateValue(a.eta)||new Date(8640000000000000))-(parseDateValue(b.eta)||new Date(8640000000000000))));transit.innerHTML=rows.length?rows.map(r=>operationTimelineRow(r,"Expected arrival")).join(""):"<p class='quiet operationEmpty'>No shipments currently in transit.</p>"}
  const completed=document.getElementById("deliveredOperations");if(completed){const rows=delivered.slice().sort((a,b)=>(parseDateValue(b.actualDelivery||b.eta)||new Date(0))-(parseDateValue(a.actualDelivery||a.eta)||new Date(0)));completed.innerHTML=rows.length?rows.map(r=>operationTimelineRow(r,"Delivered")).join(""):"<p class='quiet operationEmpty'>No delivered shipments were identified in the uploaded data.</p>"}const deliveredCount=document.getElementById("deliveredOverviewCount");if(deliveredCount)deliveredCount.textContent=delivered.length;
 }
 function render(){
