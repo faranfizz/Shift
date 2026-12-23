@@ -795,3 +795,137 @@ window.addEventListener("pageshow",()=>{try{const saved=JSON.parse(localStorage.
 </script>
 </body></html><script async data-explicit-opt-in="true" data-deployment-id="dpl_5v4cSNTt3XxRLxAPn73dA9yhntkS" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_2PcsHBC6Cfp7UeucQUUWTUZoQZMn" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_33xq6G1ELvwQCmdP8bhSYhCG7uQk" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_HJVBk7YohhjVU8cfXw6TRGy2XFSc" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_BiTSAK2CMXxgeSXFB3jjXg49WNMF" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_Hr8VRYq5pojwwhgswMLZj3a319SE" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_7QPZAB6tBzaPLVya1rHM7Z1AwzV3" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_2J8zeif7x3rHjjUFL3VKrS8yYnk9" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_Fum4Sh9DbwJ2FzN5E77FF1rCu4nA" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_9rQtfaNks21ab8jPKHnDFMKRUahN" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
 <script async data-explicit-opt-in="true" data-deployment-id="dpl_5vQkKfWRgZPKRERjUZHn2Tk2kw3v" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_9GTgX8ASo7aUR7D3CMXs9zMzYqGY" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_GEfKUof4jvJ7H1bW1RLFajbmeVzd" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_D3wrbpPXmBwe3nFRWmSaHQgVYwC5" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_9yFbMY5W38bYj8wQsDajuUHizDWi" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_69iLB9gi9R8KCTGQuxRv7SF3WSjj" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_H6zjnV1yMxib8cosFqE87EU7Nm5N" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
+
+<style id="shift-operations-redesign">
+/* Operations queue — replaces the overview dashboard with a working register */
+body.workspace-page #view-overview{padding-top:4px}
+body.workspace-page #view-overview>.morningSummary,
+body.workspace-page #view-overview>.overviewMetrics,
+body.workspace-page #view-overview>.operationsGrid,
+body.workspace-page #view-overview>.legacyMetrics,
+body.workspace-page #view-overview>.overviewMainGrid,
+body.workspace-page #view-overview>.overviewColumns,
+body.workspace-page #view-overview>.overviewVisual,
+body.workspace-page #view-overview>.flowPanel,
+body.workspace-page #view-overview>.overviewActions{display:none!important}
+#shiftOpsQueue{width:100%;max-width:1500px}
+.shiftQueueTop{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:4px 0 23px;border-bottom:1px solid #dfe4dc}
+.shiftQueueTitle{min-width:0}
+.shiftQueueTitle .kicker{display:block;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.13em;color:#879184;margin-bottom:10px}
+.shiftQueueTitle h2{font:700 clamp(25px,2.5vw,34px)/1.08 Manrope,Arial,sans-serif;letter-spacing:-.055em;color:#202820;margin:0}
+.shiftQueueTitle p{font:12px/1.6 "DM Sans",Arial,sans-serif;color:#7c857a;margin:8px 0 0}
+.shiftQueueTools{display:flex;align-items:center;gap:10px;flex:none}
+.shiftQueueSearch{width:230px;height:38px;border:1px solid #dce2d9;background:#fff;padding:0 12px;color:#263027;font:12px "DM Sans",Arial,sans-serif;outline:none}
+.shiftQueueSearch:focus{border-color:#788a70}
+.shiftQueueFilters{display:flex;align-items:center;gap:5px;padding:17px 0 12px;border-bottom:1px solid #e2e6df}
+.shiftQueueFilter{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#727c70;padding:8px 11px;font:600 11px "DM Sans",Arial,sans-serif;cursor:pointer}
+.shiftQueueFilter b{font:500 10px "IBM Plex Mono",monospace;color:#929b90}
+.shiftQueueFilter.active{background:#e9eee6;color:#2c3e2e}
+.shiftQueueFilter.active b{color:#3f5940}
+.shiftQueueTable{width:100%}
+.shiftQueueHead,.shiftQueueRow{display:grid;grid-template-columns:minmax(105px,.8fr) minmax(180px,1.5fr) minmax(105px,.8fr) minmax(145px,1.15fr) minmax(155px,1.25fr) 82px;gap:16px;align-items:center}
+.shiftQueueHead{padding:11px 15px;color:#8a9387;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid #dfe4dc}
+.shiftQueueRow{position:relative;width:100%;min-height:70px;padding:12px 15px;border:0;border-bottom:1px solid #e5e9e2;background:transparent;text-align:left;color:#273027;cursor:pointer;transition:background .14s ease}
+.shiftQueueRow:hover{background:#fff}
+.shiftQueueRow:focus-visible{outline:2px solid #6f8668;outline-offset:-2px}
+.shiftQueueRef{font:600 11px "IBM Plex Mono",monospace;color:#293b2b}
+.shiftQueueRoute strong{display:block;font:600 12px "DM Sans",Arial,sans-serif;color:#303a30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shiftQueueRoute small,.shiftQueueCarrier small{display:block;font:10px "DM Sans",Arial,sans-serif;color:#929a90;margin-top:5px}
+.shiftQueueCarrier{font:11px "DM Sans",Arial,sans-serif;color:#596457;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shiftQueueIssue{font:11px/1.45 "DM Sans",Arial,sans-serif;color:#8b4039}
+.shiftQueueIssue.clear{color:#71806e}
+.shiftQueueNext{font:11px/1.45 "DM Sans",Arial,sans-serif;color:#626e60}
+.shiftQueueState{justify-self:end;white-space:nowrap;font:600 9px "DM Sans",Arial,sans-serif;color:#65745f;background:#edf1e9;padding:6px 8px}
+.shiftQueueState.alert{background:#fbefed;color:#a34239}
+.shiftQueueEmpty{padding:45px 15px;text-align:center;color:#858e82;font:12px "DM Sans",Arial,sans-serif;border-bottom:1px solid #e3e7df}
+#shiftQueueDrawer{position:fixed;z-index:60;inset:0;display:none;background:rgba(24,31,24,.2)}
+#shiftQueueDrawer.open{display:block}
+.shiftDrawerScrim{position:absolute;inset:0}
+.shiftDrawerPanel{position:absolute;right:0;top:0;bottom:0;width:min(510px,100%);overflow:auto;background:#fff;box-shadow:-18px 0 55px rgba(20,30,20,.13);padding:30px clamp(22px,3vw,38px)}
+.shiftDrawerHeader{display:flex;justify-content:space-between;gap:20px;padding-bottom:21px;border-bottom:1px solid #e4e8e1}
+.shiftDrawerHeader span{display:block;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#899386}
+.shiftDrawerHeader h3{font:700 25px Manrope,Arial,sans-serif;letter-spacing:-.05em;color:#253026;margin:8px 0 0}
+.shiftDrawerClose{border:0;background:none;color:#687465;font-size:25px;line-height:1}
+.shiftDrawerRoute{padding:22px 0;border-bottom:1px solid #e4e8e1;font:600 16px/1.5 Manrope,Arial,sans-serif;color:#354235}
+.shiftDrawerIssue{margin:20px 0;padding:17px;background:#fbf2f0;border-left:3px solid #b65a4e}
+.shiftDrawerIssue.neutral{background:#f1f4ef;border-color:#82947b}
+.shiftDrawerIssue small{display:block;font:600 9px "IBM Plex Mono",monospace;color:#9b5148;letter-spacing:.08em}
+.shiftDrawerIssue.neutral small{color:#697c64}
+.shiftDrawerIssue strong{display:block;font:650 15px Manrope,Arial,sans-serif;color:#633b35;margin:7px 0}
+.shiftDrawerIssue.neutral strong{color:#3f5140}
+.shiftDrawerIssue p{font:12px/1.65 "DM Sans",Arial,sans-serif;color:#765d57;margin:0}
+.shiftDrawerIssue.neutral p{color:#687563}
+.shiftDrawerSection{padding:19px 0;border-bottom:1px solid #e8ebe5}
+.shiftDrawerSection h4{margin:0 0 13px;font:600 9px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#8b9488;text-transform:uppercase}
+.shiftDrawerFields{display:grid;grid-template-columns:1fr 1fr;gap:17px 20px}
+.shiftDrawerField span{display:block;font:9px "IBM Plex Mono",monospace;color:#91998f;text-transform:uppercase;margin-bottom:6px}
+.shiftDrawerField strong{display:block;font:12px "DM Sans",Arial,sans-serif;color:#344034;overflow-wrap:anywhere}
+.shiftDrawerFoot{padding-top:18px;font:10px/1.6 "DM Sans",Arial,sans-serif;color:#8a9387}
+.shiftDrawerAction{display:inline-flex;margin-top:18px;padding:11px 15px;background:#2d402f;color:#fff;font:600 11px "DM Sans",Arial,sans-serif}
+@media(max-width:1100px){.shiftQueueHead,.shiftQueueRow{grid-template-columns:minmax(95px,.75fr) minmax(160px,1.4fr) minmax(95px,.75fr) minmax(135px,1.1fr) 75px}.shiftQueueHead span:nth-child(5),.shiftQueueRow .shiftQueueNext{display:none}}
+@media(max-width:760px){body.workspace-page .workspaceShell{grid-template-columns:1fr}.shiftQueueTop{align-items:flex-start;flex-direction:column}.shiftQueueTools{width:100%}.shiftQueueSearch{width:100%}.shiftQueueHead{display:none}.shiftQueueRow{grid-template-columns:1fr auto;gap:8px 12px;padding:14px 10px}.shiftQueueRoute{grid-column:1}.shiftQueueCarrier{grid-column:1}.shiftQueueIssue{grid-column:1}.shiftQueueState{grid-column:2;grid-row:1}.shiftQueueRow .shiftQueueNext{display:block;grid-column:1/-1}.shiftQueueRow .shiftQueueCarrier{display:none}}
+</style>
+<script id="shift-operations-redesign-script">
+(function(){
+ const view=document.getElementById("view-overview");
+ if(!view)return;
+ const queue=document.createElement("section");
+ queue.id="shiftOpsQueue";
+ queue.innerHTML="<div class='shiftQueueTop'><div class='shiftQueueTitle'><span class='kicker'>OPERATIONS REGISTER</span><h2>Shipment work queue</h2><p>Open a shipment to inspect its source data and resolve what needs attention.</p></div><div class='shiftQueueTools'><input class='shiftQueueSearch' id='shiftQueueSearch' type='search' placeholder='Find a shipment or route' aria-label='Find a shipment or route'></div></div><div class='shiftQueueFilters' role='tablist' aria-label='Filter shipments'><button class='shiftQueueFilter active' data-filter='action' type='button'>Needs action <b id='shiftQueueActionCount'>0</b></button><button class='shiftQueueFilter' data-filter='waiting' type='button'>In progress <b id='shiftQueueWaitingCount'>0</b></button><button class='shiftQueueFilter' data-filter='all' type='button'>All shipments <b id='shiftQueueAllCount'>0</b></button></div><div class='shiftQueueTable'><div class='shiftQueueHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Issue detected</span><span>Suggested next step</span><span></span></div><div id='shiftQueueRows'></div></div>";
+ view.appendChild(queue);
+ const drawer=document.createElement("div");
+ drawer.id="shiftQueueDrawer";
+ drawer.innerHTML="<div class='shiftDrawerScrim' data-close></div><aside class='shiftDrawerPanel' role='dialog' aria-modal='true' aria-labelledby='shiftDrawerRef'><div class='shiftDrawerHeader'><div><span>SHIPMENT REVIEW</span><h3 id='shiftDrawerRef'>Shipment</h3></div><button class='shiftDrawerClose' type='button' aria-label='Close' data-close>×</button></div><div class='shiftDrawerRoute' id='shiftDrawerRoute'></div><div class='shiftDrawerIssue' id='shiftDrawerIssue'><small>DETECTED FROM REGISTER</small><strong></strong><p></p></div><div class='shiftDrawerSection'><h4>Shipment details</h4><div class='shiftDrawerFields' id='shiftDrawerFields'></div></div><div class='shiftDrawerFoot' id='shiftDrawerSource'></div><a class='shiftDrawerAction' id='shiftDrawerOpen' href='#'>Open full shipment record ↗</a></aside>";
+ document.body.appendChild(drawer);
+ let filter="action",search="";
+ const val=(v,fallback="Not supplied")=>String(v??"").trim()||fallback;
+ const escHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function issueFor(r){
+  if(typeof attentionInfo==="function"&&isAttention(r))return attentionInfo(r);
+  return {title:"No issue detected",why:"No missing required fields or flagged status were detected in the imported values.",key:"clear"};
+ }
+ function rowsNow(){return Array.isArray(cleaned)?cleaned:[]}
+ function renderQueue(){
+  const rows=rowsNow(),action=rows.filter(r=>typeof isAttention==="function"&&isAttention(r)),waiting=rows.filter(r=>!action.includes(r)&&stageOf(r)!=="delivered");
+  document.getElementById("shiftQueueActionCount").textContent=action.length;
+  document.getElementById("shiftQueueWaitingCount").textContent=waiting.length;
+  document.getElementById("shiftQueueAllCount").textContent=rows.length;
+  const filtered=rows.filter(r=>{
+   const flagged=typeof isAttention==="function"&&isAttention(r),stage=typeof stageOf==="function"?stageOf(r):"unknown";
+   if(filter==="action"&&!flagged)return false;
+   if(filter==="waiting"&&(flagged||stage==="delivered"))return false;
+   if(search&&!([r.reference,r.origin,r.destination,r.carrier,r.status].join(" ").toLowerCase().includes(search)))return false;
+   return true;
+  }).sort((a,b)=>{
+   const aa=typeof isAttention==="function"&&isAttention(a),bb=typeof isAttention==="function"&&isAttention(b);
+   return Number(bb)-Number(aa);
+  });
+  document.getElementById("shiftQueueRows").innerHTML=filtered.length?filtered.map(r=>{
+   const issue=issueFor(r),flagged=issue.key!=="clear",stage=typeof stageName==="function"?stageName(stageOf(r)):val(r.status);
+   const date=val(r.eta,"No ETA");
+   return "<button type='button' class='shiftQueueRow' data-queue-row='"+escHtml(r.reference)+"' data-source-row='"+escHtml(r.sourceRow||"")+"'><span class='shiftQueueRef'>"+escHtml(val(r.reference,"No reference"))+"</span><span class='shiftQueueRoute'><strong>"+escHtml(val(r.origin,"Origin missing")+" → "+val(r.destination,"Destination missing"))+"</strong><small>"+escHtml(date)+"</small></span><span class='shiftQueueCarrier'>"+escHtml(val(r.carrier))+"<small>"+escHtml(val(r.mode,"Mode not supplied"))+"</small></span><span class='shiftQueueIssue "+(flagged?"":"clear")+"'>"+escHtml(issue.title)+"</span><span class='shiftQueueNext'>"+escHtml(flagged?issue.why:"No follow-up currently indicated")+"</span><span class='shiftQueueState "+(flagged?"alert":"")+"'>"+escHtml(stage)+"</span></button>";
+  }).join(""):"<div class='shiftQueueEmpty'>"+(rows.length?"No shipments match this filter.":"Upload a shipment spreadsheet to build the operations queue.")+"</div>";
+ }
+ function openDrawer(r){
+  const issue=issueFor(r),flagged=issue.key!=="clear";
+  document.getElementById("shiftDrawerRef").textContent=val(r.reference,"Shipment");
+  document.getElementById("shiftDrawerRoute").textContent=val(r.origin,"Origin missing")+" → "+val(r.destination,"Destination missing");
+  const box=document.getElementById("shiftDrawerIssue");box.classList.toggle("neutral",!flagged);
+  box.querySelector("strong").textContent=issue.title;box.querySelector("p").textContent=issue.why;
+  const fields=[["Carrier",r.carrier],["Mode",r.mode],["Status",r.status],["ETA",r.eta],["Planned departure",r.plannedDeparture],["Tracking reference",r.container||r.billOfLading||r.bookingReference||r.awb||r.consignmentNumber||r.tracking]];
+  document.getElementById("shiftDrawerFields").innerHTML=fields.map(([k,v])=>"<div class='shiftDrawerField'><span>"+escHtml(k)+"</span><strong>"+escHtml(val(v))+"</strong></div>").join("");
+  document.getElementById("shiftDrawerSource").textContent="Source: uploaded register · row "+val(r.sourceRow,"not recorded")+". No live carrier events are connected.";
+  document.getElementById("shiftDrawerOpen").href="/shipment.html?ref="+encodeURIComponent(r.reference||"")+(r.sourceRow?"&sourceRow="+encodeURIComponent(r.sourceRow):"")+(issue.key!=="clear"?"&issue="+encodeURIComponent(issue.key):"");
+  drawer.classList.add("open");document.body.style.overflow="hidden";
+ }
+ function closeDrawer(){drawer.classList.remove("open");document.body.style.overflow=""}
+ queue.addEventListener("click",e=>{const row=e.target.closest("[data-queue-row]");if(!row)return;const r=rowsNow().find(x=>String(x.reference||"")===row.dataset.queueRow&&String(x.sourceRow||"")===row.dataset.sourceRow)||rowsNow().find(x=>String(x.reference||"")===row.dataset.queueRow);if(r)openDrawer(r)});
+ drawer.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeDrawer()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+ queue.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;queue.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===btn));renderQueue()}));
+ document.getElementById("shiftQueueSearch").addEventListener("input",e=>{search=e.target.value.trim().toLowerCase();renderQueue()});
+ const originalRender=window.render;
+ if(typeof originalRender==="function")window.render=function(){originalRender.apply(this,arguments);renderQueue()};
+ renderQueue();
+})();
+</script>
