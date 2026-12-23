@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shipment record | SHIFT</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6f3;--paper:#fff;--ink:#252c25;--muted:#737d72;--line:#e4e8e1;--green:#40583e;--red:#b63830;--red-bg:#fff3f1;--red-line:#efc9c4}
@@ -17,14 +17,14 @@ h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.06em;line-height:1.05;margi
 .route{font-size:16px;color:#596458;letter-spacing:-.02em}
 .subline{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:15px;color:#7b8579;font-size:11px}
 .status{font-weight:700;color:#536e4d}.status.warn{color:var(--red)}
-.issuePanel{margin:22px 0 0;padding:17px 20px;background:var(--red-bg);border:1px solid var(--red-line);border-left:4px solid var(--red)}
+.issuePanel{margin:22px 0 0;padding:16px 0;background:transparent;border:0;border-top:1px solid var(--red-line);border-bottom:1px solid var(--red-line)}
 .issuePanel[hidden]{display:none}
 .issueHead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.issueLabel{font:700 9px Arial;letter-spacing:.12em;color:var(--red)}
-.issuePanel h2{font-size:17px;line-height:1.25;letter-spacing:-.03em;color:#8e2d27;margin:6px 0}
+
+.issuePanel h2{font-size:16px;line-height:1.3;color:#8e2d27;margin:0 0 5px}
 .issuePanel p{font-size:12px;line-height:1.65;color:#79504b;margin:5px 0 0;max-width:850px}
 .issueAction{flex:none;border:1px solid #d69b94;background:#fff;color:#96372f;padding:9px 13px;font-size:11px;font-weight:700}
-.issueNext{margin-top:11px;padding-top:10px;border-top:1px solid #efd5d1;font-size:11px;color:#8b514a}
+.issueNext{display:none}
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.8fr);gap:54px;padding-top:31px}
 .section{margin-bottom:31px}
 .sectionHead{display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding-bottom:11px;border-bottom:1px solid var(--line)}
@@ -32,7 +32,7 @@ h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.06em;line-height:1.05;margi
 .sectionHead span{font-size:10px;color:#8a9388}
 .fields{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
 .field{padding:11px 0 9px;border-bottom:1px solid #edf0eb;min-width:0}
-.field label{display:block;color:#858e82;font-size:9px;margin-bottom:5px}
+.field label{display:block;color:#687367;font-size:11px;margin-bottom:5px}
 .field input{width:100%;background:transparent;border:0;border-bottom:1px solid transparent;color:#303a30;padding:4px 0;outline:0;font-size:12px}
 .field input:focus{border-color:#7d9274;background:#fbfcfa}
 .field input::placeholder{color:#aeb6aa}
@@ -41,7 +41,7 @@ h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.06em;line-height:1.05;margi
 .saveRow{display:flex;align-items:center;gap:13px;margin-top:15px}
 .save{background:#29382c;border:1px solid #29382c;color:white;padding:10px 16px;font-size:11px;font-weight:700}
 .saved{color:#758171;font-size:10px}
-.trackingIntro{font-size:11px;color:#828c80;margin:10px 0 2px}
+.trackingIntro{display:none}
 .timeline{border-top:1px solid var(--line)}
 .event{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid #edf0eb}
 .event time{font-size:9px;color:#899286}
@@ -54,39 +54,37 @@ h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.06em;line-height:1.05;margi
 .eventForm input,.eventForm textarea{width:100%;background:#fff;border:1px solid #dfe4dc;color:#303a30;padding:9px;font-size:11px}
 .eventForm textarea{min-height:62px;resize:vertical}
 .eventForm button{margin-top:10px;background:#fff;border:1px solid #cbd4c7;color:#40583e;padding:8px 12px;font-size:10px;font-weight:700}
-.sideNote{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;line-height:1.65;color:#899286}
+.sideNote{display:none}
 .actions{display:flex;gap:18px;margin-top:20px}
 .actions a{border-bottom:1px solid #c4cec0;color:#536a4c;padding:5px 0;font-size:10px}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}.heroTop{display:block}.issueHead{align-items:flex-start}.issueAction{margin-top:8px}}
 @media(max-width:600px){.page{width:calc(100% - 36px);padding-top:18px}.fields{grid-template-columns:1fr}.issueHead{display:block}.issueAction{margin-top:12px}.event{grid-template-columns:80px 1fr}.subline{gap:8px 12px}}
 
-:root{--display:"Manrope",Arial,sans-serif;--body:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace}
-body{font-family:var(--body)}
-h1,.section h2,.issuePanel h2,.eventForm h3{font-family:var(--display)}
-.crumb,.issueLabel,.field label,.event time{font-family:var(--mono)}
+body,h1,.section h2,.issuePanel h2,.eventForm h3,.field label,.event time{font-family:Arial,sans-serif}
 </style>
 </head>
 <body><main class="page">
-<div class="top"><a href="/workspace.html" aria-label="SHIFT workspace"><img class="logo" src="/shift-logo.svg" alt="SHIFT"></a><a class="back" href="/workspace.html">← Back to overview</a></div>
-<div class="crumb">OPERATIONS / SHIPMENTS / RECORD DETAIL</div>
+<div class="top"><a href="/workspace.html" aria-label="SHIFT workspace"><img class="logo" src="/shift-logo.svg" alt="SHIFT"></a><a class="back" href="/workspace.html">← Return to overview</a></div>
+
 <header class="hero">
  <div class="heroTop"><div><h1 id="ref">Shipment</h1><div class="route" id="route">Route not supplied</div></div></div>
- <div class="subline"><span id="stage" class="status">Status not classified</span><span id="carrier">Carrier not supplied</span><span id="mode">Mode not supplied</span><span id="source">Source record</span></div>
- <section class="issuePanel" id="issuePanel" hidden><div class="issueHead"><div><span class="issueLabel">ACTION REQUIRED</span><h2 id="issueTitle">Shipment issue</h2><p id="issueDescription"></p></div><button class="issueAction" id="fixIssueButton" type="button">Go to fix</button></div><div class="issueNext" id="issueNext"></div></section>
+ <div class="subline" id="shipmentMeta"></div>
+ 
 </header>
+<section class="issuePanel" id="issuePanel" hidden><div class="issueHead"><div><h2 id="issueTitle">Needs your attention</h2><p id="issueDescription"></p></div><button class="issueAction" id="fixIssueButton" type="button">Add missing details</button></div></section>
 <div class="layout">
  <div>
-  <section class="section"><div class="sectionHead"><h2>Shipment movement</h2><span>Dates, route and current status</span></div><div class="fields" id="movement"></div></section>
-  <section class="section"><div class="sectionHead"><h2>Tracking identifiers</h2><span>Carrier references supplied in the register</span></div><p class="trackingIntro">Add the identifier used by the carrier to make this record ready for tracking. Live carrier updates are not connected yet.</p><div class="fields" id="trackingFields"></div><div id="trackingLink"></div></section>
-  <section class="section"><div class="sectionHead"><h2>Parties and cargo</h2><span>Commercial and handling details</span></div><div class="fields" id="cargo"></div></section>
+  <section class="section"><div class="sectionHead"><h2>Movement</h2></div><div class="fields" id="movement"></div></section>
+  <section class="section"><div class="sectionHead"><h2>Tracking details</h2></div><div class="fields" id="trackingFields"></div><div id="trackingLink"></div></section>
+  <section class="section"><div class="sectionHead"><h2>Cargo and parties</h2></div><div class="fields" id="cargo"></div></section>
   <div class="saveRow"><button class="save" id="save" type="button">Save shipment changes</button><span class="saved" id="saved"></span></div>
-  <div class="sideNote" id="sourceNote"></div>
+
  </div>
  <aside>
-  <section class="section"><div class="sectionHead"><h2>Shipment history</h2><span>Recorded milestones only</span></div><div class="timeline" id="timeline"></div>
-   <div class="eventForm"><h3>Record a carrier or operations update</h3><label for="eventTitle">Milestone</label><input id="eventTitle" placeholder="e.g. Carrier confirmed revised ETA"><label for="eventDate">Date and time</label><input id="eventDate" type="datetime-local"><label for="eventNote">Details and source</label><textarea id="eventNote" placeholder="What changed? Include the carrier, email or document reference."></textarea><button id="addEvent" type="button">Add verified update</button></div>
+  <section class="section"><div class="sectionHead"><h2>Shipment history</h2></div><div class="timeline" id="timeline"></div>
+   <div class="eventForm"><h3>Add a shipment update</h3><label for="eventTitle">Milestone</label><input id="eventTitle" placeholder="e.g. Carrier confirmed revised ETA"><label for="eventDate">Date and time</label><input id="eventDate" type="datetime-local"><label for="eventNote">Details and source</label><textarea id="eventNote" placeholder="What changed? Include the carrier, email or document reference."></textarea><button id="addEvent" type="button">Add verified update</button></div>
   </section>
-  <div class="actions"><a href="/workspace.html#documents">Prepare documents</a><a href="/workspace.html#planning">Open planning</a></div>
+
  </aside>
 </div></main>
 <script>
@@ -99,15 +97,15 @@ function findData(){for(let i=0;i<localStorage.length;i++){const k=localStorage.
 const movement=[["reference","Shipment reference"],["plannedDeparture","Planned departure"],["actualDeparture","Actual departure"],["eta","Estimated arrival"],["actualDelivery","Actual delivery"],["carrier","Carrier"],["mode","Transport mode"],["origin","Origin"],["destination","Destination"],["vessel","Vessel / service"],["status","Supplied status"]];
 const tracking=[["container","Container reference"],["tracking","Carrier tracking reference"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill (AWB)"],["consignmentNumber","Consignment number"],["trackingUrl","Carrier tracking URL"]];
 const cargo=[["exporter","Exporter / seller"],["consignee","Consignee / buyer"],["notifyParty","Notify party"],["goodsDescription","Goods description"],["quantity","Quantity"],["unit","Unit"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"]];
-function fields(target,items){$(target).innerHTML=items.map(([k,label])=>"<div class='field'><label for='f-"+k+"'>"+esc(label)+"</label><input id='f-"+k+"' data-field='"+k+"' value='"+esc(row[k]||"")+"' placeholder='Not supplied'></div>").join("")}
+function fields(target,items){$(target).innerHTML=items.map(([k,label])=>"<div class='field'><label for='f-"+k+"'>"+esc(label)+"</label><input id='f-"+k+"' data-field='"+k+"' value='"+esc(row[k]||"")+"' placeholder=""></div>").join("")}
 function issueDetails(){const s=String(row.status||"");if(row.duplicate||requestedIssue==="duplicate")return{key:"duplicate",title:"Duplicate shipment reference",description:"This reference appears more than once in the uploaded register. Duplicate references can cause the wrong shipment to be matched during tracking, updates or document preparation.",next:"Check the source rows. If these are separate shipments, enter the correct unique reference below. If they are the same shipment, remove the duplicate from the source register before importing again.",field:"reference"};if(/delay|late|breach/i.test(s)||requestedIssue==="delay")return{key:"delay",title:"Shipment reported delayed",description:"The uploaded register marks this shipment as '"+s+"'. The cause and revised arrival time have not been independently confirmed by a carrier update.",next:"Check the latest carrier notice. Update the ETA and status below, then record the carrier's message in Shipment history. Do not mark the delay resolved until a new milestone is confirmed.",field:"eta"};if(/risk/i.test(s)||requestedIssue==="risk")return{key:"risk",title:"Shipment marked at risk",description:"The uploaded register flags this shipment as at risk. No specific cause has been supplied, so the operational risk still needs to be checked.",next:"Review the latest carrier or port update. Add the confirmed reason, revise the ETA or status if needed, and record the source in Shipment history.",field:"status"};const missing=[["reference","Shipment reference"],["origin","Origin"],["destination","Destination"],["carrier","Carrier"],["eta","ETA"],["status","Status"]].filter(x=>!String(row[x[0]]||"").trim());if(missing.length){const m=missing[0];return{key:m[0],title:m[1]+" missing",description:"This shipment record is missing "+missing.map(x=>x[1]).join(", ")+". Missing operational details make the record harder to identify, plan and track.",next:"Use the booking confirmation, carrier notice or shipping instruction as the source. Complete the missing fields below, then save the shipment.",field:m[0]}}if(row.issues&&row.issues.length)return{key:"review",title:"Shipment data needs review",description:row.issues.join(", "),next:"Review the shipment details against the uploaded source document and correct any inaccurate or incomplete values.",field:"reference"};return null}
 function renderIssue(){const issue=issueDetails(),panel=$("issuePanel");if(!issue){panel.hidden=true;return}panel.hidden=false;$("issueTitle").textContent=issue.title;$("issueDescription").textContent=issue.description;$("issueNext").textContent="NEXT STEP · "+issue.next;$("fixIssueButton").onclick=()=>{const field=$("f-"+issue.field);if(field){field.focus();field.scrollIntoView({behavior:"smooth",block:"center"})}else $("eventTitle").focus()}}
 function renderEvents(){const ev=[...(row._events||[])];const known=[["Actual departure",row.actualDeparture],["Actual delivery",row.actualDelivery]].filter(x=>x[1]).map(x=>({title:x[0],date:x[1],note:"Recorded in the uploaded shipment register"}));const all=[...known,...ev].sort((a,b)=>String(b.date).localeCompare(String(a.date)));$("timeline").innerHTML=all.length?all.map(e=>"<div class='event'><time>"+esc(e.date)+"</time><div><strong>"+esc(e.title)+"</strong><p>"+esc(e.note||"")+"</p></div></div>").join(""):"<p class='empty'>No dated milestones or recorded events are available for this shipment yet.</p>"}
 function renderTrackingLink(){const url=String(row.trackingUrl||"").trim();$("trackingLink").innerHTML=/^https?:\/\//i.test(url)?"<a class='fieldLink' href='"+esc(url)+"' target='_blank' rel='noopener'>Open supplied carrier tracking page ↗</a>":""}
 function recalculateIssues(){const missing=[];if(!String(row.reference||"").trim())missing.push("Missing reference");if(!String(row.origin||"").trim())missing.push("Missing origin");if(!String(row.destination||"").trim())missing.push("Missing destination");if(!String(row.carrier||"").trim())missing.push("Missing carrier");if(!String(row.eta||"").trim())missing.push("Missing ETA");if(!String(row.status||"").trim()||row.status==="Not supplied")missing.push("Missing status");const norm=String(row.reference||"").trim().toLowerCase();row.duplicate=!!norm&&rows.some(x=>x!==row&&String(x.reference||"").trim().toLowerCase()===norm);if(row.duplicate)missing.push("Duplicate reference");row.issues=missing}
-function save(){document.querySelectorAll("[data-field]").forEach(el=>row[el.dataset.field]=el.value.trim());recalculateIssues();const i=rows.indexOf(row);if(i>=0)rows[i]={...row};localStorage.setItem(key,JSON.stringify(rows));$("ref").textContent=row.reference||"Shipment";$("route").textContent=(row.origin||"Origin not supplied")+" → "+(row.destination||"Destination not supplied");$("carrier").textContent=row.carrier||"Carrier not supplied";$("stage").textContent=stage(row);$("stage").classList.toggle("warn",/delay|late|risk|breach/i.test(row.status||""));$("saved").textContent="Saved to this browser's shipment register";renderIssue();renderTrackingLink();renderEvents();setTimeout(()=>$("saved").textContent="",3000)}
-if(!ref||!findData()){$("ref").textContent="Shipment record unavailable";$("route").textContent="Return to the operations workspace and open a shipment from the register.";return}
-$("ref").textContent=row.reference||"Shipment";$("route").textContent=(row.origin||"Origin not supplied")+" → "+(row.destination||"Destination not supplied");$("stage").textContent=stage(row);if(/delay|late|risk|breach/i.test(row.status||""))$("stage").classList.add("warn");$("carrier").textContent=row.carrier||"Carrier not supplied";$("mode").textContent=row.mode||"Mode not supplied";$("source").textContent="Source row "+(row.sourceRow||"not supplied");$("sourceNote").textContent="SOURCE & SAVING · Values shown here come from the uploaded register and updates you record. Changes are saved in this browser's local register. Carrier events are not fetched automatically, and no live carrier feed is connected.";
+function save(){document.querySelectorAll("[data-field]").forEach(el=>row[el.dataset.field]=el.value.trim());recalculateIssues();const i=rows.indexOf(row);if(i>=0)rows[i]={...row};localStorage.setItem(key,JSON.stringify(rows));$("ref").textContent=row.reference||"Shipment";$("route").textContent=[row.origin,row.destination].filter(Boolean).join(" → ")||"Route details not added yet";$("shipmentMeta").innerHTML=[[stage(row),"status"],[row.carrier,"carrier"],[row.mode,"mode"]].filter(x=>x[0]&&x[0]!=="Needs classification").map(x=>"<span>"+esc(x[0])+"</span>").join("");$("shipmentMeta").innerHTML=[[stage(row),"status"],[row.carrier,"carrier"],[row.mode,"mode"]].filter(x=>x[0]&&x[0]!=="Needs classification").map(x=>"<span>"+esc(x[0])+"</span>").join("");$("saved").textContent="Saved to this browser's shipment register";renderIssue();renderTrackingLink();renderEvents();setTimeout(()=>$("saved").textContent="",3000)}
+if(!ref||!findData()){$("ref").textContent="Shipment record unavailable";$("route").textContent="Return to overview and open a shipment from the register.";return}
+$("ref").textContent=row.reference||"Shipment";$("route").textContent=[row.origin,row.destination].filter(Boolean).join(" → ")||"Route details not added yet";
 fields("movement",movement);fields("trackingFields",tracking);fields("cargo",cargo);renderIssue();renderTrackingLink();renderEvents();$("save").onclick=save;
 $("addEvent").onclick=()=>{const title=$("eventTitle").value.trim(),date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Enter a milestone and its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});const i=rows.indexOf(row);if(i>=0)rows[i]={...row};localStorage.setItem(key,JSON.stringify(rows));$("eventTitle").value="";$("eventDate").value="";$("eventNote").value="";renderEvents()};
 })();
