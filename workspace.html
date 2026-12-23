@@ -449,6 +449,36 @@ body.workspace-page .trackingSetup{display:none!important}
 body.workspace-page .workspaceView#view-planning,body.workspace-page .workspaceView#view-intelligence{display:none!important}
 @media(max-width:800px){body.workspace-page .workspaceShell{grid-template-columns:1fr}body.workspace-page .workspaceSidebar{position:relative;height:auto;padding:15px 18px;border-right:0;border-bottom:1px solid #e3e7df}body.workspace-page .sideBrand{margin:0 0 12px}body.workspace-page .workspaceNav{flex-direction:row;flex-wrap:wrap}body.workspace-page .workspaceNavBtn{width:auto}}
 
+
+/* Compact, balanced shipment overview */
+body.workspace-page .greeting{font:600 18px/1.2 var(--display);color:#747d72;margin-bottom:9px}
+body.workspace-page .morningSummary h3{font:700 clamp(27px,3vw,36px)/1.18 var(--display);letter-spacing:-.055em}
+body.workspace-page .overviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #dfe4db;border-left:1px solid #dfe4db}
+body.workspace-page .overviewGroup{min-width:0;padding:22px 25px 20px;border-right:1px solid #dfe4db;border-bottom:1px solid #dfe4db;background:transparent}
+body.workspace-page .overviewGroupHead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:15px;border-bottom:1px solid #e4e8e1}
+body.workspace-page .overviewGroupHead h3{font:650 20px/1.2 var(--display);letter-spacing:-.035em;color:#252c25;margin:0}
+body.workspace-page .overviewGroupHead p{font:12px/1.4 var(--body);color:#858d82;margin:5px 0 0}
+body.workspace-page .overviewGroupHead>strong{font:650 26px/1 var(--display);color:#283128}
+body.workspace-page .overviewGroupRows{display:grid}
+body.workspace-page .overviewCompactRow{width:100%;display:grid;grid-template-columns:minmax(85px,.7fr) minmax(110px,1.4fr) minmax(70px,.8fr) auto;gap:10px;align-items:center;padding:12px 0;border:0;border-bottom:1px solid #e8ebe5;background:transparent;text-align:left;color:#293229;cursor:pointer}
+body.workspace-page .overviewCompactRow:last-child{border-bottom:0}
+body.workspace-page .overviewCompactRow:hover{background:#f1f3ee}
+body.workspace-page .overviewCompactRow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.workspace-page .overviewCompactRef{font:600 12px/1.4 var(--body);color:#293229}
+body.workspace-page .overviewCompactRoute{font:12px/1.4 var(--body);color:#596257}
+body.workspace-page .overviewCompactCarrier{font:11px/1.4 var(--body);color:#858d82}
+body.workspace-page .overviewCompactEta{font:11px/1.4 var(--body);color:#596257;text-align:right}
+body.workspace-page .overviewCompactIssue{color:#a45a50}
+body.workspace-page .overviewEmpty{font:12px/1.5 var(--body);color:#858d82;padding:15px 0}
+body.workspace-page .overviewFooter{display:flex;justify-content:space-between;gap:16px;padding-top:14px;color:#858d82;font:12px var(--body)}
+/* Replace technical monospaced labels with SHIFT's regular typefaces. */
+body.workspace-page .workspaceHead h2,body.workspace-page .workspaceHead .eyebrow,body.workspace-page .workspaceHead p,
+body.workspace-page .textBtn,body.workspace-page .metricItem>span,body.workspace-page .metricItem strong,
+body.workspace-page .sectionKicker,body.workspace-page .operationDate small,body.workspace-page .operationCarrier,
+body.workspace-page th,body.workspace-page .shipRef,body.workspace-page .shipDate,body.workspace-page .shipState,
+body.workspace-page .listHead,body.workspace-page .viewCount,body.workspace-page .updatesCount{font-family:var(--body)}
+@media(max-width:900px){body.workspace-page .overviewGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){body.workspace-page .overviewGrid{grid-template-columns:1fr}body.workspace-page .overviewGroup{padding:18px 16px}body.workspace-page .overviewCompactRow{grid-template-columns:minmax(75px,.7fr) minmax(95px,1.3fr) auto;gap:8px}body.workspace-page .overviewCompactCarrier{display:none}body.workspace-page .overviewCompactEta{font-size:10px}}
 </style>
 </head><body class="workspace-page">
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
@@ -473,17 +503,13 @@ body.workspace-page .workspaceView#view-planning,body.workspace-page .workspaceV
 <div class="workspaceContent">
 <div class="workspaceView active" id="view-overview">
 <div class="morningSummary"><div class="greeting" id="greeting">Good afternoon</div><h3 id="overviewStatement">Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
-<div class="overviewMetrics"><div class="metricItem"><span>Total shipments</span><strong id="overviewTotal">0</strong></div><button class="metricItem metricAction" type="button" data-open-view="tracking" aria-label="Open tracking"><span>In transit</span><strong id="activeCount">0</strong></button><div class="metricItem"><span>Planned</span><strong id="planningCount">0</strong></div><div class="metricItem"><span>Needs attention</span><strong id="attentionCount">0</strong></div><div class="metricItem"><span>Delivered</span><strong id="deliveredCount">0</strong></div></div>
-<div class="operationsGrid">
-<section class="operationsSchedule">
- <div class="operationsHeading"><div><span class="sectionKicker">UP NEXT</span><h3>Upcoming operations</h3></div><span class="operationsRange">Register dates · next 30 days</span></div>
- <div id="upcomingOperations" class="operationList"><p class="quiet">Upload a register with planned departure dates or ETAs to see upcoming movements.</p></div>
-</section>
-<section class="updatesPanel">
- <div class="panelTop"><h3>Needs attention</h3><span class="updatesCount" id="attentionCountMirror">0</span></div>
- <div id="attentionList" class="findingList"><p class="quiet">No shipment data loaded.</p></div>
-</section>
+<div class="overviewGrid">
+<section class="overviewGroup"><div class="overviewGroupHead"><div><h3>Upcoming</h3><p>Ready to move</p></div><strong id="planningCount">0</strong></div><div class="overviewGroupRows" id="overviewUpcoming"><p class="quiet">No upcoming shipments.</p></div></section>
+<section class="overviewGroup"><div class="overviewGroupHead"><div><h3>In transit</h3><p>On the way</p></div><strong id="activeCount">0</strong></div><div class="overviewGroupRows" id="overviewInTransit"><p class="quiet">No shipments in transit.</p></div></section>
+<section class="overviewGroup"><div class="overviewGroupHead"><div><h3>Delivered</h3><p>Completed</p></div><strong id="deliveredCount">0</strong></div><div class="overviewGroupRows" id="overviewDelivered"><p class="quiet">No delivered shipments.</p></div></section>
+<section class="overviewGroup"><div class="overviewGroupHead"><div><h3>Needs attention</h3><p>Check details</p></div><strong id="attentionCount">0</strong></div><div class="overviewGroupRows" id="overviewAttention"><p class="quiet">No issues found.</p></div></section>
 </div>
+<div class="overviewFooter"><span id="overviewSourceFoot">No records loaded</span><span>Next 30 days</span><span id="overviewTotal" hidden>0</span></div>
 
 <div class="legacyMetrics" aria-hidden="true"><div id="overviewPlanning"></div><div id="overviewTracking"></div><span id="unknownCount">0</span><span id="activeCountMirror">0</span><span id="planningCountMirror">0</span><span id="deliveredCountMirror">0</span><span id="planningReadout">0</span><span id="activeReadout">0</span><span id="deliveredReadout">0</span><span id="unknownReadout">0</span><span id="visualTotal">0</span><span id="overviewSourceFoot"></span><span id="attentionCountBottom">0</span><div id="attentionListBottom"></div><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
 <div class="legacyMetrics" aria-hidden="true"><span id="unknownCount">0</span><span id="activeCountMirror">0</span><span id="planningCountMirror">0</span><span id="deliveredCountMirror">0</span><span id="planningReadout">0</span><span id="activeReadout">0</span><span id="deliveredReadout">0</span><span id="unknownReadout">0</span><span id="visualTotal">0</span><span id="overviewSourceFoot"></span><span id="attentionCountBottom">0</span><div id="attentionListBottom"></div><span id="planningSegment"></span><span id="activeSegment"></span><span id="deliveredSegment"></span><span id="unknownSegment"></span></div>
@@ -529,6 +555,7 @@ function stageOf(r){
 function stageName(stage){return stage==="planning"?"Planning":stage==="active"?"In transit":stage==="delivered"?"Delivered":"Needs classification"}
 function isAttention(r){return !!(r.duplicate||(r.issues&&r.issues.length)||/delay|at risk|late|breach/i.test(String(r.status||"")))}
 function safeDate(v){return String(v||"Not supplied")}
+function overviewCompactRow(r,kind,issue){const date=r.eta||r.plannedDeparture||r.actualDelivery||"—";return "<button class='overviewCompactRow' type='button' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"' data-issue-key='"+(issue?esc(issue.key):"")+"'><span class='overviewCompactRef "+(issue?"overviewCompactIssue":"")+"'>"+esc(r.reference||"No reference")+"</span><span class='overviewCompactRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span><span class='overviewCompactCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='overviewCompactEta'>"+esc(date)+"</span></button>"}
 function rowButton(r,kind){const stage=stageOf(r),state=stage==="active"?"active":stage==="delivered"?"delivered":stage==="unknown"?"unknown":"",date=kind==="planning"?r.plannedDeparture:r.eta;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-kind='"+kind+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc(r.origin||"Origin unknown")+" → "+esc(r.destination||"Destination unknown")+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(date||"Date not supplied")+"</span><span class='shipState "+state+"'>"+esc(stageName(stage))+"</span></button>"}
 function overviewRowButton(r,kind){const stage=stageOf(r),date=kind==="planning"?r.plannedDeparture:r.eta,ref=esc(r.reference||""),source=esc(r.sourceRow||"");const actions=kind==="tracking"?"<button type='button' class='overviewAction' data-overview-view='tracking'>Tracking</button>":"<button type='button' class='overviewAction' data-overview-view='planning'>Planning</button><button type='button' class='overviewAction' data-overview-document='"+ref+"'>Prepare document</button>";return "<div class='overviewShipmentItem'><button class='shipmentRow' type='button' data-shipment-ref='"+ref+"' data-source-row='"+source+"' data-kind='"+kind+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(date||"Date not supplied")+"</span><span class='shipState'>"+esc(stageName(stage))+"</span></button><div class='overviewActions'>"+actions+"</div></div>"}
 function findingButton(r,title,why,key){return "<button class='finding' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-issue-key='"+esc(key||"review")+"'><strong>"+esc(title)+"</strong><em>Review issue ↗</em><small>"+esc((r.reference||"Unreferenced record")+" · "+(r.origin||"?")+" → "+(r.destination||"?"))+"</small><span class='findingWhy'>"+esc(why)+"</span></button>"}
@@ -578,13 +605,17 @@ function render(){
  document.getElementById("deliveredSegment").style.width=(delivered.length/total*100)+"%";
  document.getElementById("unknownSegment").style.width=(unknown.length/total*100)+"%";
  const now=new Date(),hour=now.getHours(),greeting=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";document.getElementById("greeting").textContent=greeting;
- document.getElementById("overviewStatement").textContent=cleaned.length?(attention.length?attention.length+" shipments need your attention.":"No detected issues across your shipment register."):"Upload your shipment data to get started.";
+ document.getElementById("overviewStatement").textContent=cleaned.length?(attention.length?attention.length+" shipments need your attention":"Your shipments at a glance"):"Upload your shipment data to get started.";
  document.getElementById("visualTotal").textContent=cleaned.length+" shipments";
  document.getElementById("overviewSource").textContent=cleaned.length?"Here is the current picture from your uploaded records. Open any shipment for its details. Dates and ETAs are supplied values until confirmed by a carrier event.":"No shipment data has been imported yet.";
  document.getElementById("attentionCount").textContent=attention.length;
- const attentionMarkup=attention.length?attention.slice(0,5).map(r=>{const issue=attentionInfo(r);return findingButton(r,issue.title,issue.why,issue.key)}).join(""):"<p class='quiet'>No detected exceptions in the imported records.</p>";
+ const renderOverviewGroup=(id,rows,kind)=>{const el=document.getElementById(id);if(!el)return;const shown=rows.slice(0,4);el.innerHTML=shown.length?shown.map(r=>overviewCompactRow(r,kind,kind==="attention"?attentionInfo(r):null)).join(""):"<div class='overviewEmpty'>No shipments here.</div>";};
+ renderOverviewGroup("overviewUpcoming",planning,"planning");
+ renderOverviewGroup("overviewInTransit",active,"tracking");
+ renderOverviewGroup("overviewDelivered",delivered,"delivered");
+ renderOverviewGroup("overviewAttention",attention,"attention");
  renderUpcomingOperations(planning,active);
- document.getElementById("attentionList").innerHTML=attentionMarkup;
+ document.getElementById("attentionList").innerHTML="";
  document.getElementById("attentionListBottom").innerHTML=attentionMarkup;
  document.getElementById("attentionCountBottom").textContent=attention.length;
  document.getElementById("attentionCountMirror").textContent=attention.length;
