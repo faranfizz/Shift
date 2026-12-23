@@ -480,26 +480,26 @@ body.workspace-page .listHead,body.workspace-page .viewCount,body.workspace-page
 @media(max-width:900px){body.workspace-page .overviewGrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){body.workspace-page .overviewGrid{grid-template-columns:1fr}body.workspace-page .overviewGroup{padding:18px 16px}body.workspace-page .overviewCompactRow{grid-template-columns:minmax(75px,.7fr) minmax(95px,1.3fr) auto;gap:8px}body.workspace-page .overviewCompactCarrier{display:none}body.workspace-page .overviewCompactEta{font-size:10px}}
 
-/* Compact shipment distribution overview */
-body.workspace-page .shipmentOverview{margin:28px 0 34px;padding:20px 0 18px;border-block:1px solid #dfe4db}
-body.workspace-page .shipmentOverviewHead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
-body.workspace-page .shipmentOverviewHead h3{margin:0;color:#252c25;font:650 21px/1.2 var(--display);letter-spacing:-.035em}
-body.workspace-page .shipmentOverviewHead>span{color:#858d82;font:12px var(--body)}
-body.workspace-page .shipmentOverviewBar{display:flex;gap:3px;height:12px;overflow:hidden;border-radius:2px;background:#edf0e9}
-body.workspace-page .overviewBarSegment{display:block;min-width:0;height:100%;transition:width .25s ease}
-body.workspace-page .overviewBarSegment.transit,body.workspace-page .shipmentOverviewLegend i.transit{background:#82966f}
-body.workspace-page .overviewBarSegment.planned,body.workspace-page .shipmentOverviewLegend i.planned{background:#c6d6a0}
-body.workspace-page .overviewBarSegment.delivered,body.workspace-page .shipmentOverviewLegend i.delivered{background:#a9b9c7}
-body.workspace-page .overviewBarSegment.other,body.workspace-page .shipmentOverviewLegend i.other{background:#d8d9d0}
-body.workspace-page .shipmentOverviewLegend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+/* Compact shipment distribution pie chart */
+body.workspace-page .shipmentOverview{margin:26px 0 32px;padding:17px 19px 15px;border:1px solid #dfe4db;border-radius:7px;background:#f4f4ee}
+body.workspace-page .shipmentOverviewHead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}
+body.workspace-page .shipmentOverviewHead h3{margin:0;color:#252c25;font:650 20px/1.2 var(--display);letter-spacing:-.035em}
+body.workspace-page .shipmentOverviewHead>span{color:#858d82;font:11px var(--body)}
+body.workspace-page .shipmentOverviewBody{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:24px}
+body.workspace-page .shipmentOverviewPie{width:108px;height:108px;border-radius:50%;background:#d8d9d0;flex:none;transition:background .25s ease}
+body.workspace-page .shipmentOverviewLegend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 22px}
 body.workspace-page .shipmentOverviewLegend>div{display:grid;grid-template-columns:8px 1fr auto;align-items:center;gap:8px;min-width:0}
 body.workspace-page .shipmentOverviewLegend i{width:7px;height:7px;border-radius:50%}
+body.workspace-page .shipmentOverviewLegend i.transit{background:#82966f}
+body.workspace-page .shipmentOverviewLegend i.planned{background:#c6d6a0}
+body.workspace-page .shipmentOverviewLegend i.delivered{background:#a9b9c7}
+body.workspace-page .shipmentOverviewLegend i.other{background:#d8d9d0;border:1px solid #aeb3a8}
 body.workspace-page .shipmentOverviewLegend span{color:#737d71;font:12px var(--body);white-space:nowrap}
 body.workspace-page .shipmentOverviewLegend strong{color:#252c25;font:600 14px var(--display)}
-body.workspace-page .shipmentOverviewAttention{display:flex;align-items:center;gap:9px;margin-top:16px;padding-top:12px;border-top:1px solid #e8ebe5;color:#a94d43;font:12px var(--body)}
+body.workspace-page .shipmentOverviewAttention{display:flex;align-items:center;gap:9px;margin-top:14px;padding-top:11px;border-top:1px solid #e1e5dc;color:#a94d43;font:12px var(--body)}
 body.workspace-page .shipmentOverviewAttention:before{content:"";width:7px;height:7px;border-radius:50%;background:#c66b5e}
 body.workspace-page .shipmentOverviewAttention strong{font:650 13px var(--display);color:#a94d43}
-@media(max-width:640px){body.workspace-page .shipmentOverview{margin:24px 0 28px}body.workspace-page .shipmentOverviewLegend{grid-template-columns:1fr 1fr;row-gap:12px}}
+@media(max-width:640px){body.workspace-page .shipmentOverview{margin:22px 0 26px;padding:15px 13px}body.workspace-page .shipmentOverviewBody{grid-template-columns:88px minmax(0,1fr);gap:14px}body.workspace-page .shipmentOverviewPie{width:86px;height:86px}body.workspace-page .shipmentOverviewLegend{gap:11px 10px}body.workspace-page .shipmentOverviewLegend span{font-size:11px}body.workspace-page .shipmentOverviewLegend strong{font-size:13px}}
 
 /* Timeline-led overview */
 body.workspace-page .greeting{font:600 18px/1.2 var(--display);color:#747d72;margin-bottom:9px}
@@ -547,7 +547,7 @@ body.workspace-page .overviewFooter{display:flex;justify-content:space-between;g
 <div class="workspaceContent">
 <div class="workspaceView active" id="view-overview">
 <div class="morningSummary"><div class="greeting" id="greeting">Good afternoon</div><h3 id="overviewStatement">Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
-<section class="shipmentOverview" aria-label="Overview"><div class="shipmentOverviewHead"><h3>Overview</h3><span id="shipmentOverviewTotal">0 records</span></div><div class="shipmentOverviewBar" id="shipmentOverviewBar" role="img" aria-label="Shipment distribution"><span class="overviewBarSegment transit"></span><span class="overviewBarSegment planned"></span><span class="overviewBarSegment delivered"></span><span class="overviewBarSegment other"></span></div><div class="shipmentOverviewLegend"><div><i class="transit"></i><span>In transit</span><strong id="overviewTransitValue">0</strong></div><div><i class="planned"></i><span>Upcoming</span><strong id="overviewPlannedValue">0</strong></div><div><i class="delivered"></i><span>Delivered</span><strong id="overviewDeliveredValue">0</strong></div><div><i class="other"></i><span>Other</span><strong id="overviewOtherValue">0</strong></div></div><div class="shipmentOverviewAttention"><span>Needs attention</span><strong id="overviewAttentionValue">0</strong></div></section>
+<section class="shipmentOverview" aria-label="Overview"><div class="shipmentOverviewHead"><h3>Overview</h3><span id="shipmentOverviewTotal">0 records</span></div><div class="shipmentOverviewBody"><div class="shipmentOverviewPie" id="shipmentOverviewPie" role="img" aria-label="Shipment distribution pie chart"></div><div class="shipmentOverviewLegend"><div><i class="transit"></i><span>In transit</span><strong id="overviewTransitValue">0</strong></div><div><i class="planned"></i><span>Upcoming</span><strong id="overviewPlannedValue">0</strong></div><div><i class="delivered"></i><span>Delivered</span><strong id="overviewDeliveredValue">0</strong></div><div><i class="other"></i><span>Other</span><strong id="overviewOtherValue">0</strong></div></div></div><div class="shipmentOverviewAttention"><span>Needs attention</span><strong id="overviewAttentionValue">0</strong></div></section>
 <div class="operationsGrid overviewOperationsGrid">
 <section class="operationsSchedule overviewSchedule">
 <div class="operationsHeading"><div><h3>Upcoming</h3><p class="overviewSectionNote">Next 30 days</p></div><strong class="overviewSectionCount" id="planningCount">0</strong></div>
@@ -631,7 +631,7 @@ function render(){
  const planning=cleaned.filter(r=>stageOf(r)==="planning"),active=cleaned.filter(r=>stageOf(r)==="active"),delivered=cleaned.filter(r=>stageOf(r)==="delivered"),unknown=cleaned.filter(r=>stageOf(r)==="unknown"),attention=cleaned.filter(isAttention);
  const total=cleaned.length||1;
  const setOverviewValue=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value)};
- const chartSegments=[["transit",active.length],["planned",planning.length],["delivered",delivered.length],["other",unknown.length]];
+ const chartSegments=[["transit",active.length,"#82966f"],["planned",planning.length,"#c6d6a0"],["delivered",delivered.length,"#a9b9c7"],["other",unknown.length,"#d8d9d0"]];
  const chartTotal=cleaned.length;
  setOverviewValue("shipmentOverviewTotal",chartTotal+" records");
  setOverviewValue("overviewTransitValue",active.length);
@@ -639,8 +639,8 @@ function render(){
  setOverviewValue("overviewDeliveredValue",delivered.length);
  setOverviewValue("overviewOtherValue",unknown.length);
  setOverviewValue("overviewAttentionValue",attention.length);
- const chartBar=document.getElementById("shipmentOverviewBar");
- if(chartBar){chartBar.querySelectorAll(".overviewBarSegment").forEach((segment,index)=>{const count=chartSegments[index][1];segment.style.width=(chartTotal?count/chartTotal*100:0)+"%";segment.style.display=count?"block":"none";segment.setAttribute("aria-label",chartSegments[index][0]+": "+count)})}
+ const chartPie=document.getElementById("shipmentOverviewPie");
+ if(chartPie){let offset=0;const slices=chartSegments.filter(item=>item[1]>0).map(item=>{const start=offset;offset+=chartTotal?item[1]/chartTotal*100:0;return item[2]+" "+start+"% "+offset+"%"});chartPie.style.background=slices.length?"conic-gradient("+slices.join(", ")+")":"#d8d9d0";chartPie.setAttribute("aria-label","Shipment distribution: "+chartSegments.map(item=>item[0]+" "+item[1]).join(", "))}
  document.getElementById("total").textContent=cleaned.length;
  document.getElementById("clean").textContent=cleaned.filter(r=>!isAttention(r)).length;
  document.getElementById("flags").textContent=attention.length;
