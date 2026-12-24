@@ -1,0 +1,122 @@
+export default async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+
+  const origin = req.headers.origin;
+  const host = req.headers.host;
+  if (origin && host) {
+    try {
+      if (new URL(origin).host !== host) return res.status(403).json({ error: "Cross-origin requests are not allowed." });
+    } catch {
+      return res.status(403).json({ error: "Invalid request origin." });
+    }
+  }
+
+  const token = req.headers["x-vercel-oidc-token"];
+  if (!token) return res.status(503).json({ error: "AI Gateway authentication is not available for this deployment." });
+
+  try {
+    const body = req.body && typeof req.body === "object" ? req.body : {};
+    const rows = Array.isArray(body.rows) ? body.rows : [];
+    if (!rows.length || rows.length > 5000) {
+      return res.status(400).json({ error: "Send between 1 and 5000 shipment records." });
+    }
+
+    const compactRows = rows.map((row, index) => ({
+      sourceRow: row.sourceRow || index + 1,
+      reference: row.reference || "",
+      status: row.status || "",
+      stage: row.stage || row.lifecycleStage || "",
+      origin: row.origin || "",
+      destination: row.destination || "",
+      carrier: row.carrier || "",
+      mode: row.mode || "",
+      plannedDeparture: row.plannedDeparture || "",
+      actualDeparture: row.actualDeparture || "",
+      eta: row.eta || "",
+      promisedDeliveryDate: row.promisedDeliveryDate || "",
+      actualDelivery: row.actualDelivery || "",
+      bookingReference: row.bookingReference || "",
+      trackingReference: row.tracking || row.container || row.billOfLading || row.awb || row.consignmentNumber || "",
+      documentStatus: row.documentStatus || "",
+      documentIssue: row.documentIssue || "",
+      documentReference: row.documentReference || "",
+      goods: row.goodsDescription || "",
+      exporter: row.exporter || "",
+      consignee: row.consignee || "",
+      dispatchEmailReference: row.dispatchEmailReference || "",
+      dispatchEmailSubject: row.dispatchEmailSubject || "",
+      dispatchEmailNote: String(row.dispatchEmailNote || "").slice(0, 1200),
+      sourceIssues: Array.isArray(row.issues) ? row.issues : [],
+      duplicate: !!row.duplicate
+    }));
+
+    const system = [
+      "You are SHIFT Intelligence, an operations analyst for a logistics workspace.",
+      "Interpret the uploaded shipment register together with the dispatch notes/email content supplied in each record. Connect related facts across records when the evidence supports it.",
+      "Do not produce a generic dashboard summary or merely restate status labels. Explain what is happening, why it matters operationally, which shipment(s) are affected, and the next concrete action.",
+      "Never invent carrier events, email contents, causes, dates, document discrepancies, commitments, or external facts. If a status says Delayed but no reason is supplied, explicitly say that the cause is not present in the provided sources and recommend the exact information to request.",
+      "Treat dispatchEmailNote as supplied email/note content. If its reference starts with DEMO or its content says SIMULATED, label it as simulated evidence. Never present simulated evidence as a real carrier message.",
+      "Distinguish confirmed facts from reasonable inferences and missing information. Use confidence values: confirmed, inferred, or unconfirmed.",
+      "For document problems, name the exact document and discrepancy when present, then state the correction and who needs to receive it.",
+      "For delays and at-risk shipments, connect the latest supplied event to the route, carrier, ETA and promised delivery date. Recommend a carrier milestone, connection, terminal or revised ETA follow-up only when relevant to the evidence.",
+      "For upcoming shipments, assess readiness from the actual supplied booking, route, dates, cargo, parties and document fields. Return the exact missing or conflicting details; do not mark a shipment ready merely because it has a planned status.",
+      "Find cross-shipment patterns such as multiple shipments affected by the same carrier, route, port, terminal, document problem or dispatch update. Only connect records when the supplied evidence supports the relationship.",
+      "Return valid JSON only, matching this schema: {briefing:string, recommendedAction:{text:string, references:[{reference:string,sourceRow:number,issueKey:string}]}, priorityIssues:[{title:string,category:string,explanation:string,evidence:string,source:string,confidence:string,urgency:string,action:string,references:[{reference:string,sourceRow:number,issueKey:string}]}], upcomingReadiness:[{reference:string,sourceRow:number,state:string,explanation:string,missingFields:string[],evidence:string,source:string,action:string}], visibilityGaps:[{title:string,explanation:string,references:[{reference:string,sourceRow:number,issueKey:string}],source:string}]}.",
+      "Keep the briefing to 2–4 concise sentences. Return only material operational findings, not every minor missing field. Prioritize by urgency and impact. Use exact reference IDs and sourceRow values from the input. If a section has no supported findings, return an empty array or an explicit no-issue statement."
+    ].join(" ");
+
+    const user = {
+      task: "Analyse this complete shipment register and its supplied dispatch updates. Produce a specific operational briefing, prioritized issues with evidence and actions, upcoming readiness checks, and visibility gaps.",
+      analysisDate: new Date().toISOString().slice(0, 10),
+      rows: compactRows
+    };
+
+    const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: "openai/gpt-6-luna",
+        temperature: 0.2,
+        max_completion_tokens: 4200,
+        response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: JSON.stringify(user) }
+        ]
+      })
+    });
+
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      return res.status(502).json({
+        error: "SHIFT Intelligence could not complete the analysis.",
+        detail: payload.error?.message || payload.message || ("AI Gateway returned " + response.status)
+      });
+    }
+
+    const raw = payload.choices?.[0]?.message?.content;
+    if (!raw) return res.status(502).json({ error: "The AI response did not contain an analysis." });
+
+    let analysis;
+    try {
+      analysis = JSON.parse(raw);
+    } catch {
+      return res.status(502).json({ error: "The AI response was not valid structured data." });
+    }
+
+    return res.status(200).json({
+      briefing: String(analysis.briefing || ""),
+      recommendedAction: analysis.recommendedAction && typeof analysis.recommendedAction === "object" ? analysis.recommendedAction : { text: "", references: [] },
+      priorityIssues: Array.isArray(analysis.priorityIssues) ? analysis.priorityIssues.slice(0, 16) : [],
+      upcomingReadiness: Array.isArray(analysis.upcomingReadiness) ? analysis.upcomingReadiness.slice(0, 60) : [],
+      visibilityGaps: Array.isArray(analysis.visibilityGaps) ? analysis.visibilityGaps.slice(0, 12) : [],
+      analysedRows: rows.length,
+      model: "openai/gpt-6-luna"
+    });
+  } catch (error) {
+    return res.status(500).json({ error: "SHIFT Intelligence analysis failed.", detail: String(error?.message || error) });
+  }
+}
