@@ -86,7 +86,7 @@ footer{padding:55px 0 25px;background:#060807}.footerTop{display:flex;justify-co
 .cap{padding:18px 0 19px;border-top:1px solid var(--line)}
 .introHead p{max-width:470px}
 .intelHeading h2{letter-spacing:-.025em}
-.intelLead,.intelAssessment p{font-family:'Source Sans 3',Arial,sans-serif}
+.intelLead,.intelAssessment p{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .intelLead{font-size:16px;line-height:1.75}
 .intelAssessment{display:grid;grid-template-columns:.32fr 1fr;gap:32px;align-items:start;margin-top:28px;padding:22px 0 4px;border-top:1px solid rgba(32,36,31,.2)}
 .intelAssessment>span{padding-top:5px}
@@ -108,7 +108,7 @@ footer{padding:55px 0 25px;background:#060807}.footerTop{display:flex;justify-co
 .cap{padding:0;border:0}
 .cap h3{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;font-weight:620;letter-spacing:-.018em;margin:0 0 10px;color:#eef2ed}
 .cap p{font-size:14px;color:#aeb9b0;max-width:290px}
-.intelShift{display:inline-block;margin-right:.13em;letter-spacing:.035em;font-family:Arial,Helvetica,sans-serif;font-kerning:none;font-weight:700}
+.intelShift{display:inline-block;margin-right:.13em;letter-spacing:.035em;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-kerning:none;font-weight:700}
 .intelHeading h2{letter-spacing:-.045em}
 .intelLead{font-size:15px;line-height:1.8;color:#4b554b}
 .docsHead>p{font-size:15px;line-height:1.8;color:#4b554b}
@@ -226,7 +226,7 @@ body.workspace-page .toast{background:#263629;color:#fff;border-radius:3px;font:
 @media(max-width:760px){body.workspace-page .wrap{width:calc(100% - 36px)}body.workspace-page .workspaceHead{align-items:flex-start;flex-direction:column;gap:15px}body.workspace-page .workspaceNav{gap:22px}.morningSummary h3{font-size:28px}.visualLegend{gap:17px 25px}body.workspace-page .overviewColumns{grid-template-columns:1fr;gap:13px}.moduleIntro{flex-direction:column;gap:22px}}
 
 /* SHIFT workspace — approved operational layout */
-body.workspace-page{background:#f7f8f5;color:#20251f;color-scheme:light;font-family:"DM Sans",Arial,sans-serif;--display:"Manrope",Arial,sans-serif;--body:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace}body.workspace-page header{display:none}
+body.workspace-page{background:#f7f8f5;color:#20251f;color-scheme:light;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--body:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}body.workspace-page header{display:none}
 body.workspace-page .workspace{display:block!important;background:#f5f6f3;padding:0;min-height:100vh}
 body.workspace-page .workspaceShell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
 body.workspace-page .workspaceSidebar{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid #e5e8e2;padding:28px 18px 22px;display:flex;flex-direction:column}
@@ -434,17 +434,17 @@ body.workspace-page .chartFilterResults,body.workspace-page .flowPanel{display:n
 /* Reference-matched workspace: quiet, ordered, and light */
 body.workspace-page .workspaceShell{grid-template-columns:220px minmax(0,1fr);background:#f7f8f5}
 body.workspace-page .workspaceSidebar{background:#fff;border-right:1px solid #e3e7df;padding:30px 17px 22px}
-body.workspace-page .workspaceNavBtn{font:500 13px "DM Sans",Arial,sans-serif;padding:11px 13px;border-radius:3px}
+body.workspace-page .workspaceNavBtn{font:500 13px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:11px 13px;border-radius:3px}
 body.workspace-page .workspaceNavBtn.active{background:#eef1eb;color:#344b37;font-weight:600}
 body.workspace-page .workspaceMain{padding:38px clamp(28px,4vw,62px) 68px}
 body.workspace-page .workspaceHead{border-bottom:1px solid #e3e7df}
-body.workspace-page .morningSummary h3{font-family:"Manrope",Arial,sans-serif;font-weight:650}
-body.workspace-page .metricItem>span{font-family:"DM Sans",Arial,sans-serif;font-size:11px;letter-spacing:0}
-body.workspace-page .metricItem strong{font-family:"Manrope",Arial,sans-serif;font-weight:650}
+body.workspace-page .morningSummary h3{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:650}
+body.workspace-page .metricItem>span{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:11px;letter-spacing:0}
+body.workspace-page .metricItem strong{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:650}
 body.workspace-page .operationsGrid{gap:38px}
-body.workspace-page .operationsHeading h3,body.workspace-page .updatesPanel .panelTop h3{font-family:"Manrope",Arial,sans-serif;font-size:21px;font-weight:650}
-body.workspace-page .operationDetails strong,body.workspace-page .updatesPanel .findingList .finding strong{font-family:"DM Sans",Arial,sans-serif}
-body.workspace-page .viewIntro h3{font:650 30px/1.15 "Manrope",Arial,sans-serif;letter-spacing:-.05em}
+body.workspace-page .operationsHeading h3,body.workspace-page .updatesPanel .panelTop h3{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:21px;font-weight:650}
+body.workspace-page .operationDetails strong,body.workspace-page .updatesPanel .findingList .finding strong{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body.workspace-page .viewIntro h3{font:650 30px/1.15 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.05em}
 body.workspace-page .trackingSetup{display:none!important}
 body.workspace-page .workspaceView#view-planning,body.workspace-page .workspaceView#view-intelligence{display:none!important}
 @media(max-width:800px){body.workspace-page .workspaceShell{grid-template-columns:1fr}body.workspace-page .workspaceSidebar{position:relative;height:auto;padding:15px 18px;border-right:0;border-bottom:1px solid #e3e7df}body.workspace-page .sideBrand{margin:0 0 12px}body.workspace-page .workspaceNav{flex-direction:row;flex-wrap:wrap}body.workspace-page .workspaceNavBtn{width:auto}}
