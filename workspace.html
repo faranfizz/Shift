@@ -882,9 +882,9 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  const grouped=new Map();
  dated.forEach(r=>{const d=parseDateValue(r.eta),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)});
  const classify=r=>{
-  const evidence=[r.status||"",r.dispatchEmailNote||"",r.documentIssue||"",...aiFindingsForRow(r).map(x=>(x.title||"")+" "+(x.explanation||""))].join(" ").toLowerCase();
+  const evidence=[r.status||"",r.dispatchEmailNote||"",r.documentIssue||"",...shipmentSignals(r).map(x=>(x.title||"")+" "+(x.why||""))].join(" ").toLowerCase();
   if(/delay|late|missed connection|rolled to the next sailing|missed sailing|missed delivery/.test(evidence))return "delayed";
-  if(isAttention(r)||/terminal congestion|delivery commitment at risk|pending confirmation|connection.*pending/.test(evidence))return "atRisk";
+  if(shipmentSignals(r).length>0||/terminal congestion|delivery commitment at risk|pending confirmation|connection.*pending/.test(evidence))return "atRisk";
   return "onTrack";
  };
  const statusLabel=state=>state==="delayed"?"Delayed":state==="atRisk"?"At risk":"On track";
