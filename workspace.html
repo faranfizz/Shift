@@ -872,11 +872,11 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
   let paragraph=countLabel(cleaned.length,"register row","register rows")+" cover "+countLabel(distinctCount,"distinct shipment reference","distinct shipment references")+". "+countLabel(active.length,"shipment is","shipments are")+" in transit, "+countLabel(planning.length,"is planned","are planned")+", "+countLabel(delivered.length,"is delivered","are delivered")+" and "+countLabel(unknown.length,"is awaiting confirmation","are awaiting confirmation")+".";
   if(duplicateRefs.length)paragraph+=" "+duplicateRefs.join(", ")+(duplicateRefs.length===1?" appears":" appear")+" more than once in the register.";
   if(facts.length)paragraph+=" "+facts.join(" ");
-  const etaUncertain=active.filter(r=>!parseDateValue(r.eta)||/delay|late|missed connection|rolled to the next sailing|terminal congestion/i.test([r.status,r.dispatchEmailNote].join(" ")));
+  const etaUncertain=active.filter(r=>!parseDateValue(r.eta)||commitment.includes(r)||/delay|late|missed connection|rolled to the next sailing|terminal congestion/i.test([r.status,r.dispatchEmailNote].join(" ")));
   if(etaUncertain.length)paragraph+=" "+countLabel(etaUncertain.length,"in-transit ETA needs","in-transit ETAs need")+" carrier confirmation before it can be treated as reliable.";
   briefing.textContent=paragraph;
  }
- const arrivalRows=active;
+ const arrivalRows=cleaned.filter(r=>stageOf(r)!=="delivered");
  const dated=arrivalRows.filter(r=>parseDateValue(r.eta)).sort((a,b)=>parseDateValue(a.eta)-parseDateValue(b.eta));
  const noEta=arrivalRows.filter(r=>!parseDateValue(r.eta));
  const grouped=new Map();
