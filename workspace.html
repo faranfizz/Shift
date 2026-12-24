@@ -867,7 +867,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
    const pressure=[];
    delayedConnection.forEach(r=>pressure.push((r.reference||"A shipment")+" on the "+(route(r)||"recorded")+" route missed its transshipment connection at Singapore; the next sailing has not been allocated and there is no revised arrival date."));
    rolled.forEach(r=>{if(!delayedConnection.includes(r))pressure.push((r.reference||"A shipment")+" on the "+(route(r)||"recorded")+" route has been rolled to the next sailing, with allocation and a revised arrival date still pending.");});
-   congestion.forEach(r=>{if(!delayedConnection.includes(r)&&!rolled.includes(r)){const place=(note(r).match(/terminal congestion at ([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)?)/i)||[])[1]||r.destination||"its destination";pressure.push((r.reference||"A shipment")+" faces terminal congestion at "+place+". The planned discharge window has been pushed, and the carrier's revised ETA remains unconfirmed.");}});
+   congestion.forEach(r=>{if(!delayedConnection.includes(r)&&!rolled.includes(r)){const place=(note(r).match(/terminal congestion at ([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)?)(?= has| is|,|\\.)/i)||[])[1]||r.destination||"its destination";pressure.push((r.reference||"A shipment")+" faces terminal congestion at "+place+". The planned discharge window has been pushed, and the carrier's revised ETA remains unconfirmed.");}});
    parts.push(pressure.join(" "));
   }
   if(commitment.length){
