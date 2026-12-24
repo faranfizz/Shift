@@ -880,7 +880,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
     if(/exporter tax id/i.test(note(r)))return (r.reference||"A shipment")+" has had its commercial invoice rejected because the exporter tax ID is missing.";
     return (r.reference||"A shipment")+" has a customs or commercial-document hold requiring correction.";
    });
-   if(documentRows.some(r=>/gross weight|packing list/i.test(String(r.documentIssue||"")))&&documentRows.some(r=>/exporter tax id/i.test(String(r.documentIssue||"")))){parts.push("Customs clearance is also exposed: the commercial invoice and packing list for SHP-24025 differ by 20 kg, while SHP-24026's invoice has been rejected because the exporter tax ID is missing.");}else{parts.push("Customs clearance is also exposed. "+docDetails.join(" "));}
+   const weightRow=documentRows.find(r=>/gross weight|packing list/i.test(String(r.documentIssue||"")));const taxRow=documentRows.find(r=>/exporter tax id/i.test(String(r.documentIssue||"")));if(weightRow&&taxRow){parts.push("Customs clearance is also exposed: "+(weightRow.reference||"One shipment")+"'s invoice and packing list do not agree on gross weight, while "+(taxRow.reference||"another shipment")+"'s commercial invoice was rejected because the exporter tax ID is missing.");}else{parts.push("Customs clearance is also exposed. "+docDetails.join(" "));}
   }
   if(bookingRows.length)parts.push(bookingRows.map(r=>(r.reference||"A shipment")+" is still awaiting carrier booking confirmation, so its service and departure are not yet secured.").join(" "));
   if(planning.length){
