@@ -86,7 +86,7 @@ export default async function handler(req, res) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: "openai/gpt-6-luna",
+        model: "openai/gpt-6-astra",
         temperature: 0.2,
         max_completion_tokens: 4200,
         response_format: { type: "json_object" },
@@ -153,7 +153,7 @@ export default async function handler(req, res) {
       upcomingReadiness,
       visibilityGaps,
       analysedRows: rows.length,
-      model: "openai/gpt-6-luna"
+      model: "openai/gpt-6-astra"
     });
   } catch (error) {
     return res.status(500).json({ error: "SHIFT Intelligence analysis failed.", detail: String(error?.message || error) });
