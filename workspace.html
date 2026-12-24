@@ -842,41 +842,64 @@ function weeklyShipmentCount(rows){const now=new Date();now.setHours(0,0,0,0);co
 function renderAIReferenceLinks(refs){return refs.map(ref=>"<button type='button' class='aiIssueLink' data-shipment-ref='"+esc(ref.reference)+"' data-source-row='"+esc(ref.sourceRow)+"' data-issue-key='"+esc(ref.issueKey)+"'>"+esc(ref.reference)+" ↗</button>").join("")}
 function renderNewOverview(planning,active,delivered,unknown,attention){
  const route=r=>[r.origin,r.destination].filter(Boolean).join(" → ");
- const isDelayed=r=>/\b(?:delayed|delay|late|breach)\b/i.test(String(r.status||""))||/\b(?:missed transshipment connection|missed connection|rolled to the next sailing|missed sailing|missed delivery|shipment delay(?:ed)?)\b/i.test(String(r.dispatchEmailNote||""));
+ const note=r=>String(r.dispatchEmailNote||"");
+ const has=(r,re)=>re.test(note(r));
+ const dateLabel=value=>{const d=parseDateValue(value);return d?d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""};
  const headline=document.getElementById("approvedAttentionHeadline");
  if(headline)headline.textContent=attention.length+" shipment"+(attention.length===1?"":"s")+" need"+(attention.length===1?"s":"")+" your attention";
  const briefing=document.getElementById("approvedBriefingText");
  if(briefing){
-  const countLabel=(n,singular,plural)=>n+" "+(n===1?singular:plural);
-  const dateLabel=value=>{const d=parseDateValue(value);return d?d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""};
-  const delayed=active.filter(isDelayed);
-  const congestion=active.filter(r=>/terminal congestion|discharge window/i.test(String(r.dispatchEmailNote||"")));
-  const commitment=active.filter(r=>parseDateValue(r.promisedDeliveryDate)&&parseDateValue(r.eta)&&parseDateValue(r.eta)>parseDateValue(r.promisedDeliveryDate));
-  const documentRows=cleaned.filter(r=>String(r.documentIssue||"").trim()||/customs.*hold|commercial invoice|exporter tax id/i.test(String(r.dispatchEmailNote||"")));
-  const bookingRows=cleaned.filter(r=>/booking confirmation/i.test(String(r.dispatchEmailNote||"")));
-  const duplicateRefs=[...new Set(cleaned.filter(r=>r.duplicate).map(r=>r.reference).filter(Boolean))];
-  const facts=[];
-  delayed.forEach(r=>{
-   const note=String(r.dispatchEmailNote||"").toLowerCase();
-   if(/missed.*transshipment connection/.test(note))facts.push((r.reference||"A shipment")+" missed its transshipment connection at Singapore; the next sailing and revised ETA are still unconfirmed.");
-   else if(/rolled to the next sailing/.test(note))facts.push((r.reference||"A shipment")+" has been rolled to the next sailing, with allocation and a revised arrival date still pending.");
-   else if(/delay|late|missed sailing|missed delivery/i.test(String(r.status||"")))facts.push((r.reference||"A shipment")+" is marked "+String(r.status||"delayed").toLowerCase()+" in the register"+(r.eta?" with a recorded ETA of "+dateLabel(r.eta):"")+".");
-  });
-  congestion.forEach(r=>{if(!delayed.includes(r))facts.push((r.reference||"A shipment")+" is affected by terminal congestion, with its discharge window and revised ETA not yet confirmed.");});
-  commitment.forEach(r=>facts.push((r.reference||"A shipment")+"'s register ETA of "+dateLabel(r.eta)+" falls after its promised delivery date of "+dateLabel(r.promisedDeliveryDate)+"."));
-  documentRows.forEach(r=>{
-   const issue=String(r.documentIssue||"").trim();
-   if(issue)facts.push((r.reference||"A shipment")+" has a document exception: "+issue);
-   else if(/exporter tax id/i.test(String(r.dispatchEmailNote||"")))facts.push((r.reference||"A shipment")+"'s commercial invoice was rejected because the exporter tax ID is missing.");
-  });
-  bookingRows.forEach(r=>facts.push((r.reference||"A shipment")+" is still waiting for carrier booking confirmation."));
   const distinctCount=new Set(cleaned.map(r=>String(r.reference||"")).filter(Boolean)).size;
-  let paragraph=countLabel(cleaned.length,"register row","register rows")+" cover "+countLabel(distinctCount,"distinct shipment reference","distinct shipment references")+". "+countLabel(active.length,"shipment is","shipments are")+" in transit, "+countLabel(planning.length,"is planned","are planned")+", "+countLabel(delivered.length,"is delivered","are delivered")+" and "+countLabel(unknown.length,"is awaiting confirmation","are awaiting confirmation")+".";
-  if(duplicateRefs.length)paragraph+=" "+duplicateRefs.join(", ")+(duplicateRefs.length===1?" appears":" appear")+" more than once in the register.";
-  if(facts.length)paragraph+=" "+facts.join(" ");
-  const etaUncertain=active.filter(r=>!parseDateValue(r.eta)||commitment.includes(r)||isDelayed(r)||congestion.includes(r));
-  if(etaUncertain.length)paragraph+=" Carrier confirmation is still outstanding for "+countLabel(etaUncertain.length,"in-transit arrival","in-transit arrivals")+", so their recorded ETAs should be treated as provisional.";
-  briefing.textContent=paragraph;
+  const delayedConnection=active.filter(r=>has(r,/missed transshipment connection|missed connection/i));
+  const rolled=active.filter(r=>has(r,/rolled to the next sailing|rolled.*sailing/i));
+  const congestion=active.filter(r=>has(r,/terminal congestion|discharge window/i));
+  const commitment=active.filter(r=>parseDateValue(r.promisedDeliveryDate)&&parseDateValue(r.eta)&&parseDateValue(r.eta)>parseDateValue(r.promisedDeliveryDate));
+  const documentRows=cleaned.filter(r=>String(r.documentIssue||"").trim()||/customs.*hold|commercial invoice.*(reject|missing|mismatch)|exporter tax id/i.test(note(r)));
+  const bookingRows=cleaned.filter(r=>/booking confirmation/i.test(note(r)));
+  const noEta=cleaned.filter(r=>stageOf(r)!=="delivered"&&!parseDateValue(r.eta));
+  const noTracking=cleaned.filter(r=>stageOf(r)!=="delivered"&&!String(r.container||r.tracking||r.trackingNumber||"").trim());
+  const duplicateRefs=[...new Set(cleaned.filter(r=>r.duplicate).map(r=>r.reference).filter(Boolean))];
+  const plannedReady=planning.filter(r=>/approved|accepted|cleared/i.test(String(r.documentStatus||""))&&String(r.bookingReference||"").trim());
+  const plannedPending=planning.filter(r=>!/approved|accepted|cleared/i.test(String(r.documentStatus||""))||!String(r.bookingReference||"").trim());
+  const parts=[];
+  parts.push("The register covers "+distinctCount+" shipment references: "+active.length+" are moving, "+planning.length+" are being prepared for dispatch, "+delivered.length+" have been delivered and "+unknown.length+" still lack a confirmed operational stage.");
+  if(delayedConnection.length||rolled.length||congestion.length){
+   const pressure=[];
+   delayedConnection.forEach(r=>pressure.push((r.reference||"A shipment")+" on the "+(route(r)||"recorded")+" route missed its transshipment connection at Singapore; the next sailing has not been allocated and there is no revised arrival date."));
+   rolled.forEach(r=>{if(!delayedConnection.includes(r))pressure.push((r.reference||"A shipment")+" on the "+(route(r)||"recorded")+" route has been rolled to the next sailing, with allocation and a revised arrival date still pending.");});
+   congestion.forEach(r=>{if(!delayedConnection.includes(r)&&!rolled.includes(r))pressure.push((r.reference||"A shipment")+" is facing terminal congestion at "+(r.destination||"its destination")+", which has pushed the discharge window while the carrier's revised ETA remains unconfirmed.");});
+   parts.push(pressure.join(" "));
+  }
+  if(commitment.length){
+   parts.push(commitment.map(r=>(r.reference||"A shipment")+" is now forecast to arrive "+dateLabel(r.eta)+", after its promised delivery date of "+dateLabel(r.promisedDeliveryDate)+"; the current schedule therefore leaves the delivery commitment exposed.").join(" "));
+  }
+  if(documentRows.length){
+   const docDetails=documentRows.map(r=>{
+    const issue=String(r.documentIssue||"").trim();
+    if(issue)return (r.reference||"A shipment")+": "+issue;
+    if(/exporter tax id/i.test(note(r)))return (r.reference||"A shipment")+" has had its commercial invoice rejected because the exporter tax ID is missing.";
+    return (r.reference||"A shipment")+" has a customs or commercial-document hold requiring correction.";
+   });
+   parts.push("Customs release is also at risk: "+docDetails.join(" "));
+  }
+  if(bookingRows.length)parts.push(bookingRows.map(r=>(r.reference||"A shipment")+" is still awaiting carrier booking confirmation, so its service and departure are not yet secured.").join(" "));
+  if(planning.length){
+   const readiness=[];
+   if(plannedReady.length)readiness.push(plannedReady.map(r=>r.reference).join(" and ")+(plannedReady.length===1?" has":" have")+" a booking reference and approved documentation.");
+   if(plannedPending.length)readiness.push(plannedPending.map(r=>r.reference).join(", ")+(plannedPending.length===1?" still needs":" still need")+" booking or document details before dispatch readiness can be confirmed.");
+   if(readiness.length)parts.push("For the next departures, "+readiness.join(" "));
+  }
+  const visibility=[];
+  if(noEta.length)visibility.push(noEta.length+" undelivered "+(noEta.length===1?"shipment has":"shipments have")+" no recorded ETA");
+  if(noTracking.length)visibility.push(noTracking.length+" undelivered "+(noTracking.length===1?"shipment has":"shipments have")+" no container or tracking reference");
+  if(duplicateRefs.length)visibility.push(duplicateRefs.join(", ")+(duplicateRefs.length===1?" is duplicated":" are duplicated")+" in the source register");
+  if(visibility.length)parts.push("Visibility is incomplete: "+visibility.join(", ")+", limiting the ability to monitor progress and plan handovers.");
+  const firstPriority=delayedConnection[0];
+  if(firstPriority)parts.push("The most urgent follow-up is with "+(firstPriority.carrier||"the carrier")+" for "+firstPriority.reference+": secure the next-sailing allocation and a confirmed arrival date before downstream delivery plans are reset.");
+  else if(commitment.length)parts.push("The immediate priority is to confirm a recovery plan with the carrier for "+commitment.map(r=>r.reference).join(" and ")+" against the consignee commitment.");
+  else if(documentRows.length)parts.push("The immediate priority is to correct the flagged commercial documents and obtain customs-release confirmation.");
+  else if(bookingRows.length)parts.push("The immediate priority is to obtain the outstanding booking confirmation before treating the departure plan as firm.");
+  briefing.textContent=parts.join(" ");
  }
  const arrivalRows=cleaned.filter(r=>stageOf(r)!=="delivered");
  const dated=arrivalRows.filter(r=>parseDateValue(r.eta)).sort((a,b)=>parseDateValue(a.eta)-parseDateValue(b.eta));
@@ -885,7 +908,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  dated.forEach(r=>{const d=parseDateValue(r.eta),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)});
  const classify=r=>{
   const evidence=[r.status||"",r.dispatchEmailNote||"",r.documentIssue||"",...shipmentSignals(r).map(x=>(x.title||"")+" "+(x.why||""))].join(" ").toLowerCase();
-  if(isDelayed(r))return "delayed";
+  if(/\b(?:delayed|delay|late|breach)\b/.test(evidence)||/missed transshipment connection|missed connection|rolled to the next sailing|missed sailing/.test(evidence))return "delayed";
   if(shipmentSignals(r).length>0||(parseDateValue(r.promisedDeliveryDate)&&parseDateValue(r.eta)&&parseDateValue(r.eta)>parseDateValue(r.promisedDeliveryDate))||/terminal congestion|delivery commitment at risk|pending confirmation|connection.*pending/.test(evidence))return "atRisk";
   return "onTrack";
  };
