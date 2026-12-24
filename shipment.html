@@ -51,7 +51,7 @@ h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.06em;line-height:1.05;margi
 .eventForm{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
 .eventForm h3{font-size:12px;margin:0 0 9px}
 .eventForm label{display:block;font-size:9px;color:#7d877b;margin:9px 0 4px}
-.eventForm input,.eventForm textarea{width:100%;background:#fff;border:1px solid #dfe4dc;color:#303a30;padding:9px;font-size:11px}
+.eventForm input,.eventForm textarea,.eventForm select{width:100%;background:#fff;border:1px solid #dfe4dc;color:#303a30;padding:9px;font-size:11px}.eventForm select{cursor:pointer}
 .eventForm textarea{min-height:62px;resize:vertical}
 .eventForm button{margin-top:10px;background:#fff;border:1px solid #cbd4c7;color:#40583e;padding:8px 12px;font-size:10px;font-weight:700}
 .sideNote{display:none}
@@ -82,7 +82,7 @@ body,h1,.section h2,.issuePanel h2,.eventForm h3,.field label,.event time{font-f
  </div>
  <aside>
   <section class="section"><div class="sectionHead"><h2>Shipment history</h2></div><div class="timeline" id="timeline"></div>
-   <div class="eventForm"><h3>Add a shipment update</h3><label for="eventTitle">Milestone</label><input id="eventTitle" placeholder="e.g. Carrier confirmed revised ETA"><label for="eventDate">Date and time</label><input id="eventDate" type="datetime-local"><label for="eventNote">Details and source</label><textarea id="eventNote" placeholder="What changed? Include the carrier, email or document reference."></textarea><button id="addEvent" type="button">Add verified update</button></div>
+   <div class="eventForm"><h3>Add a shipment update</h3><label for="eventMilestone">Milestone</label><select id="eventMilestone"><option>Booking confirmed</option><option>Container received at origin terminal</option><option>Vessel departed origin</option><option>Transshipment completed</option><option>Arrived at destination port</option><option>Customs cleared</option><option>Out for delivery</option><option>Delivered</option><option value="Other">Other — enter a custom milestone</option></select><input id="eventTitle" placeholder="Custom milestone name" aria-label="Custom milestone name"><label for="eventDate">Date and time</label><input id="eventDate" type="datetime-local"><label for="eventNote">Details and source</label><textarea id="eventNote" placeholder="What changed? Include the carrier, email or document reference."></textarea><button id="addEvent" type="button">Add verified update</button></div>
   </section>
 
  </aside>
@@ -112,6 +112,6 @@ function save(){document.querySelectorAll("[data-field]").forEach(el=>row[el.dat
 if(!ref||!findData()){$("ref").textContent="Shipment record unavailable";$("route").textContent="Return to overview and open a shipment from the register.";return}
 $("ref").textContent=row.reference||"Shipment";$("route").textContent=[row.origin,row.destination].filter(Boolean).join(" → ")||"Route details not added yet";$("shipmentMeta").innerHTML=[[stage(row),"status"],[row.carrier,"carrier"],[row.mode,"mode"]].filter(x=>x[0]&&x[0]!=="Needs classification").map(x=>"<span>"+esc(x[0])+"</span>").join("");
 seedSampleValues();if(!Array.isArray(row._events)||!row._events.length){row._events=[{title:"Booking confirmed",date:"2026-12-15T09:30",note:"Sample update · MSC booking confirmation MSC-BK-78241"},{title:"Container received at origin terminal",date:"2026-12-17T14:00",note:"Sample update · terminal gate-in reference TGHU-8821"}];}localStorage.setItem(key,JSON.stringify(rows));fields("movement",movement);fields("trackingFields",tracking);fields("cargo",cargo);renderIssue();renderTrackingLink();renderEvents();$("save").onclick=save;
-$("addEvent").onclick=()=>{const title=$("eventTitle").value.trim(),date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Enter a milestone and its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});const i=rows.indexOf(row);if(i>=0)rows[i]={...row};localStorage.setItem(key,JSON.stringify(rows));$("eventTitle").value="";$("eventDate").value="";$("eventNote").value="";renderEvents()};
+$("addEvent").onclick=()=>{const selectedMilestone=$("eventMilestone").value,customTitle=$("eventTitle").value.trim(),title=selectedMilestone==="Other"?customTitle:selectedMilestone,date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Choose a milestone and enter its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});const i=rows.indexOf(row);if(i>=0)rows[i]={...row};localStorage.setItem(key,JSON.stringify(rows));$("eventTitle").value="";$("eventMilestone").value="Booking confirmed";$("eventDate").value="";$("eventNote").value="";renderEvents()};
 })();
 </script></body></html>
