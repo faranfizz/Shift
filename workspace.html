@@ -811,8 +811,9 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  }else{
   if(lead)lead.textContent=String(intelligenceAnalysis.briefing||"The supplied shipment records have been reviewed, but no consolidated operational summary was returned.");
  }
- const dated=active.filter(r=>parseDateValue(r.eta)).sort((a,b)=>parseDateValue(a.eta)-parseDateValue(b.eta));
- const noEta=active.filter(r=>!parseDateValue(r.eta));
+ const arrivalRows=cleaned.filter(r=>stageOf(r)!=="delivered");
+ const dated=arrivalRows.filter(r=>parseDateValue(r.eta)).sort((a,b)=>parseDateValue(a.eta)-parseDateValue(b.eta));
+ const noEta=arrivalRows.filter(r=>!parseDateValue(r.eta));
  const grouped=new Map();
  dated.forEach(r=>{
   const d=parseDateValue(r.eta),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
