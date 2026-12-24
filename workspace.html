@@ -841,13 +841,14 @@ function weeklyShipmentCount(rows){const now=new Date();now.setHours(0,0,0,0);co
 function renderAIReferenceLinks(refs){return refs.map(ref=>"<button type='button' class='aiIssueLink' data-shipment-ref='"+esc(ref.reference)+"' data-source-row='"+esc(ref.sourceRow)+"' data-issue-key='"+esc(ref.issueKey)+"'>"+esc(ref.reference)+" ↗</button>").join("")}
 function renderNewOverview(planning,active,delivered,unknown,attention){
  const route=r=>[r.origin,r.destination].filter(Boolean).join(" → ");
+ const isDelayed=r=>/\b(?:delayed|delay|late|breach)\b/i.test(String(r.status||""))||/\b(?:missed transshipment connection|missed connection|rolled to the next sailing|missed sailing|missed delivery|shipment delay(?:ed)?)\b/i.test(String(r.dispatchEmailNote||""));
  const headline=document.getElementById("approvedAttentionHeadline");
  if(headline)headline.textContent=attention.length+" shipment"+(attention.length===1?"":"s")+" need"+(attention.length===1?"s":"")+" your attention";
  const briefing=document.getElementById("approvedBriefingText");
  if(briefing){
   const countLabel=(n,singular,plural)=>n+" "+(n===1?singular:plural);
   const dateLabel=value=>{const d=parseDateValue(value);return d?d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""};
-  const delayed=active.filter(r=>/delay|late|missed connection|rolled to the next sailing|missed sailing|missed delivery/i.test([r.status,r.dispatchEmailNote].join(" ")));
+  const delayed=active.filter(isDelayed);
   const congestion=active.filter(r=>/terminal congestion|discharge window/i.test(String(r.dispatchEmailNote||"")));
   const commitment=active.filter(r=>parseDateValue(r.promisedDeliveryDate)&&parseDateValue(r.eta)&&parseDateValue(r.eta)>parseDateValue(r.promisedDeliveryDate));
   const documentRows=cleaned.filter(r=>String(r.documentIssue||"").trim()||/customs.*hold|commercial invoice|exporter tax id/i.test(String(r.dispatchEmailNote||"")));
@@ -872,7 +873,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
   let paragraph=countLabel(cleaned.length,"register row","register rows")+" cover "+countLabel(distinctCount,"distinct shipment reference","distinct shipment references")+". "+countLabel(active.length,"shipment is","shipments are")+" in transit, "+countLabel(planning.length,"is planned","are planned")+", "+countLabel(delivered.length,"is delivered","are delivered")+" and "+countLabel(unknown.length,"is awaiting confirmation","are awaiting confirmation")+".";
   if(duplicateRefs.length)paragraph+=" "+duplicateRefs.join(", ")+(duplicateRefs.length===1?" appears":" appear")+" more than once in the register.";
   if(facts.length)paragraph+=" "+facts.join(" ");
-  const etaUncertain=active.filter(r=>!parseDateValue(r.eta)||commitment.includes(r)||/delay|late|missed connection|rolled to the next sailing|terminal congestion/i.test([r.status,r.dispatchEmailNote].join(" ")));
+  const etaUncertain=active.filter(r=>!parseDateValue(r.eta)||commitment.includes(r)||isDelayed(r)||congestion.includes(r));
   if(etaUncertain.length)paragraph+=" Carrier confirmation is still outstanding for "+countLabel(etaUncertain.length,"in-transit arrival","in-transit arrivals")+", so their recorded ETAs should be treated as provisional.";
   briefing.textContent=paragraph;
  }
@@ -883,7 +884,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  dated.forEach(r=>{const d=parseDateValue(r.eta),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)});
  const classify=r=>{
   const evidence=[r.status||"",r.dispatchEmailNote||"",r.documentIssue||"",...shipmentSignals(r).map(x=>(x.title||"")+" "+(x.why||""))].join(" ").toLowerCase();
-  if(/delay|late|missed connection|rolled to the next sailing|missed sailing|missed delivery/.test(evidence))return "delayed";
+  if(isDelayed(r))return "delayed";
   if(shipmentSignals(r).length>0||(parseDateValue(r.promisedDeliveryDate)&&parseDateValue(r.eta)&&parseDateValue(r.eta)>parseDateValue(r.promisedDeliveryDate))||/terminal congestion|delivery commitment at risk|pending confirmation|connection.*pending/.test(evidence))return "atRisk";
   return "onTrack";
  };
