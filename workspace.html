@@ -641,28 +641,63 @@ body.workspace-page .overviewSectionCount{font-family:var(--body)}
 /* Approved Overview hierarchy */
 body.workspace-page .morningSummary{padding-bottom:12px}body.workspace-page .greeting{font-size:14px;font-weight:700;color:#30392f}body.workspace-page .approvedOverview{max-width:1440px;margin:0 auto;color:#293128}body.workspace-page .overviewIntelligence{display:none!important}body.workspace-page .approvedAttention{padding:0 0 30px;border-bottom:1px solid #dfe4dc}body.workspace-page .approvedAttention h2{font:700 clamp(34px,4.2vw,56px)/1.05 ui-sans-serif;letter-spacing:-.065em;margin:0 0 12px;color:#252d25}body.workspace-page .overviewTextAction{border:0;border-bottom:1px solid #899780;background:none;padding:0 0 4px;color:#52664b;font:600 12px var(--body)}body.workspace-page .approvedIntel{padding:29px 0 34px;border-bottom:1px solid #dfe4dc}body.workspace-page .approvedKicker{font:700 9px var(--body);letter-spacing:.13em;color:#77836f}body.workspace-page .approvedIntelHead h3,body.workspace-page .approvedSectionHead h3{font:700 24px/1.15 ui-sans-serif;letter-spacing:-.045em;margin:8px 0;color:#293128}body.workspace-page .approvedIntelHead>p{max-width:850px;font:13px/1.7 var(--body);color:#687265;margin:10px 0 22px}body.workspace-page .approvedIntelGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #e1e5de}body.workspace-page .approvedIntelGrid>article{padding:18px 22px 18px 0;min-width:0}body.workspace-page .approvedIntelGrid>article+article{padding-left:22px;border-left:1px solid #e1e5de}body.workspace-page .approvedIntelGrid article>span,.approvedNext>span{font:700 9px var(--body);letter-spacing:.12em;color:#7a8674}body.workspace-page .approvedFinding{padding:13px 0;border-bottom:1px solid #e9ece6}body.workspace-page .approvedFinding strong{font:700 12px var(--body);color:#303a30}body.workspace-page .approvedFinding p{font:11px/1.65 var(--body);color:#667064;margin:7px 0}body.workspace-page .approvedFinding small{display:block;font:10px/1.5 var(--body);color:#818a7e;margin-top:5px}body.workspace-page .approvedRef{border:0;background:none;padding:5px 9px 5px 0;color:#52694c;font:600 10px var(--body);cursor:pointer}body.workspace-page .approvedNext{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:18px 0 0}body.workspace-page .approvedNext p{font:13px/1.65 var(--body);color:#303a30;margin:0}body.workspace-page .arrivalTimeline{padding:29px 0 32px;border-bottom:1px solid #dfe4dc}body.workspace-page .approvedSectionHead{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:12px}body.workspace-page .approvedSectionHead h3{margin:0}body.workspace-page .approvedSectionHead>span{font:11px var(--body);color:#7d8779}body.workspace-page .approvedDateGroup{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:13px 0;border-top:1px solid #e7ebe4}body.workspace-page .approvedDateGroup time{font:600 11px var(--body);color:#697365;padding-top:10px}body.workspace-page .approvedShipmentRow{display:grid;grid-template-columns:minmax(170px,1.2fr) minmax(120px,.8fr) minmax(110px,.65fr);gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #edf0eb;background:none;padding:10px 0;cursor:pointer;color:#303830}body.workspace-page .approvedShipmentRow:hover{background:#f6f8f3}body.workspace-page .approvedShipmentRow b{display:block;font:700 11px var(--body)}body.workspace-page .approvedShipmentRow small{display:block;font:10px var(--body);color:#7d8779;margin-top:5px}body.workspace-page .approvedShipmentRow>span:not(:first-child){font:10px var(--body);color:#667064}body.workspace-page .approvedVisibilityGap{padding:14px 0;color:#8c554e}body.workspace-page .approvedVisibilityGap p,.approvedEmpty{font:11px/1.6 var(--body);color:#7c8578}body.workspace-page .approvedShipmentSections{padding-top:28px}body.workspace-page .approvedShipmentSections>section{padding:0 0 24px;margin-bottom:23px;border-bottom:1px solid #dfe4dc}body.workspace-page .approvedShipmentSections .approvedSectionHead{margin-bottom:7px}body.workspace-page .approvedShipmentSections .approvedSectionHead h3{font-size:21px}body.workspace-page .approvedEmpty{margin:12px 0}@media(max-width:760px){body.workspace-page .approvedIntelGrid{grid-template-columns:1fr}body.workspace-page .approvedIntelGrid>article,body.workspace-page .approvedIntelGrid>article+article{padding:15px 0;border-left:0;border-bottom:1px solid #e1e5de}body.workspace-page .approvedNext{grid-template-columns:1fr}body.workspace-page .approvedDateGroup{grid-template-columns:1fr;gap:5px}body.workspace-page .approvedShipmentRow{grid-template-columns:1fr auto}body.workspace-page .approvedShipmentRow>span:nth-child(2){display:none}}
 
-/* Shipment Overview: editorial summary and compact arrival chart. */
-body.workspace-page .approvedIntel{padding:27px 0 25px;border-bottom:1px solid #dfe4dc}
-body.workspace-page .approvedIntelHead h3{font:700 clamp(26px,3vw,36px)/1.12 var(--display);letter-spacing:-.055em;margin:0 0 10px;color:#293128}
-body.workspace-page .approvedIntelHead>p#aiSummaryLead{max-width:1080px;font:400 14px/1.8 var(--body);color:#4f5b4e;margin:0}
-body.workspace-page .approvedTemplateLabel{display:block;margin:0 0 9px!important;font:700 8px/1.3 var(--body)!important;letter-spacing:.13em;color:#87917f!important}
-body.workspace-page .arrivalTimeline{padding:21px 0 0;border:0}
-body.workspace-page .arrivalTimeline .approvedSectionHead{margin-bottom:2px}
-body.workspace-page .arrivalTimeline .approvedSectionHead h3{font:600 15px/1.2 var(--display);letter-spacing:-.02em;margin:5px 0;color:#303a30}
-body.workspace-page .arrivalChartLegend{display:flex;gap:15px;flex-wrap:wrap;margin:9px 0 0;color:#737d70;font:10px var(--body)}
-body.workspace-page .arrivalChartLegend span{display:inline-flex;align-items:center;gap:6px}
-body.workspace-page .arrivalChartLegend i{display:inline-block;width:7px;height:7px;border-radius:2px}
-body.workspace-page .arrivalChartLegend .onTrack{background:#6e9a83}body.workspace-page .arrivalChartLegend .atRisk{background:#d2a04e}body.workspace-page .arrivalChartLegend .delayed{background:#c66b60}
-body.workspace-page .arrivalChart{width:100%;overflow-x:auto;padding:6px 0 0}
-body.workspace-page .arrivalChart svg{display:block;width:100%;min-width:520px;height:118px;overflow:visible}
-body.workspace-page .arrivalChart .chartGrid{stroke:#e4e9e1;stroke-width:1}
-body.workspace-page .arrivalChart .chartDate{fill:#687466;font:10px var(--body)}
-body.workspace-page .arrivalChart .chartCount{fill:#303a30;font:600 10px var(--body)}
-body.workspace-page .arrivalChart .chartBar{cursor:pointer;stroke:#f8f9f5;stroke-width:1.2}
-body.workspace-page .arrivalChart .chartBar:hover{stroke:#283b28;stroke-width:2}
-body.workspace-page .arrivalNoEta{margin:3px 0 0;color:#737d70;font:10px/1.5 var(--body)}
-@media(max-width:680px){body.workspace-page .approvedIntel{padding:24px 0}.approvedIntelHead h3{font-size:28px}.approvedIntelHead>p{font-size:14px}}
-</style>
+/* Shipment Overview and arrival timeline */
+body.workspace-page .approvedIntel{padding:27px 0 30px;border-bottom:1px solid #dfe4dc}
+body.workspace-page .approvedIntelHead h3{font:700 clamp(26px,3vw,36px)/1.12 var(--display);letter-spacing:-.055em;margin:0 0 13px;color:#293128}
+body.workspace-page .approvedBriefingText{max-width:1120px;margin:0;color:#4f5b4e;font:400 14px/1.85 var(--body)}
+body.workspace-page .arrivalTimeline{display:block;padding:29px 0 0;border:0}
+body.workspace-page .arrivalTimelineHead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:17px}
+body.workspace-page .arrivalTimeline .approvedSectionHead{margin:0}
+body.workspace-page .arrivalTimeline .approvedSectionHead h3{font:600 19px/1.2 var(--display);letter-spacing:-.025em;margin:5px 0 0;color:#303a30}
+body.workspace-page .arrivalChartLegend{display:flex;gap:17px;flex-wrap:wrap;color:#737d70;font:10px var(--body)}
+body.workspace-page .arrivalChartLegend span{display:inline-flex;align-items:center;gap:7px}
+body.workspace-page .arrivalChartLegend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+body.workspace-page .arrivalChartLegend .onTrack{background:#6e9a83}
+body.workspace-page .arrivalChartLegend .atRisk{background:#d2a04e}
+body.workspace-page .arrivalChartLegend .delayed{background:#c66b60}
+body.workspace-page .arrivalChart{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid #e2e7df}
+body.workspace-page .arrivalDateGroup{display:grid;grid-template-columns:112px minmax(0,1fr);gap:24px;padding:15px 0;border-bottom:1px solid #e2e7df}
+body.workspace-page .arrivalDateRail{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto auto;align-content:start;column-gap:9px}
+body.workspace-page .arrivalDateRail>span{grid-column:1/-1;color:#7b8678;font:700 9px/1.3 var(--body);letter-spacing:.12em}
+body.workspace-page .arrivalDateRail>strong{grid-column:1;grid-row:2/4;color:#29352a;font:700 31px/.98 var(--display);letter-spacing:-.06em}
+body.workspace-page .arrivalDateRail>small{grid-column:2;grid-row:2;color:#596657;font:600 10px/1.2 var(--body);text-transform:uppercase}
+body.workspace-page .arrivalDateRail>em{grid-column:2;grid-row:3;margin-top:4px;color:#8a9387;font:10px/1.2 var(--body);font-style:normal}
+body.workspace-page .arrivalDateShipments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.workspace-page .arrivalShipment{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:center;min-width:0;padding:11px 13px;border:1px solid #e6eae3;border-radius:4px;background:#fff;text-align:left;cursor:pointer;transition:border-color .16s,background .16s}
+body.workspace-page .arrivalShipment:hover{border-color:#aab7a4;background:#fafbf8}
+body.workspace-page .arrivalShipmentMain{display:grid;gap:4px;min-width:0}
+body.workspace-page .arrivalShipmentMain strong{color:#303a30;font:650 11px/1.2 var(--body)}
+body.workspace-page .arrivalShipmentMain>span{overflow:hidden;color:#697466;font:11px/1.35 var(--body);text-overflow:ellipsis;white-space:nowrap}
+body.workspace-page .arrivalShipmentMeta{grid-column:1;color:#8a9387;font:10px/1.3 var(--body)}
+body.workspace-page .arrivalStatus{grid-column:2;grid-row:1/3;justify-self:end;white-space:nowrap;font:600 9px/1 var(--body)}
+body.workspace-page .arrivalStatus:before{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;content:"";vertical-align:1px;background:#6e9a83}
+body.workspace-page .arrivalStatus.atRisk:before{background:#d2a04e}
+body.workspace-page .arrivalStatus.delayed:before{background:#c66b60}
+body.workspace-page .arrivalStatus.onTrack{color:#64816e}
+body.workspace-page .arrivalStatus.atRisk{color:#a17a39}
+body.workspace-page .arrivalStatus.delayed{color:#b45f55}
+body.workspace-page .arrivalNoEta{margin-top:17px;padding:13px 0 0;border-top:1px dashed #d9dfd6}
+body.workspace-page .noEtaHeading{display:flex;align-items:baseline;gap:12px;margin-bottom:9px}
+body.workspace-page .noEtaHeading strong{color:#596657;font:650 11px var(--body)}
+body.workspace-page .noEtaHeading span{color:#8b9488;font:10px var(--body)}
+body.workspace-page .noEtaList{display:flex;flex-wrap:wrap;gap:7px}
+body.workspace-page .noEtaList button{display:flex;gap:9px;align-items:center;padding:7px 10px;border:1px solid #e5e9e2;border-radius:3px;background:#f8f9f6;cursor:pointer}
+body.workspace-page .noEtaList button:hover{border-color:#aab7a4}
+body.workspace-page .noEtaList strong{color:#4b5949;font:600 10px var(--body)}
+body.workspace-page .noEtaList span{color:#828c7f;font:10px var(--body)}
+body.workspace-page .arrivalEmpty{margin:0;padding:22px 0;color:#788174;font:12px/1.6 var(--body)}
+@media(max-width:760px){
+ body.workspace-page .arrivalTimelineHead{align-items:flex-start;flex-direction:column;gap:12px}
+ body.workspace-page .arrivalDateGroup{grid-template-columns:76px minmax(0,1fr);gap:12px}
+ body.workspace-page .arrivalDateShipments{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+ body.workspace-page .arrivalDateGroup{grid-template-columns:1fr;gap:10px}
+ body.workspace-page .arrivalDateRail{grid-template-columns:28px auto auto;grid-template-rows:auto;align-items:baseline;gap:7px}
+ body.workspace-page .arrivalDateRail>span,body.workspace-page .arrivalDateRail>strong,body.workspace-page .arrivalDateRail>small,body.workspace-page .arrivalDateRail>em{grid-row:1;grid-column:auto}
+ body.workspace-page .arrivalDateRail>strong{font-size:23px}
+ body.workspace-page .arrivalDateRail>em{margin:0}
+}</style>
 </head><body class="workspace-page">
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
 <section class="hero"><div class="heroInner"><div class="heroCopy"><h1>Your entire logistics, finally on the same page.</h1><p>Turn your messy supply chain data into a clean visual screen with live data tracking and AI intelligence.</p><a class="heroAction" href="#upload">Try SHIFT <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></section>
@@ -688,23 +723,25 @@ body.workspace-page .arrivalNoEta{margin:3px 0 0;color:#737d70;font:10px/1.5 var
 <div class="morningSummary"><div class="greeting" id="greeting">Good Morning</div><h3 id="overviewStatement" hidden>Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
 <section class="approvedOverview" aria-label="Operations overview">
   <div class="approvedAttention"><h2 id="approvedAttentionHeadline">0 shipments need your attention</h2><button type="button" id="overviewAttentionLink" class="overviewTextAction">Review affected shipments ↗</button></div>
-  <section class="approvedIntel" aria-labelledby="aiSummaryHeading">
-    <div class="approvedIntelHead"><h3 id="aiSummaryHeading">Shipment Overview</h3><p class="approvedKicker approvedTemplateLabel">EDITORIAL BRIEFING TEMPLATE</p><p id="aiSummaryLead">Across [total shipments] in the register, [in-transit count] are moving, [planned count] are being prepared and [delivered count] are complete. The main operational pressure is [shipment reference / route], where [confirmed event or issue] is affecting [connection, clearance or delivery milestone]. This puts [ETA / promised delivery date] at [confidence level] until [next carrier or document confirmation]. Upcoming movements [shipment references] are waiting on [booking, dispatch or document requirements], while [shipment references] still lack [ETA, tracking or required documents]. The immediate operational focus is [specific action], followed by confirmation of [next milestone].</p></div>
+  <section class="approvedIntel" aria-labelledby="approvedShipmentHeading">
+    <div class="approvedIntelHead"><h3 id="approvedShipmentHeading">Shipment Overview</h3><p id="approvedBriefingText" class="approvedBriefingText"></p></div>
     <div class="arrivalTimeline" aria-label="Arrival and risk">
-      <div class="approvedSectionHead"><div><span class="approvedKicker">ARRIVAL &amp; RISK</span><h3>Expected arrivals</h3></div></div>
-      <div class="arrivalChartLegend"><span><i class="onTrack"></i>On track</span><span><i class="atRisk"></i>At risk</span><span><i class="delayed"></i>Delayed</span></div>
-      <div id="approvedTimeline" class="arrivalChart" role="img" aria-label="Shipment arrivals grouped by expected date"></div>
-      <p id="approvedNoEta" class="arrivalNoEta"></p>
+      <div class="arrivalTimelineHead">
+        <div class="approvedSectionHead"><div><span class="approvedKicker">ARRIVAL &amp; RISK</span><h3>Expected arrivals</h3></div></div>
+        <div class="arrivalChartLegend"><span><i class="onTrack"></i>On track</span><span><i class="atRisk"></i>At risk</span><span><i class="delayed"></i>Delayed</span></div>
+      </div>
+      <div id="approvedTimeline" class="arrivalChart" aria-label="Expected shipment arrivals grouped by date"></div>
+      <div id="approvedNoEta" class="arrivalNoEta"></div>
     </div>
   </section>
 </section>
-<section class="overviewIntelligence" aria-label="SHIFT Intelligence">
+<section class="overviewIntelligence" aria-label="Legacy intelligence panel" hidden>
 <section class="aiSummaryPanel" aria-labelledby="aiSummaryHeading">
 <div class="aiSummaryTop"><h3 id="aiSummaryHeading">SHIFT Intelligence</h3><span class="aiSummarySource">Live summary</span></div>
 <div class="aiSummaryAlert"><h2 id="overviewAttentionHeadline">0 shipments need your attention</h2><button type="button" id="overviewAttentionLink" class="overviewTextAction">Review affected shipments ↗</button></div>
 <p id="aiSummaryLead" class="aiSummaryLead">Upload shipment data to see the current operational situation.</p><div id="aiSummarySignals" class="aiSummarySignals" aria-live="polite"></div><div id="aiRecommendation" class="aiRecommendation" hidden><span>Recommended next action</span><div><p id="aiRecommendationText"></p><div id="aiRecommendationRefs" class="aiRecommendationRefs"></div></div></div><div id="aiIssueGroups" class="aiIssueGroups"></div>
 </section></section>
-<section class="shipmentOverview" aria-label="Shipment overview"><div class="shipmentOverviewHead"><h3>Overview</h3></div><div class="shipmentOverviewBody"><div class="shipmentOverviewPie" id="shipmentOverviewPie" role="img" aria-label="Shipment distribution chart"><span class="shipmentOverviewPieCenter"><strong id="shipmentOverviewTotal">0</strong><small>shipments</small></span></div><div class="shipmentOverviewLegend"><div><i class="transit"></i><span>In transit</span><strong id="overviewTransitValue">0</strong></div><div><i class="planned"></i><span>Upcoming</span><strong id="overviewPlannedValue">0</strong></div><div><i class="delivered"></i><span>Delivered</span><strong id="overviewDeliveredValue">0</strong></div><div><i class="other"></i><span>Other</span><strong id="overviewOtherValue">0</strong></div></div></div><div class="shipmentOverviewAttention"><span>Needs attention</span><strong id="overviewAttentionValue">0</strong></div></section>
+<section class="shipmentOverview" aria-label="Legacy shipment statistics" hidden><div class="shipmentOverviewHead"><h3>Overview</h3></div><div class="shipmentOverviewBody"><div class="shipmentOverviewPie" id="shipmentOverviewPie" role="img" aria-label="Shipment distribution chart"><span class="shipmentOverviewPieCenter"><strong id="shipmentOverviewTotal">0</strong><small>shipments</small></span></div><div class="shipmentOverviewLegend"><div><i class="transit"></i><span>In transit</span><strong id="overviewTransitValue">0</strong></div><div><i class="planned"></i><span>Upcoming</span><strong id="overviewPlannedValue">0</strong></div><div><i class="delivered"></i><span>Delivered</span><strong id="overviewDeliveredValue">0</strong></div><div><i class="other"></i><span>Other</span><strong id="overviewOtherValue">0</strong></div></div></div><div class="shipmentOverviewAttention"><span>Needs attention</span><strong id="overviewAttentionValue">0</strong></div></section>
 <div class="operationsGrid overviewOperationsGrid">
 <section class="operationsSchedule overviewSchedule">
 <div class="operationsHeading"><div><h3>Upcoming</h3><p class="overviewSectionNote">Next 30 days</p></div><strong class="overviewSectionCount" id="planningCount">0</strong></div>
@@ -805,43 +842,67 @@ function renderAIReferenceLinks(refs){return refs.map(ref=>"<button type='button
 function renderNewOverview(planning,active,delivered,unknown,attention){
  const headline=document.getElementById("approvedAttentionHeadline");
  if(headline)headline.textContent=attention.length+" shipment"+(attention.length===1?"":"s")+" need"+(attention.length===1?"s":"")+" your attention";
- // Static editorial template while the AI briefing integration is being repaired.
- // Bracketed fields define the approved narrative structure; no shipment facts are fabricated.
- const arrivalRows=cleaned.filter(r=>stageOf(r)!=="delivered");
+ const briefing=document.getElementById("approvedBriefingText");
+ if(briefing){
+  const countLabel=(n,singular,plural)=>n+" "+(n===1?singular:plural);
+  const route=r=>[r.origin,r.destination].filter(Boolean).join(" → ");
+  const dateLabel=value=>{const d=parseDateValue(value);return d?d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""};
+  const delayed=active.filter(r=>/delay|late|missed connection|rolled to the next sailing|missed sailing|missed delivery/i.test([r.status,r.dispatchEmailNote].join(" ")));
+  const congestion=active.filter(r=>/terminal congestion|discharge window/i.test(String(r.dispatchEmailNote||"")));
+  const commitment=active.filter(r=>parseDateValue(r.promisedDeliveryDate)&&parseDateValue(r.eta)&&parseDateValue(r.eta)>parseDateValue(r.promisedDeliveryDate));
+  const documentRows=cleaned.filter(r=>String(r.documentIssue||"").trim()||/customs.*hold|commercial invoice|exporter tax id/i.test(String(r.dispatchEmailNote||"")));
+  const bookingRows=cleaned.filter(r=>/booking confirmation/i.test(String(r.dispatchEmailNote||"")));
+  const duplicateRefs=[...new Set(cleaned.filter(r=>r.duplicate).map(r=>r.reference).filter(Boolean))];
+  const facts=[];
+  delayed.forEach(r=>{
+   const note=String(r.dispatchEmailNote||"").toLowerCase();
+   if(/missed.*transshipment connection/.test(note))facts.push((r.reference||"A shipment")+" missed its transshipment connection at Singapore; the next sailing and revised ETA are still unconfirmed.");
+   else if(/rolled to the next sailing/.test(note))facts.push((r.reference||"A shipment")+" has been rolled to the next sailing, with allocation and a revised arrival date still pending.");
+   else if(/delay|late|missed sailing|missed delivery/i.test(String(r.status||"")))facts.push((r.reference||"A shipment")+" is marked "+String(r.status||"delayed").toLowerCase()+" in the register"+(r.eta?" with a recorded ETA of "+dateLabel(r.eta):"")+".");
+  });
+  congestion.forEach(r=>{if(!delayed.includes(r))facts.push((r.reference||"A shipment")+" is affected by terminal congestion, with its discharge window and revised ETA not yet confirmed.");});
+  commitment.forEach(r=>facts.push((r.reference||"A shipment")+"'s register ETA of "+dateLabel(r.eta)+" falls after its promised delivery date of "+dateLabel(r.promisedDeliveryDate)+"."));
+  documentRows.forEach(r=>{
+   const issue=String(r.documentIssue||"").trim();
+   if(issue)facts.push((r.reference||"A shipment")+" has a document exception: "+issue);
+   else if(/exporter tax id/i.test(String(r.dispatchEmailNote||"")))facts.push((r.reference||"A shipment")+"'s commercial invoice was rejected because the exporter tax ID is missing.");
+  });
+  bookingRows.forEach(r=>facts.push((r.reference||"A shipment")+" is still waiting for carrier booking confirmation."));
+  const distinctCount=new Set(cleaned.map(r=>String(r.reference||"")).filter(Boolean)).size;
+  let paragraph=countLabel(cleaned.length,"register row","register rows")+" cover "+countLabel(distinctCount,"distinct shipment reference","distinct shipment references")+". "+countLabel(active.length,"shipment is","shipments are")+" in transit, "+countLabel(planning.length,"is planned","are planned")+", "+countLabel(delivered.length,"is delivered","are delivered")+" and "+countLabel(unknown.length,"is awaiting confirmation","are awaiting confirmation")+".";
+  if(duplicateRefs.length)paragraph+=" "+duplicateRefs.join(", ")+(duplicateRefs.length===1?" appears":" appear")+" more than once in the register.";
+  if(facts.length)paragraph+=" "+facts.join(" ");
+  const etaUncertain=active.filter(r=>!parseDateValue(r.eta)||/delay|late|missed connection|rolled to the next sailing|terminal congestion/i.test([r.status,r.dispatchEmailNote].join(" ")));
+  if(etaUncertain.length)paragraph+=" "+countLabel(etaUncertain.length,"in-transit ETA needs","in-transit ETAs need")+" carrier confirmation before it can be treated as reliable.";
+  briefing.textContent=paragraph;
+ }
+ const arrivalRows=active;
  const dated=arrivalRows.filter(r=>parseDateValue(r.eta)).sort((a,b)=>parseDateValue(a.eta)-parseDateValue(b.eta));
  const noEta=arrivalRows.filter(r=>!parseDateValue(r.eta));
  const grouped=new Map();
- dated.forEach(r=>{
-  const d=parseDateValue(r.eta),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r);
- });
+ dated.forEach(r=>{const d=parseDateValue(r.eta),key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(r)});
+ const classify=r=>{
+  const evidence=[r.status||"",r.dispatchEmailNote||"",r.documentIssue||"",...aiFindingsForRow(r).map(x=>(x.title||"")+" "+(x.explanation||""))].join(" ").toLowerCase();
+  if(/delay|late|missed connection|rolled to the next sailing|missed sailing|missed delivery/.test(evidence))return "delayed";
+  if(isAttention(r)||/terminal congestion|delivery commitment at risk|pending confirmation|connection.*pending/.test(evidence))return "atRisk";
+  return "onTrack";
+ };
+ const statusLabel=state=>state==="delayed"?"Delayed":state==="atRisk"?"At risk":"On track";
  const chart=document.getElementById("approvedTimeline");
  if(chart){
-  const days=[...grouped.entries()];
-  if(!days.length){chart.innerHTML="<p class='approvedEmpty'>No expected arrival dates are available for in-transit shipments.</p>";}
-  else{
-   const width=Math.max(520,days.length*72+32),height=118,base=82,step=width/days.length;
-   const maxCount=Math.max(1,...days.map(([,rows])=>rows.length)),unit=Math.min(14,48/maxCount);
-   let svg="<svg viewBox='0 0 "+width+" "+height+"' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Expected shipment arrivals by date; each bar segment represents a shipment' preserveAspectRatio='xMidYMid meet'>";
-   [0,1,2].forEach(i=>{const y=base-i*27;svg+="<line class='chartGrid' x1='8' y1='"+y+"' x2='"+(width-8)+"' y2='"+y+"'/>"});
-   days.forEach(([key,rows],i)=>{
-    const x=step*i+step/2,barW=Math.min(18,step*.42),totalH=rows.length*unit;
-    svg+="<text class='chartCount' x='"+x+"' y='"+Math.max(14,base-totalH-5)+"' text-anchor='middle'>"+rows.length+"</text>";
-    rows.forEach((r,j)=>{
-     const findings=aiFindingsForRow(r),evidence=[r.status||"",...findings.map(x=>(x.title||"")+" "+(x.explanation||""))].join(" ").toLowerCase();
-     const state=/delay|late|missed connection|rolled to next|missed sailing|missed delivery/.test(evidence)?"delayed":isAttention(r)?"atRisk":"onTrack";
-     const color=state==="delayed"?"#c66b60":state==="atRisk"?"#d2a04e":"#6e9a83";
-     const y=base-(j+1)*unit+1;
-     svg+="<rect class='chartBar' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"' x='"+(x-barW/2)+"' y='"+y+"' width='"+barW+"' height='"+Math.max(6,unit-2)+"' rx='3' fill='"+color+"'><title>"+esc((r.reference||"Shipment")+" · "+(r.origin||"")+" to "+(r.destination||"")+" · "+state.replace("onTrack","On track").replace("atRisk","At risk"))+"</title></rect>";
-    });
-    const date=new Date(key+"T12:00:00"),label=date.toLocaleDateString(undefined,{day:"numeric",month:"short"});
-    svg+="<text class='chartDate' x='"+x+"' y='108' text-anchor='middle'>"+esc(label)+"</text>";
-   });
-   svg+="</svg>";chart.innerHTML=svg;
-  }
+  const groups=[...grouped.entries()];
+  if(!groups.length)chart.innerHTML="<p class='arrivalEmpty'>No in-transit shipments have a recorded expected arrival date.</p>";
+  else chart.innerHTML=groups.map(([key,rows])=>{
+   const d=new Date(key+"T12:00:00"),weekday=d.toLocaleDateString(undefined,{weekday:"short"}).toUpperCase(),day=String(d.getDate()).padStart(2,"0"),month=d.toLocaleDateString(undefined,{month:"short",year:"numeric"});
+   const items=rows.map(r=>{
+    const state=classify(r);
+    return "<button type='button' class='arrivalShipment' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"' aria-label='Open "+esc(r.reference||"shipment")+" · "+esc(statusLabel(state))+"'><span class='arrivalShipmentMain'><strong>"+esc(r.reference||"Shipment")+"</strong><span>"+esc(route(r)||"Route not supplied")+"</span></span><span class='arrivalShipmentMeta'>"+esc([r.carrier,r.mode].filter(Boolean).join(" · ")||"Carrier not supplied")+"</span><span class='arrivalStatus "+state+"'>"+statusLabel(state)+"</span></button>";
+   }).join("");
+   return "<section class='arrivalDateGroup'><div class='arrivalDateRail'><span>"+weekday+"</span><strong>"+day+"</strong><small>"+esc(month)+"</small><em>"+rows.length+" "+(rows.length===1?"arrival":"arrivals")+"</em></div><div class='arrivalDateShipments'>"+items+"</div></section>";
+  }).join("");
  }
  const noEtaEl=document.getElementById("approvedNoEta");
- if(noEtaEl)noEtaEl.textContent=noEta.length?noEta.length+" in-transit shipment"+(noEta.length===1?" has":"s have")+" no expected arrival date. These are excluded from the dated chart.": "All in-transit shipments have an ETA recorded.";
+ if(noEtaEl)noEtaEl.innerHTML=noEta.length?"<div class='noEtaHeading'><strong>No ETA recorded</strong><span>"+noEta.length+" "+(noEta.length===1?"shipment":"shipments")+"</span></div><div class='noEtaList'>"+noEta.map(r=>"<button type='button' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'><strong>"+esc(r.reference||"Shipment")+"</strong><span>"+esc([r.origin,r.destination].filter(Boolean).join(" → ")||"Route not supplied")+"</span></button>").join("")+"</div>":"";
 }
 function openAIssueGroup(type,index){
  if(!intelligenceAnalysis)return;
