@@ -616,7 +616,7 @@ body.workspace-page .shipmentOverview,body.workspace-page .operationsGrid,body.w
 <main class="workspaceMain"><div class="workspaceHead"><p id="fileName" hidden>No shipment data loaded</p></div>
 <div class="workspaceContent">
 <div class="workspaceView active" id="view-overview">
-<div class="morningSummary"><div class="greeting" id="greeting">Good Morning</div><h3 id="overviewStatement">Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
+<div class="morningSummary"><div class="greeting" id="greeting">Good Morning</div><h3 id="overviewStatement" hidden>Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
 <section class="overviewIntelligence" aria-label="Operational intelligence">
   <div class="overviewAttentionLead">
     <div class="overviewAttentionCopy">
@@ -630,7 +630,7 @@ body.workspace-page .shipmentOverview,body.workspace-page .operationsGrid,body.w
     <h3 id="aiSummaryHeading">Your operation at a glance</h3>
     <p id="aiSummaryLead" class="aiSummaryLead">Upload shipment data to see an operational summary.</p>
     <div class="aiSummarySignals">
-      <div><span>PRIORITY</span><strong id="aiPriority">No priority issues identified</strong></div>
+      <div><span>IN TRANSIT</span><strong id="aiTransitCount">0 shipments currently moving</strong></div>
       <div><span>COMING UP</span><strong id="aiComingUp">No upcoming arrivals recorded</strong></div>
       <div><span>DATA VISIBILITY</span><strong id="aiDataGaps">No data gaps identified</strong></div>
     </div>
@@ -645,6 +645,7 @@ body.workspace-page .shipmentOverview,body.workspace-page .operationsGrid,body.w
   </section>
 </section>
 <section class="overviewLists" aria-label="Shipment lists">
+  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">ON THE MOVE</span><h3>In transit</h3></div><span id="overviewInTransitCount" class="overviewListCount">0</span></div><div id="overviewInTransitList" class="overviewListRows"><p class="overviewEmpty">No shipments currently in transit.</p></div></section>
   <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">NEXT MOVEMENTS</span><h3>Upcoming shipments</h3></div><span id="overviewUpcomingCount" class="overviewListCount">0</span></div><div id="overviewUpcomingList" class="overviewListRows"><p class="overviewEmpty">No upcoming shipments.</p></div></section>
   <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">COMPLETED</span><h3>Delivered</h3></div><span id="overviewDeliveredCountNew" class="overviewListCount">0</span></div><div id="overviewDeliveredList" class="overviewListRows"><p class="overviewEmpty">No delivered shipments.</p></div></section>
   <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">REQUIRES REVIEW</span><h3>Attention required</h3></div><span id="overviewAttentionCountNew" class="overviewListCount">0</span></div><div id="overviewAttentionList" class="overviewListRows"><p class="overviewEmpty">No shipment issues detected.</p></div></section>
@@ -734,7 +735,8 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  const dataIssues=attention.filter(r=>!delayed.includes(r)&&!atRisk.includes(r));
  const missingEta=cleaned.filter(r=>stageOf(r)!=="delivered"&&!parseDateValue(r.eta));
  const missingTracking=cleaned.filter(r=>stageOf(r)!=="delivered"&&![r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].some(v=>String(v||"").trim()));
- const upcoming=cleaned.filter(r=>stageOf(r)!=="delivered").slice().sort((a,b)=>(parseDateValue(a.eta)?.getTime()||Infinity)-(parseDateValue(b.eta)?.getTime()||Infinity));
+ const inTransit=active.slice().sort((a,b)=>(parseDateValue(a.eta)?.getTime()||Infinity)-(parseDateValue(b.eta)?.getTime()||Infinity));
+ const upcoming=planning.slice().sort((a,b)=>(parseDateValue(a.plannedDeparture||a.eta)?.getTime()||Infinity)-(parseDateValue(b.plannedDeparture||b.eta)?.getTime()||Infinity));
  const dated=upcoming.filter(r=>parseDateValue(r.eta));
  const nearest=dated[0];
  const lead=byId("aiSummaryLead");
@@ -743,10 +745,10 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
   else if(!attention.length)lead.textContent="No delayed, at-risk or flagged records were detected in the uploaded register. Review the upcoming arrival outlook and keep shipment details current.";
   else lead.textContent=delayed.length+" shipment"+(delayed.length===1?" is":"s are")+" marked delayed, "+atRisk.length+" marked at risk and "+dataIssues.length+" have data or reference issues. "+(nearest?"The next supplied arrival is "+nearest.reference+" on "+parseDateValue(nearest.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+".":"No upcoming arrival date is available in the current records.");
  }
- const priority=byId("aiPriority");
- if(priority)priority.textContent=delayed.length?delayed.length+" delayed · "+atRisk.length+" at risk":atRisk.length?atRisk.length+" shipments at risk":dataIssues.length?dataIssues.length+" records need data review":"No urgent issues detected";
+ const transitSignal=byId("aiTransitCount");
+ if(transitSignal)transitSignal.textContent=inTransit.length+" shipment"+(inTransit.length===1?"":"s")+" currently moving";
  const coming=byId("aiComingUp");
- if(coming)coming.textContent=nearest?nearest.reference+" · "+parseDateValue(nearest.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+" · "+dated.length+" dated arrivals":"No supplied arrival dates";
+ if(coming)coming.textContent=nearest?nearest.reference+" · "+parseDateValue(nearest.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+" · "+dated.length+" arrivals with ETAs":"No supplied arrival dates";
  const gaps=byId("aiDataGaps");
  if(gaps)gaps.textContent=missingEta.length+" missing ETA · "+missingTracking.length+" missing tracking ID";
  const recommendation=byId("aiRecommendationText");
@@ -781,20 +783,21 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  }
  if(missingNote){missingNote.hidden=!missingEta.length;missingNote.textContent=missingEta.length+" shipment"+(missingEta.length===1?" has":"s have")+" no supplied ETA and are excluded from the timeline."}
  const renderRow=(r,kind)=>{
-  const date=parseDateValue(kind==="delivered"?(r.actualDelivery||r.eta):r.eta);
-  const dateText=date?date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):(kind==="delivered"?"Delivery date not supplied":"ETA not supplied");
+  const date=parseDateValue(kind==="delivered"?(r.actualDelivery||r.eta):kind==="upcoming"?(r.plannedDeparture||r.eta):r.eta);
+  const dateText=date?date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):(kind==="delivered"?"Delivery date not supplied":kind==="upcoming"?"Departure date not supplied":"ETA not supplied");
   const state=kind==="attention"?attentionInfo(r):null;
   const status=kind==="attention"?state.title:(r.status||stageName(stageOf(r)));
-  const action=kind==="attention"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"' data-issue-key='"+esc(state.key)+"'>View issue ↗</button>":kind==="delivered"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>View record ↗</button>":"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>Track ↗</button>";
+  const action=kind==="attention"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"' data-issue-key='"+esc(state.key)+"'>View issue ↗</button>":kind==="delivered"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>View record ↗</button>":kind==="upcoming"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>View plan ↗</button>":"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>Track ↗</button>";
   return "<div class='overviewListRow "+(kind==="attention"?"overviewListIssue":"")+"'><strong class='overviewListRef'>"+esc(r.reference||"No reference")+"</strong><span class='overviewListRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"<small class='overviewListStatus'>"+esc(status)+"</small></span><span class='overviewListCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='overviewListDate'>"+esc(dateText)+"</span><span class='overviewListActions'>"+action+"</span></div>";
  };
- const upList=byId("overviewUpcomingList"),delList=byId("overviewDeliveredList"),issueList=byId("overviewAttentionList");
+ const transitList=byId("overviewInTransitList"),upList=byId("overviewUpcomingList"),delList=byId("overviewDeliveredList"),issueList=byId("overviewAttentionList");
+ if(transitList)transitList.innerHTML=inTransit.length?inTransit.map(r=>renderRow(r,"active")).join():"<p class='overviewEmpty'>No shipments currently in transit.</p>";
  if(upList)upList.innerHTML=upcoming.length?upcoming.map(r=>renderRow(r,"upcoming")).join():"<p class='overviewEmpty'>No upcoming shipments.</p>";
  const completed=delivered.slice().sort((a,b)=>(parseDateValue(b.actualDelivery||b.eta)?.getTime()||0)-(parseDateValue(a.actualDelivery||a.eta)?.getTime()||0));
  if(delList)delList.innerHTML=completed.length?completed.map(r=>renderRow(r,"delivered")).join():"<p class='overviewEmpty'>No delivered shipments.</p>";
  if(issueList)issueList.innerHTML=attention.length?attention.map(r=>renderRow(r,"attention")).join():"<p class='overviewEmpty'>No shipment issues detected.</p>";
  const set=(id,value)=>{const el=byId(id);if(el)el.textContent=String(value)};
- set("overviewUpcomingCount",upcoming.length);set("overviewDeliveredCountNew",completed.length);set("overviewAttentionCountNew",attention.length);
+ set("overviewInTransitCount",inTransit.length);set("overviewUpcomingCount",upcoming.length);set("overviewDeliveredCountNew",completed.length);set("overviewAttentionCountNew",attention.length);
 }
 function render(){
  const data=currentTab==="original"?original:currentTab==="issues"?cleaned.filter(r=>r.issues&&r.issues.length):cleaned;
