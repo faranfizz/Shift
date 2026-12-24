@@ -116,7 +116,7 @@ export default async function handler(req, res) {
     }
 
     const rowByRef = new Map(rows.map((row, index) => [String(row.reference || "") + "::" + String(row.sourceRow || index + 1), row]));
-    const resolveReferences = value => (Array.isArray(value) ? value : []).map(item => {
+    const resolveReferences = (value, contextTitle = "") => (Array.isArray(value) ? value : []).map(item => {
       if (!item || !item.reference) return null;
       const reference = String(item.reference);
       const exact = item.sourceRow ? rowByRef.get(reference + "::" + String(item.sourceRow)) : null;
@@ -125,12 +125,13 @@ export default async function handler(req, res) {
       const row = matches[0];
       const requestedKey = String(item.issueKey || "").toLowerCase();
       const allowedKeys = new Set(["delay","risk","document","deadline","tracking","planning","reference","origin","destination","carrier","eta","status","duplicate","review"]);
-      const inferredKey = /document|customs|invoice|packing list|bill of lading/i.test(String(item.title || "")) ? "document" : /deadline|promised delivery|commitment/i.test(String(item.title || "")) ? "deadline" : /delay|connection|transshipment|arrival|terminal|congestion|port window/i.test(String(item.title || "")) ? "delay" : /risk/i.test(String(item.title || "")) ? "risk" : "review";
+      const issueContext = String(item.title || contextTitle || "");
+      const inferredKey = /document|customs|invoice|packing list|bill of lading/i.test(issueContext) ? "document" : /deadline|promised delivery|commitment/i.test(issueContext) ? "deadline" : /delay|connection|transshipment|arrival|terminal|congestion|port window/i.test(issueContext) ? "delay" : /risk/i.test(issueContext) ? "risk" : "review";
       return { reference, sourceRow: Number(row.sourceRow || rows.indexOf(row) + 1), issueKey: allowedKeys.has(requestedKey) ? requestedKey : inferredKey };
     }).filter(Boolean);
     const priorityIssues = (Array.isArray(analysis.priorityIssues) ? analysis.priorityIssues : []).slice(0, 16).map(item => ({
       ...item,
-      references: resolveReferences(item.references)
+      references: resolveReferences(item.references, item.title)
     })).filter(item => item.references.length);
     const upcomingReadiness = (Array.isArray(analysis.upcomingReadiness) ? analysis.upcomingReadiness : []).slice(0, 60).map(item => {
       const match = rows.find(row => String(row.reference || "") === String(item.reference || "") && (!item.sourceRow || String(row.sourceRow || "") === String(item.sourceRow)));
@@ -138,7 +139,7 @@ export default async function handler(req, res) {
     }).filter(Boolean);
     const visibilityGaps = (Array.isArray(analysis.visibilityGaps) ? analysis.visibilityGaps : []).slice(0, 12).map(item => ({
       ...item,
-      references: resolveReferences(item.references)
+      references: resolveReferences(item.references, item.title)
     })).filter(item => item.references.length);
     const recommendedAction = analysis.recommendedAction && typeof analysis.recommendedAction === "object" ? {
       text: String(analysis.recommendedAction.text || ""),
