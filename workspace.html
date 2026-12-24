@@ -819,7 +819,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
   const days=[...grouped.entries()];
   if(!days.length){chart.innerHTML="<p class='approvedEmpty'>No expected arrival dates are available for in-transit shipments.</p>";}
   else{
-   const width=Math.max(520,days.length*56+32),height=118,base=82,step=width/days.length;
+   const width=Math.max(520,days.length*72+32),height=118,base=82,step=width/days.length;
    const maxCount=Math.max(1,...days.map(([,rows])=>rows.length)),unit=Math.min(14,48/maxCount);
    let svg="<svg viewBox='0 0 "+width+" "+height+"' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Expected shipment arrivals by date; each bar segment represents a shipment' preserveAspectRatio='xMidYMid meet'>";
    [0,1,2].forEach(i=>{const y=base-i*27;svg+="<line class='chartGrid' x1='8' y1='"+y+"' x2='"+(width-8)+"' y2='"+y+"'/>"});
