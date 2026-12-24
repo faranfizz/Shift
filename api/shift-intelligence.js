@@ -123,7 +123,10 @@ export default async function handler(req, res) {
       const matches = exact ? [exact] : rows.filter(row => String(row.reference || "") === reference);
       if (!matches.length) return null;
       const row = matches[0];
-      return { reference, sourceRow: Number(row.sourceRow || rows.indexOf(row) + 1), issueKey: String(item.issueKey || "review") };
+      const requestedKey = String(item.issueKey || "").toLowerCase();
+      const allowedKeys = new Set(["delay","risk","document","deadline","tracking","planning","reference","origin","destination","carrier","eta","status","duplicate","review"]);
+      const inferredKey = /document|customs|invoice|packing list|bill of lading/i.test(String(item.title || "")) ? "document" : /deadline|promised delivery|commitment/i.test(String(item.title || "")) ? "deadline" : /delay|connection|transshipment|arrival/i.test(String(item.title || "")) ? "delay" : /risk/i.test(String(item.title || "")) ? "risk" : "review";
+      return { reference, sourceRow: Number(row.sourceRow || rows.indexOf(row) + 1), issueKey: allowedKeys.has(requestedKey) ? requestedKey : inferredKey };
     }).filter(Boolean);
     const priorityIssues = (Array.isArray(analysis.priorityIssues) ? analysis.priorityIssues : []).slice(0, 16).map(item => ({
       ...item,
