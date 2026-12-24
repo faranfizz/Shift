@@ -11,6 +11,14 @@ export default async function handler(req, res) {
     }
   }
 
+  const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const rateMap = globalThis.__shiftIntelligenceRate || (globalThis.__shiftIntelligenceRate = new Map());
+  const recent = (rateMap.get(ip) || []).filter(time => now - time < 10 * 60 * 1000);
+  if (recent.length >= 6) return res.status(429).json({ error: "SHIFT Intelligence has reached its short-term analysis limit. Try again in a few minutes." });
+  recent.push(now);
+  rateMap.set(ip, recent);
+
   const token = req.headers["x-vercel-oidc-token"];
   if (!token) return res.status(503).json({ error: "AI Gateway authentication is not available for this deployment." });
 
@@ -61,7 +69,7 @@ export default async function handler(req, res) {
       "For delays and at-risk shipments, connect the latest supplied event to the route, carrier, ETA and promised delivery date. Recommend a carrier milestone, connection, terminal or revised ETA follow-up only when relevant to the evidence.",
       "For upcoming shipments, assess readiness from the actual supplied booking, route, dates, cargo, parties and document fields. Return the exact missing or conflicting details; do not mark a shipment ready merely because it has a planned status.",
       "Find cross-shipment patterns such as multiple shipments affected by the same carrier, route, port, terminal, document problem or dispatch update. Only connect records when the supplied evidence supports the relationship.",
-      "Return valid JSON only, matching this schema: {briefing:string, recommendedAction:{text:string, references:[{reference:string,sourceRow:number,issueKey:string}]}, priorityIssues:[{title:string,category:string,explanation:string,evidence:string,source:string,confidence:string,urgency:string,action:string,references:[{reference:string,sourceRow:number,issueKey:string}]}], upcomingReadiness:[{reference:string,sourceRow:number,state:string,explanation:string,missingFields:string[],evidence:string,source:string,action:string}], visibilityGaps:[{title:string,explanation:string,references:[{reference:string,sourceRow:number,issueKey:string}],source:string}]}.",
+      "Return one upcomingReadiness entry for every planning-stage shipment. Return valid JSON only, matching this schema: {briefing:string, recommendedAction:{text:string, references:[{reference:string,sourceRow:number,issueKey:string}]}, priorityIssues:[{title:string,category:string,explanation:string,evidence:string,source:string,confidence:string,urgency:string,action:string,references:[{reference:string,sourceRow:number,issueKey:string}]}], upcomingReadiness:[{reference:string,sourceRow:number,state:string,explanation:string,missingFields:string[],evidence:string,source:string,action:string}], visibilityGaps:[{title:string,explanation:string,references:[{reference:string,sourceRow:number,issueKey:string}],source:string}]}.",
       "Keep the briefing to 2–4 concise sentences. Return only material operational findings, not every minor missing field. Prioritize by urgency and impact. Use exact reference IDs and sourceRow values from the input. If a section has no supported findings, return an empty array or an explicit no-issue statement."
     ].join(" ");
 
@@ -107,12 +115,39 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: "The AI response was not valid structured data." });
     }
 
+    const rowByRef = new Map(rows.map((row, index) => [String(row.reference || "") + "::" + String(row.sourceRow || index + 1), row]));
+    const resolveReferences = value => (Array.isArray(value) ? value : []).map(item => {
+      if (!item || !item.reference) return null;
+      const reference = String(item.reference);
+      const exact = item.sourceRow ? rowByRef.get(reference + "::" + String(item.sourceRow)) : null;
+      const matches = exact ? [exact] : rows.filter(row => String(row.reference || "") === reference);
+      if (!matches.length) return null;
+      const row = matches[0];
+      return { reference, sourceRow: Number(row.sourceRow || rows.indexOf(row) + 1), issueKey: String(item.issueKey || "review") };
+    }).filter(Boolean);
+    const priorityIssues = (Array.isArray(analysis.priorityIssues) ? analysis.priorityIssues : []).slice(0, 16).map(item => ({
+      ...item,
+      references: resolveReferences(item.references)
+    })).filter(item => item.references.length);
+    const upcomingReadiness = (Array.isArray(analysis.upcomingReadiness) ? analysis.upcomingReadiness : []).slice(0, 60).map(item => {
+      const match = rows.find(row => String(row.reference || "") === String(item.reference || "") && (!item.sourceRow || String(row.sourceRow || "") === String(item.sourceRow)));
+      return match ? { ...item, reference: String(match.reference), sourceRow: Number(match.sourceRow || rows.indexOf(match) + 1), missingFields: Array.isArray(item.missingFields) ? item.missingFields.slice(0, 12).map(String) : [] } : null;
+    }).filter(Boolean);
+    const visibilityGaps = (Array.isArray(analysis.visibilityGaps) ? analysis.visibilityGaps : []).slice(0, 12).map(item => ({
+      ...item,
+      references: resolveReferences(item.references)
+    })).filter(item => item.references.length);
+    const recommendedAction = analysis.recommendedAction && typeof analysis.recommendedAction === "object" ? {
+      text: String(analysis.recommendedAction.text || ""),
+      references: resolveReferences(analysis.recommendedAction.references)
+    } : { text: "", references: [] };
+
     return res.status(200).json({
       briefing: String(analysis.briefing || ""),
-      recommendedAction: analysis.recommendedAction && typeof analysis.recommendedAction === "object" ? analysis.recommendedAction : { text: "", references: [] },
-      priorityIssues: Array.isArray(analysis.priorityIssues) ? analysis.priorityIssues.slice(0, 16) : [],
-      upcomingReadiness: Array.isArray(analysis.upcomingReadiness) ? analysis.upcomingReadiness.slice(0, 60) : [],
-      visibilityGaps: Array.isArray(analysis.visibilityGaps) ? analysis.visibilityGaps.slice(0, 12) : [],
+      recommendedAction,
+      priorityIssues,
+      upcomingReadiness,
+      visibilityGaps,
       analysedRows: rows.length,
       model: "openai/gpt-6-luna"
     });
