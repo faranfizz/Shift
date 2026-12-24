@@ -1046,7 +1046,7 @@ document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener(
 window.shiftSaveShipment=saveShipment;
 window.shiftRefreshPlanning=refreshPlanning;
 window.shiftPrepareDocument=prepareDocument;
-window.addEventListener("pageshow",()=>{try{const saved=JSON.parse(localStorage.getItem(snapshotKey())||"null");if(Array.isArray(saved)){const map=new Map(saved.map(r=>[String(r.reference),r]));cleaned=cleaned.map(r=>({...r,...(map.get(String(r.reference))||{})}));render();refreshPlanning();refreshDocumentOptions();runIntelligenceAnalysis();}}catch(e){}});
+window.addEventListener("pageshow",()=>{try{const saved=JSON.parse(localStorage.getItem(snapshotKey())||"null");if(Array.isArray(saved)){const map=new Map(saved.map(r=>[rowIdentity(r),r]));cleaned=cleaned.map(r=>({...r,...(map.get(rowIdentity(r))||{})}));render();refreshPlanning();refreshDocumentOptions();runIntelligenceAnalysis();}}catch(e){}});
 })();
 </script>
 <script>
