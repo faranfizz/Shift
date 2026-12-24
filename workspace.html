@@ -1047,11 +1047,12 @@ byId("downloadDocument").disabled=false;byId("printDocument").disabled=false;
 }
 
 byId("downloadDocument").addEventListener("click",()=>{const blob=new Blob([byId("documentPreview").value],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(byId("documentType").value+"-"+(byId("documentShipment").value||"shipment")+".txt").replace(/[^a-z0-9._-]/gi,"-");a.click();URL.revokeObjectURL(url)});
-byId("printDocument").addEventListener("click",()=>{const w=window.open("","_blank");if(!w)return;const escaped=byId("documentPreview").value.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));w.document.write("<!doctype html><html><head><title>SHIFT document draft</title><style>body{font:13px/1.65 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:36px;white-space:pre-wrap;color:#222}body.workspace-page .overviewOperationsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+byId("printDocument").addEventListener("click",()=>{const w=window.open("","_blank");if(!w)return;const escaped=byId("documentPreview").value.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));w.document.write(`<!doctype html><html><head><title>SHIFT document draft</title><style>
+body{font:13px/1.65 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:36px;white-space:pre-wrap;color:#222}
+body.workspace-page .overviewOperationsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
 body.workspace-page .overviewDeliveredSchedule{grid-column:1/-1}
 body.workspace-page .overviewDeliveredSchedule .operationList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 @media(max-width:900px){body.workspace-page .overviewOperationsGrid{grid-template-columns:1fr;gap:28px}body.workspace-page .overviewDeliveredSchedule{grid-column:auto}body.workspace-page .overviewDeliveredSchedule .operationList{grid-template-columns:1fr}}
-
 body.workspace-page .aiSummarySignals{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 0}
 body.workspace-page .aiSummarySignals>div{padding:13px 16px 13px 0}
 body.workspace-page .aiSummarySignals>div+div{padding-left:16px}
@@ -1069,7 +1070,7 @@ body.workspace-page .aiGroupAction:hover{color:#263b25;border-color:#53694d}
 body.workspace-page .aiReadinessGroup .aiIssueGroupHead strong{color:#6b725f}
 @media(max-width:760px){body.workspace-page .aiSummarySignals{grid-template-columns:1fr 1fr}body.workspace-page .aiSummarySignals>div,body.workspace-page .aiSummarySignals>div+div{padding:11px 12px 11px 0;border-left:0}body.workspace-page .aiSummarySignals>div:nth-child(odd){padding-left:0}body.workspace-page .aiSummarySignals>div:nth-child(even){padding-left:12px;border-left:1px solid #edf0eb}}
 body.workspace-page #aiRecommendation[hidden]{display:none!important}
-</style></head><body>"+escaped+</body></html>");w.document.close();w.print()});
+</style></head><body>${escaped}</body></html>`);w.document.close();w.print()});
 byId("documentShipment").addEventListener("change",()=>{byId("documentPreview").value="";byId("documentMissing").textContent="Prepare a document to see available fields and missing information.";byId("downloadDocument").disabled=true;byId("printDocument").disabled=true});
 refreshPlanning();refreshDocumentShipments();
 })();</script>
@@ -1234,7 +1235,7 @@ window.addEventListener("pageshow",()=>{try{const saved=JSON.parse(localStorage.
   try{localStorage.setItem(key,JSON.stringify(cleaned));}catch(e){}
   const banner=document.createElement("div");
   banner.textContent="DEMO REGISTER · 28 sample records · Not live shipment or carrier data";
-  banner.style.cssText="padding:10px 13px;margin:0 0 24px;border:1px solid #d8dfd3;background:#eef1eb;color:#52634d;font:600 11px system-ui,-apple-system,Segoe UI,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.02em";
+  banner.style.cssText="padding:10px 13px;margin:0 0 24px;border:1px solid #d8dfd3;background:#eef1eb;color:#52634d;font:600 11px system-ui,-apple-system,Segoe UI,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.02em";
   const main=document.querySelector(".workspaceContent");
   if(main)main.insertBefore(banner,main.firstChild);
   const source=document.getElementById("overviewSource");
