@@ -527,6 +527,72 @@ body.workspace-page .operationFlag{display:inline-flex;align-items:center;margin
 body.workspace-page .operationFlag.clear{background:#eef1eb;color:#71806a}
 body.workspace-page .overviewFooter{display:flex;justify-content:space-between;gap:16px;padding-top:14px;color:#858d82;font:12px var(--body)}
 @media(max-width:760px){body.workspace-page .overviewOperationsGrid{grid-template-columns:1fr;gap:28px}}
+
+/* Data-led overview: greeting, priority, intelligence, arrival outlook and flowing lists */
+body.workspace-page .workspaceMain{padding-top:36px}
+body.workspace-page .morningSummary{padding:8px 0 22px;max-width:none}
+body.workspace-page .greeting{font:700 18px/1.2 var(--display);letter-spacing:-.035em;color:#283128;margin:0 0 13px}
+body.workspace-page .morningSummary h3{font:750 clamp(36px,4.1vw,52px)/1.08 var(--display);letter-spacing:-.065em;color:#202820;max-width:900px;margin:0}
+body.workspace-page .overviewIntelligence{display:grid;gap:17px;margin:0 0 38px}
+body.workspace-page .overviewAttentionLead{padding:0 0 23px;border-bottom:1px solid #dfe4db}
+body.workspace-page .overviewKicker{display:block;font:600 9px/1.4 var(--body);letter-spacing:.13em;color:#879184}
+body.workspace-page .overviewAttentionLead h2{font:750 clamp(34px,4vw,48px)/1.08 var(--display);letter-spacing:-.065em;color:#29362a;margin:7px 0 12px}
+body.workspace-page .overviewTextAction{border:0;border-bottom:1px solid #aeb9a8;background:none;padding:0 0 4px;color:#53694d;font:600 12px var(--body);cursor:pointer}
+body.workspace-page .overviewTextAction:hover{color:#263b25;border-color:#53694d}
+body.workspace-page .aiSummaryPanel{padding:22px 24px 20px;background:#fff;border:1px solid #e4e8e0}
+body.workspace-page .aiSummaryTop{display:flex;justify-content:space-between;align-items:center;gap:18px}
+body.workspace-page .aiSummarySource{font:11px var(--body);color:#90988e}
+body.workspace-page .aiSummaryPanel h3{font:650 22px/1.2 var(--display);letter-spacing:-.04em;color:#283128;margin:15px 0 7px}
+body.workspace-page .aiSummaryLead{max-width:960px;margin:0;color:#596358;font:14px/1.75 var(--body)}
+body.workspace-page .aiSummarySignals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:1px solid #edf0eb;border-bottom:1px solid #edf0eb}
+body.workspace-page .aiSummarySignals>div{min-width:0;padding:14px 18px 14px 0}
+body.workspace-page .aiSummarySignals>div+div{padding-left:18px;border-left:1px solid #edf0eb}
+body.workspace-page .aiSummarySignals span,body.workspace-page .aiRecommendation>span{display:block;font:600 9px var(--body);letter-spacing:.1em;color:#899286}
+body.workspace-page .aiSummarySignals strong{display:block;margin-top:7px;color:#303a30;font:600 12px/1.5 var(--body)}
+body.workspace-page .aiRecommendation{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start;padding-top:15px}
+body.workspace-page .aiRecommendation>span{padding-top:3px;color:#617257}
+body.workspace-page .aiRecommendation p{margin:0;color:#354333;font:600 13px/1.6 var(--body)}
+body.workspace-page .arrivalPanel{padding:23px 24px 20px;background:#fff;border:1px solid #e4e8e0}
+body.workspace-page .arrivalPanelHead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:17px;border-bottom:1px solid #edf0eb}
+body.workspace-page .arrivalPanelHead h3{font:650 22px/1.2 var(--display);letter-spacing:-.04em;color:#283128;margin:6px 0}
+body.workspace-page .arrivalPanelHead p{margin:0;color:#858e82;font:12px/1.5 var(--body)}
+body.workspace-page .arrivalLegend{display:flex;gap:15px;flex-wrap:wrap}
+body.workspace-page .arrivalLegend span{display:flex;align-items:center;gap:6px;color:#707a6e;font:10px var(--body);white-space:nowrap}
+body.workspace-page .arrivalLegend i{width:7px;height:7px;border-radius:2px;display:inline-block}
+body.workspace-page .arrivalLegend .onTrack{background:#6e9a83}body.workspace-page .arrivalLegend .atRisk{background:#d2a04e}body.workspace-page .arrivalLegend .delayed{background:#c66b60}
+body.workspace-page .arrivalTimeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:13px 12px;align-items:end;padding:21px 0 5px}
+body.workspace-page .arrivalDay{min-width:0;display:grid;gap:8px;text-align:center}
+body.workspace-page .arrivalDayTop{display:flex;justify-content:center;align-items:baseline;gap:5px}
+body.workspace-page .arrivalDayTop strong{font:700 16px var(--display);color:#2e382e}
+body.workspace-page .arrivalDayTop span{font:10px var(--body);color:#858e82}
+body.workspace-page .arrivalDayBar{height:76px;display:flex;align-items:flex-end;justify-content:center;gap:3px;border-bottom:1px solid #e7ebe4}
+body.workspace-page .arrivalDayStack{width:min(26px,48%);min-height:4px;display:flex;flex-direction:column-reverse;overflow:hidden;border-radius:3px 3px 0 0}
+body.workspace-page .arrivalDayStack i{display:block;min-height:3px}
+body.workspace-page .arrivalDayStack .onTrack{background:#6e9a83}body.workspace-page .arrivalDayStack .atRisk{background:#d2a04e}body.workspace-page .arrivalDayStack .delayed{background:#c66b60}
+body.workspace-page .arrivalDay>small{font:10px var(--body);color:#778174;white-space:nowrap}
+body.workspace-page .arrivalMissingEta{margin:13px 0 0;padding-top:12px;border-top:1px solid #edf0eb;color:#7d6b4e;font:11px/1.5 var(--body)}
+body.workspace-page .overviewLists{display:flex;flex-direction:column;gap:30px;margin-top:0}
+body.workspace-page .overviewListSection{min-width:0}
+body.workspace-page .overviewListHeading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-bottom:13px;border-bottom:1px solid #dfe4db}
+body.workspace-page .overviewListHeading h3{margin:5px 0 0;color:#283128;font:650 22px/1.2 var(--display);letter-spacing:-.04em}
+body.workspace-page .overviewListCount{font:650 19px var(--display);color:#65745f}
+body.workspace-page .overviewListRows{display:grid}
+body.workspace-page .overviewListRow{display:grid;grid-template-columns:minmax(110px,.65fr) minmax(180px,1.4fr) minmax(100px,.7fr) minmax(110px,.7fr) auto;gap:15px;align-items:center;padding:13px 0;border-bottom:1px solid #e8ebe5}
+body.workspace-page .overviewListRef{font:650 12px var(--body);color:#293329}
+body.workspace-page .overviewListRoute{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#596458;font:12px var(--body)}
+body.workspace-page .overviewListCarrier,body.workspace-page .overviewListDate{color:#818b7e;font:11px var(--body);white-space:nowrap}
+body.workspace-page .overviewListStatus{display:block;margin-top:3px;color:#7c8878;font:10px var(--body)}
+body.workspace-page .overviewListActions{display:flex;justify-content:flex-end;gap:13px}
+body.workspace-page .overviewListAction{border:0;border-bottom:1px solid #b8c2b2;padding:3px 0;background:none;color:#53694d;font:600 11px var(--body);white-space:nowrap;cursor:pointer}
+body.workspace-page .overviewListAction:hover{color:#263b25;border-color:#53694d}
+body.workspace-page .overviewListIssue .overviewListRef{color:#ad5147}
+body.workspace-page .overviewListIssue .overviewListStatus{color:#a75a50}
+body.workspace-page .overviewEmpty{padding:16px 0;color:#858e82;font:12px/1.6 var(--body)}
+body.workspace-page .shipmentOverview,body.workspace-page .operationsGrid,body.workspace-page .overviewFooter,body.workspace-page .legacyMetrics{display:none!important}
+@media(max-width:900px){body.workspace-page .arrivalPanelHead{align-items:flex-start;flex-direction:column}.arrivalTimeline{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}}
+@media(max-width:760px){body.workspace-page .aiSummarySignals{grid-template-columns:1fr}.aiSummarySignals>div,.aiSummarySignals>div+div{padding:11px 0;border-left:0}.aiSummarySignals>div+div{border-top:1px solid #edf0eb}.aiRecommendation{grid-template-columns:1fr;gap:7px}.overviewListRow{grid-template-columns:minmax(90px,.7fr) minmax(0,1.3fr) auto;gap:8px 12px}.overviewListCarrier{display:none}.overviewListDate{grid-column:2}.overviewListActions{grid-column:3;grid-row:1/3}.arrivalTimeline{grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:10px 7px}.arrivalPanel,.aiSummaryPanel{padding:18px}}
+@media(max-width:480px){body.workspace-page .morningSummary h3{font-size:34px}body.workspace-page .overviewAttentionLead h2{font-size:34px}.aiSummarySource{font-size:10px}.arrivalLegend{gap:10px}}
+
 </style>
 </head><body class="workspace-page">
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
@@ -551,6 +617,38 @@ body.workspace-page .overviewFooter{display:flex;justify-content:space-between;g
 <div class="workspaceContent">
 <div class="workspaceView active" id="view-overview">
 <div class="morningSummary"><div class="greeting" id="greeting">Good afternoon</div><h3 id="overviewStatement">Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
+<section class="overviewIntelligence" aria-label="Operational intelligence">
+  <div class="overviewAttentionLead">
+    <div class="overviewAttentionCopy">
+      <span class="overviewKicker">YOUR OPERATION</span>
+      <h2 id="overviewAttentionHeadline">0 shipments need your attention</h2>
+      <button type="button" id="overviewAttentionLink" class="overviewTextAction">Review affected shipments <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+  <section class="aiSummaryPanel" aria-labelledby="aiSummaryHeading">
+    <div class="aiSummaryTop"><span class="overviewKicker">SHIFT INTELLIGENCE</span><span class="aiSummarySource">Based on your uploaded shipment data</span></div>
+    <h3 id="aiSummaryHeading">Your operation at a glance</h3>
+    <p id="aiSummaryLead" class="aiSummaryLead">Upload shipment data to see an operational summary.</p>
+    <div class="aiSummarySignals">
+      <div><span>PRIORITY</span><strong id="aiPriority">No priority issues identified</strong></div>
+      <div><span>COMING UP</span><strong id="aiComingUp">No upcoming arrivals recorded</strong></div>
+      <div><span>DATA VISIBILITY</span><strong id="aiDataGaps">No data gaps identified</strong></div>
+    </div>
+    <div class="aiRecommendation"><span>RECOMMENDED NEXT STEP</span><p id="aiRecommendationText">Upload a shipment register to generate recommendations.</p></div>
+  </section>
+  <section class="arrivalPanel" aria-labelledby="arrivalHeading">
+    <div class="arrivalPanelHead"><div><span class="overviewKicker">SHIPMENT OUTLOOK</span><h3 id="arrivalHeading">Arrival timeline</h3><p>Expected arrivals grouped by date and shipment condition.</p></div>
+      <div class="arrivalLegend"><span><i class="onTrack"></i>On track</span><span><i class="atRisk"></i>At risk</span><span><i class="delayed"></i>Delayed</span></div>
+    </div>
+    <div id="arrivalTimeline" class="arrivalTimeline"><p class="overviewEmpty">Upload shipment data to see expected arrivals.</p></div>
+    <p id="arrivalMissingEta" class="arrivalMissingEta" hidden></p>
+  </section>
+</section>
+<section class="overviewLists" aria-label="Shipment lists">
+  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">NEXT MOVEMENTS</span><h3>Upcoming shipments</h3></div><span id="overviewUpcomingCount" class="overviewListCount">0</span></div><div id="overviewUpcomingList" class="overviewListRows"><p class="overviewEmpty">No upcoming shipments.</p></div></section>
+  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">COMPLETED</span><h3>Delivered</h3></div><span id="overviewDeliveredCountNew" class="overviewListCount">0</span></div><div id="overviewDeliveredList" class="overviewListRows"><p class="overviewEmpty">No delivered shipments.</p></div></section>
+  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">REQUIRES REVIEW</span><h3>Attention required</h3></div><span id="overviewAttentionCountNew" class="overviewListCount">0</span></div><div id="overviewAttentionList" class="overviewListRows"><p class="overviewEmpty">No shipment issues detected.</p></div></section>
+</section>
 <section class="shipmentOverview" aria-label="Shipment overview"><div class="shipmentOverviewHead"><h3>Overview</h3></div><div class="shipmentOverviewBody"><div class="shipmentOverviewPie" id="shipmentOverviewPie" role="img" aria-label="Shipment distribution chart"><span class="shipmentOverviewPieCenter"><strong id="shipmentOverviewTotal">0</strong><small>shipments</small></span></div><div class="shipmentOverviewLegend"><div><i class="transit"></i><span>In transit</span><strong id="overviewTransitValue">0</strong></div><div><i class="planned"></i><span>Upcoming</span><strong id="overviewPlannedValue">0</strong></div><div><i class="delivered"></i><span>Delivered</span><strong id="overviewDeliveredValue">0</strong></div><div><i class="other"></i><span>Other</span><strong id="overviewOtherValue">0</strong></div></div></div><div class="shipmentOverviewAttention"><span>Needs attention</span><strong id="overviewAttentionValue">0</strong></div></section>
 <div class="operationsGrid overviewOperationsGrid">
 <section class="operationsSchedule overviewSchedule">
@@ -627,6 +725,77 @@ function renderUpcomingOperations(planning,active,delivered){
  const transit=document.getElementById("inTransitOperations");if(transit){const rows=active.slice().sort((a,b)=>(Number(isAttention(b))-Number(isAttention(a)))||((parseDateValue(a.eta)||new Date(8640000000000000))-(parseDateValue(b.eta)||new Date(8640000000000000))));transit.innerHTML=rows.length?rows.map(r=>operationTimelineRow(r,"Expected arrival")).join(""):"<p class='quiet operationEmpty'>No shipments currently in transit.</p>"}
  const completed=document.getElementById("deliveredOperations");if(completed){const rows=delivered.slice().sort((a,b)=>(parseDateValue(b.actualDelivery||b.eta)||new Date(0))-(parseDateValue(a.actualDelivery||a.eta)||new Date(0)));completed.innerHTML=rows.length?rows.map(r=>operationTimelineRow(r,"Delivered")).join(""):"<p class='quiet operationEmpty'>No delivered shipments were identified in the uploaded data.</p>"}const deliveredCount=document.getElementById("deliveredOverviewCount");if(deliveredCount)deliveredCount.textContent=delivered.length;
 }
+function renderNewOverview(planning,active,delivered,unknown,attention){
+ const byId=id=>document.getElementById(id);
+ const headline=byId("overviewAttentionHeadline");
+ if(headline)headline.textContent=attention.length+" shipment"+(attention.length===1?"":"s")+" need"+(attention.length===1?"s":"")+" your attention";
+ const delayed=attention.filter(r=>/delay|late|breach/i.test(String(r.status||"")));
+ const atRisk=attention.filter(r=>/risk/i.test(String(r.status||"")));
+ const dataIssues=attention.filter(r=>!delayed.includes(r)&&!atRisk.includes(r));
+ const missingEta=cleaned.filter(r=>stageOf(r)!=="delivered"&&!parseDateValue(r.eta));
+ const missingTracking=cleaned.filter(r=>stageOf(r)!=="delivered"&&![r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].some(v=>String(v||"").trim()));
+ const upcoming=cleaned.filter(r=>stageOf(r)!=="delivered").slice().sort((a,b)=>(parseDateValue(a.eta)?.getTime()||Infinity)-(parseDateValue(b.eta)?.getTime()||Infinity));
+ const dated=upcoming.filter(r=>parseDateValue(r.eta));
+ const nearest=dated[0];
+ const lead=byId("aiSummaryLead");
+ if(lead){
+  if(!cleaned.length)lead.textContent="Upload a shipment register to see a summary of delays, upcoming arrivals and missing information.";
+  else if(!attention.length)lead.textContent="No delayed, at-risk or flagged records were detected in the uploaded register. Review the upcoming arrival outlook and keep shipment details current.";
+  else lead.textContent=delayed.length+" shipment"+(delayed.length===1?" is":"s are")+" marked delayed, "+atRisk.length+" marked at risk and "+dataIssues.length+" have data or reference issues. "+(nearest?"The next supplied arrival is "+nearest.reference+" on "+parseDateValue(nearest.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+".":"No upcoming arrival date is available in the current records.");
+ }
+ const priority=byId("aiPriority");
+ if(priority)priority.textContent=delayed.length?delayed.length+" delayed · "+atRisk.length+" at risk":atRisk.length?atRisk.length+" shipments at risk":dataIssues.length?dataIssues.length+" records need data review":"No urgent issues detected";
+ const coming=byId("aiComingUp");
+ if(coming)coming.textContent=nearest?nearest.reference+" · "+parseDateValue(nearest.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+" · "+dated.length+" dated arrivals":"No supplied arrival dates";
+ const gaps=byId("aiDataGaps");
+ if(gaps)gaps.textContent=missingEta.length+" missing ETA · "+missingTracking.length+" missing tracking ID";
+ const recommendation=byId("aiRecommendationText");
+ if(recommendation){
+  const firstDelayed=delayed[0],firstRisk=atRisk[0],firstMissing=missingEta[0],firstUntracked=missingTracking[0];
+  if(firstDelayed)recommendation.textContent="Confirm the revised arrival date with "+(firstDelayed.carrier||"the carrier")+" for "+(firstDelayed.reference||"the delayed shipment")+".";
+  else if(firstRisk)recommendation.textContent="Request the latest carrier milestone for "+(firstRisk.reference||"the at-risk shipment")+" and confirm whether its ETA remains valid.";
+  else if(firstMissing)recommendation.textContent="Obtain a confirmed ETA for "+(firstMissing.reference||"the shipment")+" before relying on the arrival schedule.";
+  else if(firstUntracked)recommendation.textContent="Add a carrier tracking identifier for "+(firstUntracked.reference||"the shipment")+" to improve visibility.";
+  else recommendation.textContent="Review the next scheduled arrival and keep carrier milestones up to date.";
+ }
+ const timeline=byId("arrivalTimeline"),missingNote=byId("arrivalMissingEta");
+ const today=new Date();today.setHours(0,0,0,0);
+ const groups=new Map();
+ dated.forEach(r=>{
+  const d=parseDateValue(r.eta);if(!d)return;d.setHours(0,0,0,0);if(d<today)return;
+  const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const item=groups.get(key)||{date:d,rows:[]};item.rows.push(r);groups.set(key,item);
+ });
+ const days=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(0,10);
+ if(timeline){
+  if(!days.length)timeline.innerHTML="<p class='overviewEmpty'>No future expected arrival dates were supplied. Add ETAs to build the arrival outlook.</p>";
+  else{
+   const max=Math.max(1,...days.map(([,x])=>x.rows.length));
+   timeline.innerHTML=days.map(([key,item])=>{
+    const count=item.rows.length,del=item.rows.filter(r=>/delay|late|breach/i.test(String(r.status||""))).length,risk=item.rows.filter(r=>/risk/i.test(String(r.status||""))).length,ok=count-del-risk;
+    const height=Math.max(9,count/max*76);
+    const parts=[["onTrack",ok],["atRisk",risk],["delayed",del]].filter(x=>x[1]>0).map(([name,n])=>"<i class='"+name+"' style='height:"+(n/count*height)+"px'></i>").join("");
+    return "<div class='arrivalDay' title='"+esc(count+" arrivals · "+ok+" on track · "+risk+" at risk · "+del+" delayed")+"'><div class='arrivalDayTop'><strong>"+count+"</strong><span>"+esc(item.date.toLocaleDateString(undefined,{weekday:"short"}))+"</span></div><div class='arrivalDayBar'><span class='arrivalDayStack' style='height:"+height+"px'>"+parts+"</span></div><small>"+esc(item.date.toLocaleDateString(undefined,{day:"numeric",month:"short"}))+"</small></div>";
+   }).join("");
+  }
+ }
+ if(missingNote){missingNote.hidden=!missingEta.length;missingNote.textContent=missingEta.length+" shipment"+(missingEta.length===1?" has":"s have")+" no supplied ETA and are excluded from the timeline."}
+ const renderRow=(r,kind)=>{
+  const date=parseDateValue(kind==="delivered"?(r.actualDelivery||r.eta):r.eta);
+  const dateText=date?date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):(kind==="delivered"?"Delivery date not supplied":"ETA not supplied");
+  const state=kind==="attention"?attentionInfo(r):null;
+  const status=kind==="attention"?state.title:(r.status||stageName(stageOf(r)));
+  const action=kind==="attention"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"' data-issue-key='"+esc(state.key)+"'>View issue ↗</button>":"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>Track ↗</button>";
+  return "<div class='overviewListRow "+(kind==="attention"?"overviewListIssue":"")+"'><strong class='overviewListRef'>"+esc(r.reference||"No reference")+"</strong><span class='overviewListRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"<small class='overviewListStatus'>"+esc(status)+"</small></span><span class='overviewListCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='overviewListDate'>"+esc(dateText)+"</span><span class='overviewListActions'>"+action+"</span></div>";
+ };
+ const upList=byId("overviewUpcomingList"),delList=byId("overviewDeliveredList"),issueList=byId("overviewAttentionList");
+ if(upList)upList.innerHTML=upcoming.length?upcoming.map(r=>renderRow(r,"upcoming")).join():"<p class='overviewEmpty'>No upcoming shipments.</p>";
+ const completed=delivered.slice().sort((a,b)=>(parseDateValue(b.actualDelivery||b.eta)?.getTime()||0)-(parseDateValue(a.actualDelivery||a.eta)?.getTime()||0));
+ if(delList)delList.innerHTML=completed.length?completed.map(r=>renderRow(r,"delivered")).join():"<p class='overviewEmpty'>No delivered shipments.</p>";
+ if(issueList)issueList.innerHTML=attention.length?attention.map(r=>renderRow(r,"attention")).join():"<p class='overviewEmpty'>No shipment issues detected.</p>";
+ const set=(id,value)=>{const el=byId(id);if(el)el.textContent=String(value)};
+ set("overviewUpcomingCount",upcoming.length);set("overviewDeliveredCountNew",completed.length);set("overviewAttentionCountNew",attention.length);
+}
 function render(){
  const data=currentTab==="original"?original:currentTab==="issues"?cleaned.filter(r=>r.issues&&r.issues.length):cleaned;
  const cols=currentTab==="original"?Object.keys(original[0]||{}):["reference","carrier","origin","destination","mode","eta","status","cost"];
@@ -634,6 +803,7 @@ function render(){
  document.getElementById("tbody").innerHTML=data.map(r=>{if(currentTab==="issues")return "<tr><td>"+esc(r.reference||"Not supplied")+"</td><td>"+esc(r.carrier||"Not supplied")+"</td><td>"+esc((r.origin||"?")+" to "+(r.destination||"?"))+"</td><td>"+status(r.status)+"</td><td class='issue'>"+esc((r.issues||[]).join(", "))+"</td></tr>";if(currentTab==="original")return "<tr>"+cols.map(k=>"<td>"+esc(r[k])+"</td>").join("")+"</tr>";return "<tr><td>"+esc(r.reference||"Not supplied")+"</td><td>"+esc(r.carrier||"Not supplied")+"</td><td>"+esc(r.origin||"Not supplied")+"</td><td>"+esc(r.destination||"Not supplied")+"</td><td>"+esc(r.mode||"Not supplied")+"</td><td>"+esc(r.eta||"Not supplied")+"</td><td>"+status(r.status)+(r.duplicate?" <span class='issue'>Duplicate</span>":"")+"</td><td>"+esc(r.cost||"Not supplied")+"</td></tr>"}).join("");
  const planning=cleaned.filter(r=>stageOf(r)==="planning"),active=cleaned.filter(r=>stageOf(r)==="active"),delivered=cleaned.filter(r=>stageOf(r)==="delivered"),unknown=cleaned.filter(r=>stageOf(r)==="unknown"),attention=cleaned.filter(isAttention);
  const total=cleaned.length||1;
+ renderNewOverview(planning,active,delivered,unknown,attention);
  const setOverviewValue=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value)};
  const chartSegments=[["transit",active.length,"#547e70"],["planned",planning.length,"#d2a35f"],["delivered",delivered.length,"#8da8b9"],["other",unknown.length,"#aaa99f"]];
  const chartTotal=cleaned.length;
@@ -660,7 +830,7 @@ function render(){
  document.getElementById("activeSegment").style.width=(active.length/total*100)+"%";
  document.getElementById("deliveredSegment").style.width=(delivered.length/total*100)+"%";
  document.getElementById("unknownSegment").style.width=(unknown.length/total*100)+"%";
- const now=new Date(),hour=now.getHours(),greeting=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";document.getElementById("greeting").textContent=greeting;
+ document.getElementById("greeting").textContent="Good Morning";
  document.getElementById("overviewStatement").textContent=cleaned.length?(attention.length?attention.length+" shipments need your attention":"Your shipments at a glance"):"Upload your shipment data to get started.";
  document.getElementById("visualTotal").textContent=cleaned.length+" shipments";
  document.getElementById("overviewSource").textContent=cleaned.length?"Here is the current picture from your uploaded records. Open any shipment for its details. Dates and ETAs are supplied values until confirmed by a carrier event.":"No shipment data has been imported yet.";
@@ -687,6 +857,7 @@ function showShipment(ref,sourceRow,issueKey){if(!ref)return;window.location.hre
 document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".workspaceNavBtn").forEach(x=>x.classList.toggle("active",x===btn));document.querySelectorAll(".workspaceView").forEach(x=>x.classList.toggle("active",x.id==="view-"+btn.dataset.view));document.getElementById("shipmentDetail").hidden=true}));
 document.querySelectorAll("[data-open-view]").forEach(btn=>btn.addEventListener("click",()=>document.querySelector(".workspaceNavBtn[data-view='"+btn.dataset.openView+"']").click()));
 document.getElementById("closeDetail").onclick=()=>document.getElementById("shipmentDetail").hidden=true;
+document.getElementById("overviewAttentionLink").addEventListener("click",()=>document.getElementById("overviewAttentionList").scrollIntoView({behavior:"smooth",block:"start"}));
 document.getElementById("workspace").addEventListener("click",e=>{const clear=e.target.closest("[data-clear-chart-filter]");if(clear){overviewChartFilter=null;document.getElementById("chartFilterResults").hidden=true;return;}const filter=e.target.closest("[data-chart-filter]");if(filter){showChartFilter("stage",filter.dataset.chartFilter,filter.textContent.trim()||({active:"In transit",planning:"Planned",delivered:"Delivered",unknown:"Unclassified"}[filter.dataset.chartFilter]));return;}const route=e.target.closest("[data-chart-route]");if(route){showChartFilter("route",route.dataset.chartRoute,route.dataset.chartRoute);return;}const view=e.target.closest("[data-overview-view]");if(view){e.stopPropagation();document.querySelector(".workspaceNavBtn[data-view='"+view.dataset.overviewView+"']").click();return;}const doc=e.target.closest("[data-overview-document]");if(doc){e.stopPropagation();document.querySelector(".workspaceNavBtn[data-view='documents']").click();const select=document.getElementById("documentShipment");select.value=doc.dataset.overviewDocument;prepareDocument();return;}const btn=e.target.closest("[data-shipment-ref]");if(btn)showShipment(btn.dataset.shipmentRef,btn.dataset.sourceRow,btn.dataset.issueKey)});
 function loadRows(rows,name,processed){if(!rows.length)throw new Error("No shipment rows found.");if(!document.body.classList.contains("workspace-page")){sessionStorage.setItem("shiftWorkspacePayload",JSON.stringify({rows,name,processed}));window.location.href="/workspace.html";return;}original=rows.map(r=>({...r}));const local=cleanData(rows),server=processed||[];cleaned=local.map((r,i)=>({...r,...(server[i]||{}),actualDeparture:r.actualDeparture,actualDelivery:r.actualDelivery,plannedDeparture:r.plannedDeparture,tracking:r.tracking,container:r.container,vessel:r.vessel,service:r.service,sourceRow:r.sourceRow||i+1}));document.getElementById("fileName").textContent=name+" · "+rows.length+" imported rows";document.getElementById("workspace").classList.add("show");document.querySelector(".workspaceNavBtn[data-view='overview']").click();currentTab="clean";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="clean"));render();document.getElementById("workspace").scrollIntoView({behavior:"smooth"});toast("Shipment data organised. Planning and active movement are separated by supplied status.");}
 function parseCSV(text){const lines=[];let row=[],field="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++}else if(c==='"')quoted=!quoted;else if(c===","&&!quoted){row.push(field);field=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&n==="\n")i++;row.push(field);if(row.some(v=>v.trim()))lines.push(row);row=[];field=""}else field+=c}row.push(field);if(row.some(v=>v.trim()))lines.push(row);if(lines.length<2)return[];const headers=lines.shift().map(x=>x.trim());return lines.map(line=>Object.fromEntries(headers.map((h,i)=>[h,line[i]??""])))}
