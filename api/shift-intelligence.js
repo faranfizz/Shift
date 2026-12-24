@@ -120,7 +120,7 @@ export default async function handler(req, res) {
       if (!item || !item.reference) return null;
       const reference = String(item.reference);
       const exact = item.sourceRow ? rowByRef.get(reference + "::" + String(item.sourceRow)) : null;
-      const matches = exact ? [exact] : rows.filter(row => String(row.reference || "") === reference);
+      const matches = item.sourceRow ? (exact ? [exact] : []) : rows.filter(row => String(row.reference || "") === reference);
       if (!matches.length) return null;
       const row = matches[0];
       const requestedKey = String(item.issueKey || "").toLowerCase();
