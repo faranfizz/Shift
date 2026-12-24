@@ -593,6 +593,38 @@ body.workspace-page .shipmentOverview,body.workspace-page .operationsGrid,body.w
 @media(max-width:760px){body.workspace-page .aiSummarySignals{grid-template-columns:1fr}.aiSummarySignals>div,.aiSummarySignals>div+div{padding:11px 0;border-left:0}.aiSummarySignals>div+div{border-top:1px solid #edf0eb}.aiRecommendation{grid-template-columns:1fr;gap:7px}.overviewListRow{grid-template-columns:minmax(90px,.7fr) minmax(0,1.3fr) auto;gap:8px 12px}.overviewListCarrier{display:none}.overviewListDate{grid-column:2}.overviewListActions{grid-column:3;grid-row:1/3}.arrivalTimeline{grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:10px 7px}.arrivalPanel,.aiSummaryPanel{padding:18px}}
 @media(max-width:480px){body.workspace-page .morningSummary h3{font-size:34px}body.workspace-page .overviewAttentionLead h2{font-size:34px}.aiSummarySource{font-size:10px}.arrivalLegend{gap:10px}}
 
+/* Restore the established shipment sections and use the existing distribution chart. */
+body.workspace-page .overviewIntelligence{display:block;margin:0 0 28px}
+body.workspace-page .aiSummaryPanel{padding:21px 24px 22px;background:#fff;border:1px solid #e4e8e0}
+body.workspace-page .aiSummaryTop{display:flex;justify-content:space-between;align-items:center;gap:18px}
+body.workspace-page .aiSummaryTop h3{margin:0;color:#283128;font:600 19px/1.3 var(--body);letter-spacing:0}
+body.workspace-page .aiSummarySource{font:11px var(--body);color:#90988e}
+body.workspace-page .aiSummaryAlert{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0 13px;padding-bottom:14px;border-bottom:1px solid #edf0eb}
+body.workspace-page .aiSummaryAlert h2{margin:0;color:#29362a;font:650 clamp(23px,2.6vw,32px)/1.15 var(--body);letter-spacing:-.025em}
+body.workspace-page .aiSummaryLead{max-width:1120px;margin:0;color:#596358;font:14px/1.75 var(--body)}
+body.workspace-page .shipmentOverview{display:flex!important;width:100%;aspect-ratio:auto;min-height:160px;margin:0 0 34px;padding:18px 22px;border:1px solid #dfe4db;border-radius:7px;background:#f4f4ee;flex-direction:row;align-items:center;justify-content:flex-start;gap:28px}
+body.workspace-page .shipmentOverviewHead{min-width:120px}
+body.workspace-page .shipmentOverviewBody{display:flex;align-items:center;gap:22px;flex:1}
+body.workspace-page .shipmentOverviewPie{width:112px;height:112px}
+body.workspace-page .shipmentOverviewPie:before{inset:14px}
+body.workspace-page .shipmentOverviewLegend{grid-template-columns:repeat(2,minmax(130px,1fr));gap:12px 24px;max-width:520px}
+body.workspace-page .shipmentOverviewLegend span{font-size:12px}
+body.workspace-page .shipmentOverviewLegend strong{font-size:14px}
+body.workspace-page .shipmentOverviewAttention{min-width:130px;margin-left:auto;padding:0 0 0 22px;border-top:0;border-left:1px solid #e1e5dc}
+body.workspace-page .operationsGrid{display:grid!important}
+body.workspace-page .overviewFooter,body.workspace-page .legacyMetrics{display:none!important}
+body.workspace-page .overviewLists,body.workspace-page .arrivalPanel{display:none!important}
+body.workspace-page .overviewSchedule .operationsHeading h3{font-family:var(--body);letter-spacing:0}
+body.workspace-page .overviewSectionCount{font-family:var(--body)}
+@media(max-width:760px){
+ body.workspace-page .aiSummaryAlert{align-items:flex-start;flex-direction:column}
+ body.workspace-page .shipmentOverview{align-items:flex-start;flex-wrap:wrap;gap:16px;padding:16px}
+ body.workspace-page .shipmentOverviewHead{width:100%}
+ body.workspace-page .shipmentOverviewBody{gap:14px}
+ body.workspace-page .shipmentOverviewPie{width:92px;height:92px}
+ body.workspace-page .shipmentOverviewLegend{grid-template-columns:1fr;gap:8px}
+ body.workspace-page .shipmentOverviewAttention{margin-left:0;padding:10px 0 0;border-left:0;border-top:1px solid #e1e5dc}
+}
 </style>
 </head><body class="workspace-page">
 <header><a class="brand" href="#" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a></header>
@@ -617,39 +649,12 @@ body.workspace-page .shipmentOverview,body.workspace-page .operationsGrid,body.w
 <div class="workspaceContent">
 <div class="workspaceView active" id="view-overview">
 <div class="morningSummary"><div class="greeting" id="greeting">Good Morning</div><h3 id="overviewStatement" hidden>Your shipments at a glance.</h3><p id="overviewSource" hidden></p></div>
-<section class="overviewIntelligence" aria-label="Operational intelligence">
-  <div class="overviewAttentionLead">
-    <div class="overviewAttentionCopy">
-      <span class="overviewKicker">YOUR OPERATION</span>
-      <h2 id="overviewAttentionHeadline">0 shipments need your attention</h2>
-      <button type="button" id="overviewAttentionLink" class="overviewTextAction">Review affected shipments <span aria-hidden="true">↗</span></button>
-    </div>
-  </div>
-  <section class="aiSummaryPanel" aria-labelledby="aiSummaryHeading">
-    <div class="aiSummaryTop"><span class="overviewKicker">SHIFT INTELLIGENCE</span><span class="aiSummarySource">Based on your uploaded shipment data</span></div>
-    <h3 id="aiSummaryHeading">Your operation at a glance</h3>
-    <p id="aiSummaryLead" class="aiSummaryLead">Upload shipment data to see an operational summary.</p>
-    <div class="aiSummarySignals">
-      <div><span>IN TRANSIT</span><strong id="aiTransitCount">0 shipments currently moving</strong></div>
-      <div><span>COMING UP</span><strong id="aiComingUp">No upcoming arrivals recorded</strong></div>
-      <div><span>DATA VISIBILITY</span><strong id="aiDataGaps">No data gaps identified</strong></div>
-    </div>
-    <div class="aiRecommendation"><span>RECOMMENDED NEXT STEP</span><p id="aiRecommendationText">Upload a shipment register to generate recommendations.</p></div>
-  </section>
-  <section class="arrivalPanel" aria-labelledby="arrivalHeading">
-    <div class="arrivalPanelHead"><div><span class="overviewKicker">SHIPMENT OUTLOOK</span><h3 id="arrivalHeading">Arrival timeline</h3><p>Expected arrivals grouped by date and shipment condition.</p></div>
-      <div class="arrivalLegend"><span><i class="onTrack"></i>On track</span><span><i class="atRisk"></i>At risk</span><span><i class="delayed"></i>Delayed</span></div>
-    </div>
-    <div id="arrivalTimeline" class="arrivalTimeline"><p class="overviewEmpty">Upload shipment data to see expected arrivals.</p></div>
-    <p id="arrivalMissingEta" class="arrivalMissingEta" hidden></p>
-  </section>
-</section>
-<section class="overviewLists" aria-label="Shipment lists">
-  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">ON THE MOVE</span><h3>In transit</h3></div><span id="overviewInTransitCount" class="overviewListCount">0</span></div><div id="overviewInTransitList" class="overviewListRows"><p class="overviewEmpty">No shipments currently in transit.</p></div></section>
-  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">NEXT MOVEMENTS</span><h3>Upcoming shipments</h3></div><span id="overviewUpcomingCount" class="overviewListCount">0</span></div><div id="overviewUpcomingList" class="overviewListRows"><p class="overviewEmpty">No upcoming shipments.</p></div></section>
-  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">COMPLETED</span><h3>Delivered</h3></div><span id="overviewDeliveredCountNew" class="overviewListCount">0</span></div><div id="overviewDeliveredList" class="overviewListRows"><p class="overviewEmpty">No delivered shipments.</p></div></section>
-  <section class="overviewListSection"><div class="overviewListHeading"><div><span class="overviewKicker">REQUIRES REVIEW</span><h3>Attention required</h3></div><span id="overviewAttentionCountNew" class="overviewListCount">0</span></div><div id="overviewAttentionList" class="overviewListRows"><p class="overviewEmpty">No shipment issues detected.</p></div></section>
-</section>
+<section class="overviewIntelligence" aria-label="SHIFT Intelligence">
+<section class="aiSummaryPanel" aria-labelledby="aiSummaryHeading">
+<div class="aiSummaryTop"><h3 id="aiSummaryHeading">SHIFT Intelligence</h3><span class="aiSummarySource">Live summary of your uploaded shipments</span></div>
+<div class="aiSummaryAlert"><h2 id="overviewAttentionHeadline">0 shipments need your attention</h2><button type="button" id="overviewAttentionLink" class="overviewTextAction">Review affected shipments ↗</button></div>
+<p id="aiSummaryLead" class="aiSummaryLead">Upload shipment data to see the current operational situation.</p>
+</section></section>
 <section class="shipmentOverview" aria-label="Shipment overview"><div class="shipmentOverviewHead"><h3>Overview</h3></div><div class="shipmentOverviewBody"><div class="shipmentOverviewPie" id="shipmentOverviewPie" role="img" aria-label="Shipment distribution chart"><span class="shipmentOverviewPieCenter"><strong id="shipmentOverviewTotal">0</strong><small>shipments</small></span></div><div class="shipmentOverviewLegend"><div><i class="transit"></i><span>In transit</span><strong id="overviewTransitValue">0</strong></div><div><i class="planned"></i><span>Upcoming</span><strong id="overviewPlannedValue">0</strong></div><div><i class="delivered"></i><span>Delivered</span><strong id="overviewDeliveredValue">0</strong></div><div><i class="other"></i><span>Other</span><strong id="overviewOtherValue">0</strong></div></div></div><div class="shipmentOverviewAttention"><span>Needs attention</span><strong id="overviewAttentionValue">0</strong></div></section>
 <div class="operationsGrid overviewOperationsGrid">
 <section class="operationsSchedule overviewSchedule">
@@ -735,70 +740,26 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  const dataIssues=attention.filter(r=>!delayed.includes(r)&&!atRisk.includes(r));
  const missingEta=cleaned.filter(r=>stageOf(r)!=="delivered"&&!parseDateValue(r.eta));
  const missingTracking=cleaned.filter(r=>stageOf(r)!=="delivered"&&![r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].some(v=>String(v||"").trim()));
- const inTransit=active.slice().sort((a,b)=>(parseDateValue(a.eta)?.getTime()||Infinity)-(parseDateValue(b.eta)?.getTime()||Infinity));
- const upcoming=planning.slice().sort((a,b)=>(parseDateValue(a.plannedDeparture||a.eta)?.getTime()||Infinity)-(parseDateValue(b.plannedDeparture||b.eta)?.getTime()||Infinity));
- const dated=upcoming.filter(r=>parseDateValue(r.eta));
- const nearest=dated[0];
+ const arrivals=active.filter(r=>parseDateValue(r.eta)).sort((a,b)=>parseDateValue(a.eta)-parseDateValue(b.eta));
+ const next=arrivals[0],firstDelayed=delayed[0],firstRisk=atRisk[0],firstMissing=missingEta[0],firstUntracked=missingTracking[0];
+ let recommendation="Keep carrier milestones and shipment references up to date.";
+ if(firstDelayed)recommendation="Next action: confirm the revised arrival date with "+(firstDelayed.carrier||"the carrier")+" for "+(firstDelayed.reference||"the delayed shipment")+".";
+ else if(firstRisk)recommendation="Next action: request the latest carrier milestone for "+(firstRisk.reference||"the at-risk shipment")+" and confirm its ETA.";
+ else if(firstMissing)recommendation="Next action: obtain a confirmed ETA for "+(firstMissing.reference||"the shipment")+".";
+ else if(firstUntracked)recommendation="Next action: add a carrier tracking ID for "+(firstUntracked.reference||"the shipment")+".";
  const lead=byId("aiSummaryLead");
  if(lead){
-  if(!cleaned.length)lead.textContent="Upload a shipment register to see a summary of delays, upcoming arrivals and missing information.";
-  else if(!attention.length)lead.textContent="No delayed, at-risk or flagged records were detected in the uploaded register. Review the upcoming arrival outlook and keep shipment details current.";
-  else lead.textContent=delayed.length+" shipment"+(delayed.length===1?" is":"s are")+" marked delayed, "+atRisk.length+" marked at risk and "+dataIssues.length+" have data or reference issues. "+(nearest?"The next supplied arrival is "+nearest.reference+" on "+parseDateValue(nearest.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+".":"No upcoming arrival date is available in the current records.");
- }
- const transitSignal=byId("aiTransitCount");
- if(transitSignal)transitSignal.textContent=inTransit.length+" shipment"+(inTransit.length===1?"":"s")+" currently moving";
- const coming=byId("aiComingUp");
- if(coming)coming.textContent=nearest?nearest.reference+" · "+parseDateValue(nearest.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+" · "+dated.length+" arrivals with ETAs":"No supplied arrival dates";
- const gaps=byId("aiDataGaps");
- if(gaps)gaps.textContent=missingEta.length+" missing ETA · "+missingTracking.length+" missing tracking ID";
- const recommendation=byId("aiRecommendationText");
- if(recommendation){
-  const firstDelayed=delayed[0],firstRisk=atRisk[0],firstMissing=missingEta[0],firstUntracked=missingTracking[0];
-  if(firstDelayed)recommendation.textContent="Confirm the revised arrival date with "+(firstDelayed.carrier||"the carrier")+" for "+(firstDelayed.reference||"the delayed shipment")+".";
-  else if(firstRisk)recommendation.textContent="Request the latest carrier milestone for "+(firstRisk.reference||"the at-risk shipment")+" and confirm whether its ETA remains valid.";
-  else if(firstMissing)recommendation.textContent="Obtain a confirmed ETA for "+(firstMissing.reference||"the shipment")+" before relying on the arrival schedule.";
-  else if(firstUntracked)recommendation.textContent="Add a carrier tracking identifier for "+(firstUntracked.reference||"the shipment")+" to improve visibility.";
-  else recommendation.textContent="Review the next scheduled arrival and keep carrier milestones up to date.";
- }
- const timeline=byId("arrivalTimeline"),missingNote=byId("arrivalMissingEta");
- const today=new Date();today.setHours(0,0,0,0);
- const groups=new Map();
- dated.forEach(r=>{
-  const d=parseDateValue(r.eta);if(!d)return;d.setHours(0,0,0,0);if(d<today)return;
-  const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const item=groups.get(key)||{date:d,rows:[]};item.rows.push(r);groups.set(key,item);
- });
- const days=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(0,10);
- if(timeline){
-  if(!days.length)timeline.innerHTML="<p class='overviewEmpty'>No future expected arrival dates were supplied. Add ETAs to build the arrival outlook.</p>";
+  if(!cleaned.length)lead.textContent="Upload a shipment register to see delays, active movements, upcoming arrivals and missing information.";
   else{
-   const max=Math.max(1,...days.map(([,x])=>x.rows.length));
-   timeline.innerHTML=days.map(([key,item])=>{
-    const count=item.rows.length,del=item.rows.filter(r=>/delay|late|breach/i.test(String(r.status||""))).length,risk=item.rows.filter(r=>/risk/i.test(String(r.status||""))).length,ok=count-del-risk;
-    const height=Math.max(9,count/max*76);
-    const parts=[["onTrack",ok],["atRisk",risk],["delayed",del]].filter(x=>x[1]>0).map(([name,n])=>"<i class='"+name+"' style='height:"+(n/count*height)+"px'></i>").join("");
-    return "<div class='arrivalDay' title='"+esc(count+" arrivals · "+ok+" on track · "+risk+" at risk · "+del+" delayed")+"'><div class='arrivalDayTop'><strong>"+count+"</strong><span>"+esc(item.date.toLocaleDateString(undefined,{weekday:"short"}))+"</span></div><div class='arrivalDayBar'><span class='arrivalDayStack' style='height:"+height+"px'>"+parts+"</span></div><small>"+esc(item.date.toLocaleDateString(undefined,{day:"numeric",month:"short"}))+"</small></div>";
-   }).join("");
+   const parts=[cleaned.length+" shipments in total: "+active.length+" in transit, "+planning.length+" upcoming, "+delivered.length+" delivered"+(unknown.length?", and "+unknown.length+" not yet classified.":".")];
+   parts.push(delayed.length||atRisk.length||dataIssues.length?"Of these, "+delayed.length+" are delayed, "+atRisk.length+" are at risk and "+dataIssues.length+" have data or reference issues.":"No delayed or at-risk shipments are currently flagged.");
+   parts.push(next?"The next expected arrival is "+(next.reference||"a shipment")+" on "+parseDateValue(next.eta).toLocaleDateString(undefined,{day:"numeric",month:"short"})+".":"No upcoming in-transit arrival dates are available.");
+   if(missingEta.length||missingTracking.length)parts.push("Visibility gaps: "+missingEta.length+" missing ETA"+(missingEta.length===1?"":"s")+" and "+missingTracking.length+" missing tracking ID"+(missingTracking.length===1?"":"s")+".");
+   parts.push(recommendation);lead.textContent=parts.join(" ");
   }
  }
- if(missingNote){missingNote.hidden=!missingEta.length;missingNote.textContent=missingEta.length+" shipment"+(missingEta.length===1?" has":"s have")+" no supplied ETA and are excluded from the timeline."}
- const renderRow=(r,kind)=>{
-  const date=parseDateValue(kind==="delivered"?(r.actualDelivery||r.eta):kind==="upcoming"?(r.plannedDeparture||r.eta):r.eta);
-  const dateText=date?date.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):(kind==="delivered"?"Delivery date not supplied":kind==="upcoming"?"Departure date not supplied":"ETA not supplied");
-  const state=kind==="attention"?attentionInfo(r):null;
-  const status=kind==="attention"?state.title:(r.status||stageName(stageOf(r)));
-  const action=kind==="attention"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"' data-issue-key='"+esc(state.key)+"'>View issue ↗</button>":kind==="delivered"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>View record ↗</button>":kind==="upcoming"?"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>View plan ↗</button>":"<button type='button' class='overviewListAction' data-shipment-ref='"+esc(r.reference||"")+"' data-source-row='"+esc(r.sourceRow||"")+"'>Track ↗</button>";
-  return "<div class='overviewListRow "+(kind==="attention"?"overviewListIssue":"")+"'><strong class='overviewListRef'>"+esc(r.reference||"No reference")+"</strong><span class='overviewListRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"<small class='overviewListStatus'>"+esc(status)+"</small></span><span class='overviewListCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='overviewListDate'>"+esc(dateText)+"</span><span class='overviewListActions'>"+action+"</span></div>";
- };
- const transitList=byId("overviewInTransitList"),upList=byId("overviewUpcomingList"),delList=byId("overviewDeliveredList"),issueList=byId("overviewAttentionList");
- if(transitList)transitList.innerHTML=inTransit.length?inTransit.map(r=>renderRow(r,"active")).join():"<p class='overviewEmpty'>No shipments currently in transit.</p>";
- if(upList)upList.innerHTML=upcoming.length?upcoming.map(r=>renderRow(r,"upcoming")).join():"<p class='overviewEmpty'>No upcoming shipments.</p>";
- const completed=delivered.slice().sort((a,b)=>(parseDateValue(b.actualDelivery||b.eta)?.getTime()||0)-(parseDateValue(a.actualDelivery||a.eta)?.getTime()||0));
- if(delList)delList.innerHTML=completed.length?completed.map(r=>renderRow(r,"delivered")).join():"<p class='overviewEmpty'>No delivered shipments.</p>";
- if(issueList)issueList.innerHTML=attention.length?attention.map(r=>renderRow(r,"attention")).join():"<p class='overviewEmpty'>No shipment issues detected.</p>";
- const set=(id,value)=>{const el=byId(id);if(el)el.textContent=String(value)};
- set("overviewInTransitCount",inTransit.length);set("overviewUpcomingCount",upcoming.length);set("overviewDeliveredCountNew",completed.length);set("overviewAttentionCountNew",attention.length);
 }
+
 function render(){
  const data=currentTab==="original"?original:currentTab==="issues"?cleaned.filter(r=>r.issues&&r.issues.length):cleaned;
  const cols=currentTab==="original"?Object.keys(original[0]||{}):["reference","carrier","origin","destination","mode","eta","status","cost"];
