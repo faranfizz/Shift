@@ -782,7 +782,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
    recommendationRefs.innerHTML=renderAIReferenceLinks(aiReferences(next));
   }else{recommendation.hidden=true;recommendationText.textContent="";recommendationRefs.innerHTML=""}
  }
- if(!cleaned.length){if(lead)lead.textContent="Upload a shipment register to see what is moving, what is coming up and which shipments need action.";if(groupsEl)groupsEl.innerHTML="";return}
+ if(!cleaned.length){if(metrics)metrics.innerHTML="";if(recommendation)recommendation.hidden=true;if(lead)lead.textContent="Upload a shipment register to see what is moving, what is coming up and which shipments need action.";if(groupsEl)groupsEl.innerHTML="";return}
  if(intelligenceStatus==="loading"){
   if(lead)lead.textContent="Comparing shipment records with the supplied dispatch updates. SHIFT is checking causes, linked events, delivery commitments and the exact details still needed.";
   if(groupsEl)groupsEl.innerHTML="<p class='aiIssueEmpty'>Interpreting the register and dispatch evidence…</p>";
@@ -977,6 +977,7 @@ body.workspace-page .aiGroupAction{margin-top:10px;border:0;border-bottom:1px so
 body.workspace-page .aiGroupAction:hover{color:#263b25;border-color:#53694d}
 body.workspace-page .aiReadinessGroup .aiIssueGroupHead strong{color:#6b725f}
 @media(max-width:760px){body.workspace-page .aiSummarySignals{grid-template-columns:1fr 1fr}body.workspace-page .aiSummarySignals>div,body.workspace-page .aiSummarySignals>div+div{padding:11px 12px 11px 0;border-left:0}body.workspace-page .aiSummarySignals>div:nth-child(odd){padding-left:0}body.workspace-page .aiSummarySignals>div:nth-child(even){padding-left:12px;border-left:1px solid #edf0eb}}
+body.workspace-page #aiRecommendation[hidden]{display:none!important}
 </style></head><body>"+escaped+</body></html>");w.document.close();w.print()});
 byId("documentShipment").addEventListener("change",()=>{byId("documentPreview").value="";byId("documentMissing").textContent="Prepare a document to see available fields and missing information.";byId("downloadDocument").disabled=true;byId("printDocument").disabled=true});
 refreshPlanning();refreshDocumentShipments();
