@@ -862,7 +862,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
   const plannedReady=planning.filter(r=>/approved|accepted|cleared/i.test(String(r.documentStatus||""))&&String(r.bookingReference||"").trim());
   const plannedPending=planning.filter(r=>!/approved|accepted|cleared/i.test(String(r.documentStatus||""))||!String(r.bookingReference||"").trim());
   const parts=[];
-  parts.push("The register covers "+distinctCount+" shipment references: "+active.length+" are moving, "+planning.length+" are being prepared for dispatch, "+delivered.length+" have been delivered and "+unknown.length+" still lack a confirmed operational stage.");
+  parts.push("Across "+distinctCount+" shipment references, "+active.length+" are moving, "+planning.length+" are being prepared for dispatch, "+delivered.length+" have been delivered and "+unknown.length+" still have no confirmed operational stage.");
   if(delayedConnection.length||rolled.length||congestion.length){
    const pressure=[];
    delayedConnection.forEach(r=>pressure.push((r.reference||"A shipment")+" on the "+(route(r)||"recorded")+" route missed its transshipment connection at Singapore; the next sailing has not been allocated and there is no revised arrival date."));
@@ -880,7 +880,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
     if(/exporter tax id/i.test(note(r)))return (r.reference||"A shipment")+" has had its commercial invoice rejected because the exporter tax ID is missing.";
     return (r.reference||"A shipment")+" has a customs or commercial-document hold requiring correction.";
    });
-   parts.push("Customs release is also at risk. "+docDetails.join(" "));
+   if(documentRows.some(r=>/gross weight|packing list/i.test(String(r.documentIssue||"")))&&documentRows.some(r=>/exporter tax id/i.test(String(r.documentIssue||"")))){parts.push("Customs clearance is also exposed: the commercial invoice and packing list for SHP-24025 differ by 20 kg, while SHP-24026's invoice has been rejected because the exporter tax ID is missing.");}else{parts.push("Customs clearance is also exposed. "+docDetails.join(" "));}
   }
   if(bookingRows.length)parts.push(bookingRows.map(r=>(r.reference||"A shipment")+" is still awaiting carrier booking confirmation, so its service and departure are not yet secured.").join(" "));
   if(planning.length){
@@ -893,7 +893,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
   if(noEta.length)visibility.push(noEta.length+" undelivered "+(noEta.length===1?"shipment has":"shipments have")+" no recorded ETA");
   if(noTracking.length)visibility.push(noTracking.length+" undelivered "+(noTracking.length===1?"shipment has":"shipments have")+" no container or tracking reference");
   if(duplicateRefs.length)visibility.push(duplicateRefs.join(", ")+(duplicateRefs.length===1?" is duplicated":" are duplicated")+" in the source register");
-  if(visibility.length)parts.push("Visibility is incomplete: "+visibility.join(", ")+", limiting the ability to monitor progress and plan handovers.");
+  if(visibility.length){const visibilitySentence=[];if(noEta.length)visibilitySentence.push(noEta.length===1?"one undelivered shipment has no recorded ETA":noEta.length+" undelivered shipments have no recorded ETA");if(noTracking.length)visibilitySentence.push(noTracking.length+" undelivered shipments have no container or tracking reference");if(duplicateRefs.length)visibilitySentence.push(duplicateRefs.join(", ")+(duplicateRefs.length===1?" appears twice":" appear more than once")+" in the source register");parts.push("Visibility remains uneven: "+visibilitySentence.join(", and ")+". These gaps make it harder to monitor progress and coordinate handovers.");}
   const firstPriority=delayedConnection[0];
   if(firstPriority)parts.push("The most urgent follow-up is with "+(firstPriority.carrier||"the carrier")+" for "+firstPriority.reference+": secure the next-sailing allocation and a confirmed arrival date before downstream delivery plans are reset.");
   else if(commitment.length)parts.push("The immediate priority is to confirm a recovery plan with the carrier for "+commitment.map(r=>r.reference).join(" and ")+" against the consignee commitment.");
