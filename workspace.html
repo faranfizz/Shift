@@ -873,7 +873,7 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
   if(duplicateRefs.length)paragraph+=" "+duplicateRefs.join(", ")+(duplicateRefs.length===1?" appears":" appear")+" more than once in the register.";
   if(facts.length)paragraph+=" "+facts.join(" ");
   const etaUncertain=active.filter(r=>!parseDateValue(r.eta)||commitment.includes(r)||/delay|late|missed connection|rolled to the next sailing|terminal congestion/i.test([r.status,r.dispatchEmailNote].join(" ")));
-  if(etaUncertain.length)paragraph+=" "+countLabel(etaUncertain.length,"in-transit ETA needs","in-transit ETAs need")+" carrier confirmation before it can be treated as reliable.";
+  if(etaUncertain.length)paragraph+=" Carrier confirmation is still outstanding for "+countLabel(etaUncertain.length,"in-transit arrival","in-transit arrivals")+", so their recorded ETAs should be treated as provisional.";
   briefing.textContent=paragraph;
  }
  const arrivalRows=cleaned.filter(r=>stageOf(r)!=="delivered");
@@ -884,14 +884,14 @@ function renderNewOverview(planning,active,delivered,unknown,attention){
  const classify=r=>{
   const evidence=[r.status||"",r.dispatchEmailNote||"",r.documentIssue||"",...shipmentSignals(r).map(x=>(x.title||"")+" "+(x.why||""))].join(" ").toLowerCase();
   if(/delay|late|missed connection|rolled to the next sailing|missed sailing|missed delivery/.test(evidence))return "delayed";
-  if(shipmentSignals(r).length>0||/terminal congestion|delivery commitment at risk|pending confirmation|connection.*pending/.test(evidence))return "atRisk";
+  if(shipmentSignals(r).length>0||(parseDateValue(r.promisedDeliveryDate)&&parseDateValue(r.eta)&&parseDateValue(r.eta)>parseDateValue(r.promisedDeliveryDate))||/terminal congestion|delivery commitment at risk|pending confirmation|connection.*pending/.test(evidence))return "atRisk";
   return "onTrack";
  };
  const statusLabel=state=>state==="delayed"?"Delayed":state==="atRisk"?"At risk":"On track";
  const chart=document.getElementById("approvedTimeline");
  if(chart){
   const groups=[...grouped.entries()];
-  if(!groups.length)chart.innerHTML="<p class='arrivalEmpty'>No in-transit shipments have a recorded expected arrival date.</p>";
+  if(!groups.length)chart.innerHTML="<p class='arrivalEmpty'>No undelivered shipments have a recorded expected arrival date.</p>";
   else chart.innerHTML=groups.map(([key,rows])=>{
    const d=new Date(key+"T12:00:00"),weekday=d.toLocaleDateString(undefined,{weekday:"short"}).toUpperCase(),day=String(d.getDate()).padStart(2,"0"),month=d.toLocaleDateString(undefined,{month:"short",year:"numeric"});
    const items=rows.map(r=>{
