@@ -585,6 +585,13 @@ function stageOf(r){
 }
 function stageName(stage){return stage==="planning"?"Planning":stage==="active"?"In transit":stage==="delivered"?"Delivered":"Needs classification"}
 function isAttention(r){return !!(r.duplicate||(r.issues&&r.issues.length)||/delay|at risk|late|breach/i.test(String(r.status||"")))}
+function isHandled(r){return !!(r._handled&&r._handled.signature===String(r.status||"")+"|"+String(r.eta||""))}
+function needsAttentionNow(r){
+ if(!isAttention(r)&&stageOf(r)!=="unknown")return false;
+ const onlyDelay=/delay|at risk|late|breach/i.test(String(r.status||""))&&!r.duplicate&&!(r.issues&&r.issues.length)&&stageOf(r)!=="unknown";
+ if(onlyDelay&&isHandled(r))return false;
+ return true;
+}
 function safeDate(v){return String(v||"Not supplied")}
 function rowButton(r,kind){const stage=stageOf(r),state=stage==="active"?"active":stage==="delivered"?"delivered":stage==="unknown"?"unknown":"",date=kind==="planning"?r.plannedDeparture:r.eta;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-kind='"+kind+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc(r.origin||"Origin unknown")+" → "+esc(r.destination||"Destination unknown")+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(date||"Date not supplied")+"</span><span class='shipState "+state+"'>"+esc(stageName(stage))+"</span></button>"}
 function findingButton(r,title,why){return "<button class='finding' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"'><strong>"+esc(title)+" · "+esc(r.reference||"Unreferenced record")+"</strong><em>Open</em><small>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</small><span class='findingWhy'>"+esc(why)+"</span></button>"}
@@ -651,7 +658,7 @@ function calmSummary(planning,active,delivered,unknown,attention){
  }
  const dated=cleaned.filter(r=>stageOf(r)!=="delivered"&&parseDateValue(r.eta)).map(r=>({r,d:parseDateValue(r.eta)})).sort((a,b)=>a.d-b.d);
  const today=new Date();today.setHours(0,0,0,0);
- const overdue=dated.filter(x=>x.d<today);
+ const overdue=dated.filter(x=>x.d<today&&needsAttentionNow(x.r));
  const next=dated.find(x=>x.d>=today);
  let urgent=null;
  if(overdue.length){
@@ -702,7 +709,7 @@ function arrivalWeeks(dated,today){
  for(let i=0;i<count;i++)weeks.push({start:start+i*week,total:0,risk:0,refs:[]});
  dated.forEach(x=>{
   const i=Math.floor((x.d.getTime()-start)/week);
-  if(weeks[i]){weeks[i].total++;if(isAttention(x.r)||x.d<today)weeks[i].risk++;weeks[i].refs.push(x.r.reference||"Shipment");}
+  if(weeks[i]){weeks[i].total++;if(needsAttentionNow(x.r)||(x.d<today&&!isHandled(x.r)))weeks[i].risk++;weeks[i].refs.push(x.r.reference||"Shipment");}
  });
  return weeks;
 }
@@ -755,10 +762,10 @@ function render(){
  document.getElementById("tbody").innerHTML=data.map(r=>{if(currentTab==="issues")return "<tr><td>"+esc(r.reference||"Not supplied")+"</td><td>"+esc(r.carrier||"Not supplied")+"</td><td>"+esc((r.origin||"?")+" to "+(r.destination||"?"))+"</td><td>"+status(r.status)+"</td><td class='issue'>"+esc((r.issues||[]).join(", "))+"</td></tr>";if(currentTab==="original")return "<tr>"+cols.map(k=>"<td>"+esc(r[k])+"</td>").join("")+"</tr>";return "<tr><td>"+esc(r.reference||"Not supplied")+"</td><td>"+esc(r.carrier||"Not supplied")+"</td><td>"+esc(r.origin||"Not supplied")+"</td><td>"+esc(r.destination||"Not supplied")+"</td><td>"+esc(r.mode||"Not supplied")+"</td><td>"+esc(r.eta||"Not supplied")+"</td><td>"+status(r.status)+(r.duplicate?" <span class='issue'>Duplicate</span>":"")+"</td><td>"+esc(r.cost||"Not supplied")+"</td></tr>"}).join("");
  const byDate=(a,b)=>{const da=parseDateValue(a.eta||a.plannedDeparture),db=parseDateValue(b.eta||b.plannedDeparture);return (da?da.getTime():Infinity)-(db?db.getTime():Infinity)};
  const planning=cleaned.filter(r=>stageOf(r)==="planning").sort(byDate),active=cleaned.filter(r=>stageOf(r)==="active").sort(byDate),delivered=cleaned.filter(r=>stageOf(r)==="delivered").sort((a,b)=>byDate(b,a)),unknown=cleaned.filter(r=>stageOf(r)==="unknown");
- const attention=cleaned.filter(r=>isAttention(r)||stageOf(r)==="unknown");
+ const attention=cleaned.filter(needsAttentionNow);
  document.getElementById("total").textContent=cleaned.length;
- document.getElementById("clean").textContent=cleaned.filter(r=>!isAttention(r)).length;
- document.getElementById("flags").textContent=cleaned.filter(isAttention).length;
+ document.getElementById("clean").textContent=cleaned.filter(r=>!needsAttentionNow(r)).length;
+ document.getElementById("flags").textContent=cleaned.filter(needsAttentionNow).length;
  document.getElementById("modes").textContent=new Set(cleaned.map(r=>r.mode).filter(Boolean)).size;
  document.getElementById("rowCount").textContent=cleaned.length+" records";
  document.getElementById("tableNote").textContent=currentTab==="issues"?"Records with detected data-quality or status exceptions.":currentTab==="original"?"Original values from the uploaded spreadsheet.":"Standardised fields. Original uploaded values remain available.";
@@ -848,6 +855,8 @@ function setupIntelligence(){
  $("intelSearchButton").onclick=()=>searchIntel();
  query.onkeydown=e=>{if(e.key==="Enter")searchIntel()};
  topics.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{topics.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===btn));if(btn.dataset.topic==="weather")searchWeather();else searchIntel(btn.dataset.topic)});
+ const intelParam=new URLSearchParams(location.search).get("intel");
+ if(intelParam&&!query.dataset.intelDone){query.dataset.intelDone="1";query.value=intelParam;searchIntel();}
 }
 restore();
 persist();
