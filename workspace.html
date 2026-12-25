@@ -471,7 +471,7 @@ body.workspace-page .workspace{display:block!important;min-height:100vh;padding:
 </style>
 
 <style>
-/* Calm workspace — greeting, summary, arrival horizon. No cards, no boxes. */
+/* Calm workspace — greeting, summary, arrivals by week. No cards, no boxes. */
 body.workspace-page{background:#f7f5f0;color:#111}
 body.workspace-page .workspace{background:#f7f5f0}
 body.workspace-page .workspaceSidebar{background:#f7f5f0;border-right:1px solid #e4e0d6}
@@ -485,22 +485,19 @@ body.workspace-page .greeting{font:800 clamp(38px,5vw,56px)/1.05 Arial,sans-seri
 .calmBtn{background:#111;color:#fff;border:1px solid #111;padding:12px 20px;font:600 13px Arial,sans-serif;cursor:pointer;border-radius:999px}
 .calmBtn.quietBtn{background:transparent;color:#111}
 .calmBtn:hover{opacity:.85}
-.horizonWrap{margin:54px 0 10px}
-.horizonWrap[hidden]{display:none}
-.horizon{position:relative;height:64px;border-bottom:1px solid #111}
-.horizonDot{position:absolute;width:13px;height:13px;border-radius:50%;background:#111;border:2px solid #f7f5f0;transform:translateX(-50%);cursor:pointer;padding:0;transition:transform .18s ease}
-.horizonDot:hover,.horizonDot:focus-visible{transform:translateX(-50%) scale(1.35)}
-.horizonDot.risk{background:#b3541e}
-.horizonLabels{position:relative;height:22px;margin-top:8px}
-.horizonLabels span{position:absolute;transform:translateX(-50%);font:11px Arial,sans-serif;color:#7a766c;white-space:nowrap}
-.horizonLabels span:first-child{transform:none}
-.horizonLabels span:last-child{transform:translateX(-100%)}
-.horizonNote{font:12px/1.6 Arial,sans-serif;color:#7a766c;margin:6px 0 0}
-.flowLine{margin-top:30px}
-.flowTrack{display:flex;height:2px;background:#e4e0d6;overflow:hidden}
-.flowTrack span{height:100%;transition:width .5s ease}
-.flowPlan{background:#c9c2b2}.flowActive{background:#111}.flowDone{background:#8a9a7b}
-.flowText{font:12px Arial,sans-serif;color:#55524a;margin:10px 0 0}
+.arrivalsWrap{margin:54px 0 10px}
+.arrivalsWrap[hidden]{display:none}
+.arrivalsTitle{font:700 16px Arial,sans-serif;color:#111;margin:0 0 26px;letter-spacing:-.01em}
+.arrivalBars{display:flex;align-items:flex-end;gap:clamp(18px,4vw,44px);border-bottom:1px solid #111;padding:0 4px}
+.arrivalWeek{flex:1;max-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.arrivalCount{font:600 14px Arial,sans-serif;color:#111;margin-bottom:8px}
+.arrivalCount.zero{color:#b7b1a4;font-weight:400}
+.arrivalBar{width:100%;max-width:52px;display:flex;flex-direction:column;justify-content:flex-end}
+.arrivalBar .barRisk{background:#b3541e;width:100%}
+.arrivalBar .barOk{background:#111;width:100%}
+.arrivalLabels{display:flex;gap:clamp(18px,4vw,44px);padding:0 4px;margin-top:10px}
+.arrivalLabels span{flex:1;max-width:76px;text-align:center;font:11px Arial,sans-serif;color:#7a766c;white-space:nowrap}
+.arrivalsNote{font:12px/1.6 Arial,sans-serif;color:#7a766c;margin:14px 0 0}
 .calmSection{margin-top:52px}
 .calmSection h3{font:700 16px Arial,sans-serif;color:#111;margin:0 0 8px;letter-spacing:-.01em}
 .calmHead{display:flex;justify-content:space-between;align-items:baseline}
@@ -516,7 +513,7 @@ body.workspace-page .greeting{font:800 clamp(38px,5vw,56px)/1.05 Arial,sans-seri
 body.workspace-page .workspaceView{animation:calmIn .35s ease}
 @keyframes calmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.calmRow{grid-template-columns:74px 1fr}.calmRef{display:none}.attentionRow{gap:14px}}
-@media(prefers-reduced-motion:reduce){body.workspace-page .workspaceView{animation:none}.horizonDot,.flowTrack span{transition:none}}
+@media(prefers-reduced-motion:reduce){body.workspace-page .workspaceView{animation:none}}
 </style>
 </head><body class="workspace-page">
 <section class="workspace" id="workspace">
@@ -537,8 +534,8 @@ body.workspace-page .workspaceView{animation:calmIn .35s ease}
 <div class="calmTop"><div class="greeting" id="greeting">Good afternoon</div><p class="calmDate" id="calmDate"></p>
 <p class="calmSummary" id="overviewStatement">Upload your shipment spreadsheet, or try the sample data. SHIFT will put what is planned, moving and needing attention on this page.</p>
 <div class="calmActions" id="drop"><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden></div></div>
-<section class="horizonWrap" id="horizonWrap" aria-label="Arrival horizon"><div class="horizon" id="arrivalHorizon"></div><div class="horizonLabels" id="horizonLabels"></div><p class="horizonNote" id="horizonNote"></p><div class="flowLine" id="flowLine"></div></section>
-<section class="calmSection"><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div><p class="quietNote">Shipment details and status are shown as supplied. Live carrier events and verified route positions are not connected.</p></section>
+<section class="arrivalsWrap" id="arrivalsWrap" aria-label="Arrivals by week"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
+<section class="calmSection"><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div><p class="quietNote">Shipment details and status come from your file. Live carrier events and verified route positions are not connected.</p></section>
 <section class="calmSection"><div class="calmHead"><h3>Upcoming</h3><button type="button" class="inlineLink" data-open-view="planning">Planning</button></div><div id="overviewPlanning"><p class="quiet">No upcoming shipments yet.</p></div></section>
 <section class="calmSection"><div class="calmHead"><h3>In transit</h3><button type="button" class="inlineLink" data-open-view="tracking">Tracking</button></div><div id="overviewTracking"><p class="quiet">No shipments in transit yet.</p></div></section>
 <section class="calmSection"><div class="calmHead"><h3>Delivered</h3><button type="button" class="inlineLink" data-open-view="data">All shipments</button></div><div id="overviewDelivered"><p class="quiet">No delivered shipments yet.</p></div></section>
@@ -588,10 +585,10 @@ function attentionReason(r){
  const labels={reference:"a reference",origin:"an origin",destination:"a destination",carrier:"a carrier",eta:"an ETA",status:"a status"};
  (r.issues||[]).forEach(i=>{const m=/^Missing (.+)$/.exec(i);if(m&&labels[m[1].toLowerCase()])missing.push(labels[m[1].toLowerCase()])});
  const parts=[];
- if(missing.length)parts.push("is missing "+missing.join(missing.length>1?" and ":", ").replace(/, ([^,]*)$/," and $1"));
+ if(missing.length)parts.push("is missing "+joinList(missing));
  if(r.duplicate)parts.push("uses the same reference as another shipment");
- if(/delay|late|breach/i.test(String(r.status||"")))parts.push("is shown as delayed");
- else if(/at risk/i.test(String(r.status||"")))parts.push("is shown as at risk");
+ if(/delay|late|breach/i.test(String(r.status||"")))parts.push("is delayed");
+ else if(/at risk/i.test(String(r.status||"")))parts.push("is at risk");
  if(stageOf(r)==="unknown"&&!parts.length)parts.push("needs a status so SHIFT can place it");
  return parts.join(", and ")||"needs a closer look";
 }
@@ -600,56 +597,104 @@ function firstFixField(r){
  for(const i of (r.issues||[]))if(map[i])return map[i];
  return "";
 }
+function joinList(items){
+ if(items.length<=1)return items.join("");
+ if(items.length===2)return items[0]+" and "+items[1];
+ return items.slice(0,-1).join(", ")+", and "+items[items.length-1];
+}
+function numberWord(n){
+ const words=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
+ return words[n]||String(n);
+}
+function attentionExample(r){
+ return (r.reference||"one shipment")+", which "+attentionReason(r);
+}
 function calmSummary(planning,active,delivered,unknown,attention){
  if(!cleaned.length)return "Upload your shipment spreadsheet, or try the sample data. SHIFT will put what is planned, moving and needing attention on this page.";
- const bits=[];
- if(active.length)bits.push(active.length+" in transit");
- if(planning.length)bits.push(planning.length+" upcoming");
- if(delivered.length)bits.push(delivered.length+" delivered");
- if(unknown.length)bits.push(unknown.length+" still to classify");
- let s="You have "+plural(cleaned.length,"shipment")+" here"+(bits.length?": "+bits.join(", "):"")+".";
+ const total=cleaned.length;
+ let s="We have "+total+" shipment"+(total===1?"":"s")+" in total.";
+ if(delivered.length===total){
+  s+=" All "+total+" "+(total===1?"has":"have")+" already been delivered.";
+ }else{
+  const bits=[];
+  if(active.length)bits.push(active.length+" "+(active.length===1?"is":"are")+" still in transit");
+  if(planning.length)bits.push(planning.length+" "+(planning.length===1?"is":"are")+" upcoming");
+  if(delivered.length)bits.push(delivered.length+" "+(delivered.length===1?"has":"have")+" already been delivered");
+  if(unknown.length)bits.push(unknown.length+" still "+(unknown.length===1?"needs":"need")+" a status");
+  if(bits.length)s+=" "+joinList(bits)+".";
+ }
  const dated=cleaned.filter(r=>stageOf(r)!=="delivered"&&parseDateValue(r.eta)).map(r=>({r,d:parseDateValue(r.eta)})).sort((a,b)=>a.d-b.d);
  const today=new Date();today.setHours(0,0,0,0);
  const overdue=dated.filter(x=>x.d<today);
  const next=dated.find(x=>x.d>=today);
- if(overdue.length){const x=overdue[0];s+=" "+(x.r.reference||"One shipment")+" was due"+(x.r.destination?" in "+x.r.destination:"")+" on "+fmtDay(x.d)+" and is still shown as "+String(x.r.status||"not delivered").toLowerCase()+"."}
- else if(next){s+=" The next arrival is "+(next.r.reference||"a shipment")+(next.r.destination?" in "+next.r.destination:"")+" on "+fmtDay(next.d)+"."}
- if(attention.length){const names=attention.slice(0,2).map(r=>(r.reference||"One shipment")+" "+attentionReason(r)).join("; ");s+=" "+plural(attention.length,"shipment")+" need"+(attention.length===1?"s":"")+" your attention: "+names+(attention.length>2?"; and "+(attention.length-2)+" more below":"")+"."}
- else s+=" Nothing needs your attention right now.";
+ let urgent=null;
+ if(overdue.length){
+  const x=overdue[0];urgent=x.r;
+  const st=String(x.r.status||"");
+  const state=/delay|late|breach/i.test(st)?"is delayed":/at risk/i.test(st)?"is at risk":"has not arrived yet";
+  s+=" "+(x.r.reference||"One shipment")+" needs your immediate attention — it was due"+(x.r.destination?" in "+x.r.destination:"")+" on "+fmtDay(x.d)+" and "+state+".";
+ }else if(next){
+  s+=" The next arrival is "+(next.r.reference||"a shipment")+(next.r.destination?" in "+next.r.destination:"")+" on "+fmtDay(next.d)+".";
+ }
+ const rest=attention.filter(r=>r!==urgent);
+ if(rest.length){
+  const examples=rest.slice(0,2).map(attentionExample);
+  if(urgent){
+   s+=" "+numberWord(rest.length)+" more shipment"+(rest.length===1?"":"s")+" also need"+(rest.length===1?"s":"")+" attention, including "+examples.join(", and ")+".";
+  }else if(rest.length===1){
+   s+=" One shipment needs your attention, "+examples[0]+".";
+  }else{
+   s+=" "+rest.length+" shipments need your attention, including "+examples.join(", and ")+".";
+  }
+ }else if(!urgent){
+  s+=" Nothing needs your attention right now.";
+ }
  return s;
 }
-function horizonWindow(dates,today){
- const day=86400000;
- const min=Math.min(...dates),max=Math.max(...dates);
- let start=Math.min(today.getTime(),min);
- let end=Math.max(start+30*day,max);
- if(end-start<7*day)end=start+7*day;
- return {start,end};
+function weekStartOf(d){
+ const x=new Date(d);x.setHours(0,0,0,0);
+ const shift=(x.getDay()+6)%7;
+ x.setDate(x.getDate()-shift);
+ return x;
 }
-function renderHorizon(planning,active,delivered){
- const wrap=document.getElementById("horizonWrap"),box=document.getElementById("arrivalHorizon"),labels=document.getElementById("horizonLabels"),note=document.getElementById("horizonNote"),flow=document.getElementById("flowLine");
+function arrivalWeeks(dated,today){
+ const day=86400000,week=7*day;
+ const earliest=Math.min(today.getTime(),...dated.map(x=>x.d.getTime()));
+ const latest=Math.max(...dated.map(x=>x.d.getTime()));
+ const start=weekStartOf(new Date(earliest)).getTime();
+ let count=Math.max(4,Math.floor((latest-start)/week)+1);
+ const weeks=[];
+ for(let i=0;i<count;i++)weeks.push({start:start+i*week,total:0,risk:0,refs:[]});
+ dated.forEach(x=>{
+  const i=Math.floor((x.d.getTime()-start)/week);
+  if(weeks[i]){weeks[i].total++;if(isAttention(x.r)||x.d<today)weeks[i].risk++;weeks[i].refs.push(x.r.reference||"Shipment");}
+ });
+ return weeks;
+}
+function renderArrivals(planning,active,delivered){
+ const wrap=document.getElementById("arrivalsWrap"),bars=document.getElementById("arrivalBars"),labels=document.getElementById("arrivalLabels"),note=document.getElementById("arrivalsNote");
  if(!cleaned.length){wrap.hidden=true;return}
  wrap.hidden=false;
- const total=cleaned.length||1;
- const seg=(n,cls)=>"<span class='"+cls+"' style='width:"+(n/total*100)+"%'></span>";
- flow.innerHTML="<div class='flowTrack'>"+seg(planning.length,"flowPlan")+seg(active.length,"flowActive")+seg(delivered.length,"flowDone")+"</div><p class='flowText'>"+planning.length+" upcoming &nbsp;·&nbsp; "+active.length+" in transit &nbsp;·&nbsp; "+delivered.length+" delivered</p>";
  const dated=cleaned.filter(r=>stageOf(r)!=="delivered"&&parseDateValue(r.eta)).map(r=>({r,d:parseDateValue(r.eta)})).sort((a,b)=>a.d-b.d);
  const noEta=cleaned.filter(r=>stageOf(r)!=="delivered"&&!parseDateValue(r.eta)).length;
- if(!dated.length){box.innerHTML="";labels.innerHTML="";note.textContent="No arrival dates were supplied, so there is nothing to place on the horizon yet.";return}
+ if(!dated.length){
+  bars.innerHTML="";labels.innerHTML="";
+  note.textContent=delivered.length===cleaned.length?"Everything has already been delivered, so there are no arrivals left to plan for.":"No arrival dates were supplied, so there is nothing to show here yet.";
+  return;
+ }
  const today=new Date();today.setHours(0,0,0,0);
- const win=horizonWindow(dated.map(x=>x.d.getTime()),today);
- const span=win.end-win.start;
- let lastPct=-10,lane=0;
- box.innerHTML=dated.map(x=>{
-   const pct=((x.d.getTime()-win.start)/span*100);
-   lane=(pct-lastPct<3)?(lane+1)%3:0;lastPct=pct;
-   const risk=isAttention(x.r)||x.d<today;
-   const label=(x.r.reference||"Shipment")+" · "+(x.r.origin||"?")+" → "+(x.r.destination||"?")+" · "+fmtDay(x.d);
-   return "<button type='button' class='horizonDot"+(risk?" risk":"")+"' style='left:"+pct+"%;bottom:"+(10+lane*16)+"px' data-shipment-ref='"+esc(x.r.reference)+"' data-source-row='"+esc(x.r.sourceRow||"")+"' title='"+esc(label)+"' aria-label='"+esc(label)+"'></button>";
+ const weeks=arrivalWeeks(dated,today);
+ const max=Math.max(...weeks.map(w=>w.total),1);
+ const maxH=140;
+ bars.innerHTML=weeks.map(w=>{
+  const h=w.total?Math.max(10,Math.round(w.total/max*maxH)):0;
+  const riskH=w.total?Math.round(h*w.risk/w.total):0;
+  const okH=h-riskH;
+  const title="Week of "+fmtDay(new Date(w.start))+", "+w.total+" arrival"+(w.total===1?"":"s")+(w.risk?", "+w.risk+" needing attention":"")+(w.refs.length?": "+w.refs.join(", "):"");
+  return "<div class='arrivalWeek' title='"+esc(title)+"'><div class='arrivalCount"+(w.total?"":" zero")+"'>"+w.total+"</div><div class='arrivalBar' style='height:"+h+"px'>"+(riskH?"<div class='barRisk' style='height:"+riskH+"px'></div>":"")+(okH?"<div class='barOk' style='height:"+okH+"px'></div>":"")+"</div></div>";
  }).join("");
- const marks=span<=35*86400000?[0,7,14,21,30].map(n=>win.start+n*86400000).filter(v=>v<=win.end):[win.start,win.start+span/2,win.end];
- labels.innerHTML=marks.map(v=>"<span style='left:"+((v-win.start)/span*100)+"%'>"+fmtDay(new Date(v))+"</span>").join("");
- note.textContent="Each dot is a shipment's supplied arrival date. Tap one to open it."+(noEta?" "+plural(noEta,"shipment")+" without an arrival date "+(noEta===1?"is":"are")+" not shown here.":"");
+ labels.innerHTML=weeks.map(w=>"<span>"+fmtDay(new Date(w.start))+"</span>").join("");
+ note.textContent="Arrivals by week, based on the arrival dates in your file. Orange needs attention."+(noEta?" "+noEta+" shipment"+(noEta===1?"":"s")+" "+(noEta===1?"has":"have")+" no arrival date, so "+(noEta===1?"it is":"they are")+" not in this chart.":"");
 }
 function calmRow(r){
  const stage=stageOf(r);
@@ -676,7 +721,7 @@ function render(){
  document.getElementById("calmDate").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
  document.getElementById("overviewStatement").textContent=calmSummary(planning,active,delivered,unknown,attention);
  document.getElementById("drop").hidden=cleaned.length>0;
- renderHorizon(planning,active,delivered);
+ renderArrivals(planning,active,delivered);
  document.getElementById("attentionList").innerHTML=attention.length?attention.slice(0,8).map(r=>"<div class='attentionRow'><p><strong>"+esc(r.reference||"One shipment")+"</strong> "+esc(attentionReason(r))+".</p><button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-fix-field='"+esc(firstFixField(r))+"'>Fix</button></div>").join("")+(attention.length>8?"<p class='quiet'>And "+(attention.length-8)+" more in Source data.</p>":""):"<p class='quiet'>Nothing needs your attention right now.</p>";
  document.getElementById("overviewPlanning").innerHTML=planning.length?planning.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No upcoming shipments yet.</p>";
  document.getElementById("overviewTracking").innerHTML=active.length?active.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No shipments in transit yet.</p>";
