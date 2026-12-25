@@ -225,7 +225,7 @@ body.workspace-page .moduleIntro{display:flex;justify-content:space-between;alig
 body.workspace-page .toast{background:#263629;color:#fff;border-radius:3px;font:12px Arial,sans-serif}
 @media(max-width:760px){body.workspace-page .wrap{width:calc(100% - 36px)}body.workspace-page .workspaceHead{align-items:flex-start;flex-direction:column;gap:15px}body.workspace-page .workspaceNav{gap:22px}.morningSummary h3{font-size:28px}.visualLegend{gap:17px 25px}body.workspace-page .overviewColumns{grid-template-columns:1fr;gap:13px}.moduleIntro{flex-direction:column;gap:22px}}
 
-/* SHIFT workspace — approved operational layout */
+/* SHIFT workspace: approved operational layout */
 body.workspace-page{background:#f5f6f3;color:#252b25;color-scheme:light}body.workspace-page header{display:none}
 body.workspace-page .workspace{display:block!important;background:#f5f6f3;padding:0;min-height:100vh}
 body.workspace-page .workspaceShell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
@@ -364,7 +364,7 @@ body.workspace-page .shipmentDetail{border:0;border-left:1px solid var(--shift-r
  body.workspace-page .updatesPanel{padding-top:20px}
 }
 
-/* SHIFT operations — plain, typographic, centred on shipment work */
+/* SHIFT operations: plain, typographic, centred on shipment work */
 body.workspace-page{background:#f8f8f5;color:#20251f;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 body.workspace-page .workspaceHead{display:none}
 body.workspace-page .workspaceMain{padding:46px clamp(24px,4vw,68px) 84px}
@@ -471,7 +471,7 @@ body.workspace-page .workspace{display:block!important;min-height:100vh;padding:
 </style>
 
 <style>
-/* Calm workspace — greeting, summary, arrivals by week. No cards, no boxes. */
+/* Calm workspace: greeting, summary, arrivals by week. No cards, no boxes. */
 body.workspace-page{background:#f7f5f0;color:#111}
 body.workspace-page .workspace{background:#f7f5f0}
 body.workspace-page .workspaceSidebar{background:#f7f5f0;border-right:1px solid #e4e0d6}
@@ -487,7 +487,12 @@ body.workspace-page .greeting{font:800 clamp(38px,5vw,56px)/1.05 Arial,sans-seri
 .calmBtn:hover{opacity:.85}
 .arrivalsWrap{margin:54px 0 10px}
 .arrivalsWrap[hidden]{display:none}
-.arrivalsTitle{font:700 16px Arial,sans-serif;color:#111;margin:0 0 26px;letter-spacing:-.01em}
+.arrivalsHead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:0 0 26px}
+.arrivalsTitle{font:700 16px Arial,sans-serif;color:#111;margin:0;letter-spacing:-.01em}
+.arrivalsLegend{display:flex;gap:16px;font:12px Arial,sans-serif;color:#7a766c;white-space:nowrap}
+.legendDot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.legendDot.ok{background:#111}
+.legendDot.risk{background:#b3541e}
 .arrivalBars{display:flex;align-items:flex-end;gap:clamp(18px,4vw,44px);border-bottom:1px solid #111;padding:0 4px}
 .arrivalWeek{flex:1;max-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .arrivalCount{font:600 14px Arial,sans-serif;color:#111;margin-bottom:8px}
@@ -501,10 +506,13 @@ body.workspace-page .greeting{font:800 clamp(38px,5vw,56px)/1.05 Arial,sans-seri
 .calmSection{margin-top:52px}
 .calmSection h3{font:700 16px Arial,sans-serif;color:#111;margin:0 0 8px;letter-spacing:-.01em}
 .calmHead{display:flex;justify-content:space-between;align-items:baseline}
-.attentionRow{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid #e4e0d6}
+.attentionRow{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid #e4e0d6;transition:background-color .15s ease,padding-left .15s ease}
+.attentionRow:hover{background:#efece3;padding-left:12px}
 .attentionRow p{font:15px/1.6 Arial,sans-serif;color:#222;margin:0}
-.fixLink{background:none;border:0;border-bottom:1px solid #b3541e;color:#b3541e;font:600 13px Arial,sans-serif;cursor:pointer;padding:2px 0;flex:none}
-.calmRow{display:grid;grid-template-columns:92px 1fr auto;gap:18px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e4e0d6;padding:15px 0;cursor:pointer;font-family:Arial,sans-serif;align-items:baseline}
+.fixLink{background:none;border:0;border-bottom:1px solid #c1271b;color:#c1271b;font:600 13px Arial,sans-serif;cursor:pointer;padding:2px 0;flex:none;transition:opacity .15s ease}
+.fixLink:hover{opacity:.7}
+.calmRow{display:grid;grid-template-columns:92px 1fr auto;gap:18px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e4e0d6;padding:15px 0;cursor:pointer;font-family:Arial,sans-serif;align-items:baseline;transition:background-color .15s ease,padding-left .15s ease}
+.calmRow:hover{background:#efece3;padding-left:12px}
 .calmRow:hover .calmRoute{text-decoration:underline}
 .calmWhen{font-size:13px;color:#7a766c}
 .calmRoute{font-size:15px;color:#111}
@@ -513,7 +521,7 @@ body.workspace-page .greeting{font:800 clamp(38px,5vw,56px)/1.05 Arial,sans-seri
 body.workspace-page .workspaceView{animation:calmIn .35s ease}
 @keyframes calmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.calmRow{grid-template-columns:74px 1fr}.calmRef{display:none}.attentionRow{gap:14px}}
-@media(prefers-reduced-motion:reduce){body.workspace-page .workspaceView{animation:none}}
+@media(prefers-reduced-motion:reduce){body.workspace-page .workspaceView{animation:none}.attentionRow,.calmRow,.fixLink{transition:none}}
 </style>
 </head><body class="workspace-page">
 <section class="workspace" id="workspace">
@@ -534,7 +542,7 @@ body.workspace-page .workspaceView{animation:calmIn .35s ease}
 <div class="calmTop"><div class="greeting" id="greeting">Good afternoon</div><p class="calmDate" id="calmDate"></p>
 <p class="calmSummary" id="overviewStatement">Upload your shipment spreadsheet, or try the sample data. SHIFT will put what is planned, moving and needing attention on this page.</p>
 <div class="calmActions" id="drop"><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden></div></div>
-<section class="arrivalsWrap" id="arrivalsWrap" aria-label="Arrivals by week"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
+<section class="arrivalsWrap" id="arrivalsWrap" aria-label="Arrivals by week"><div class="arrivalsHead"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalsLegend"><span><span class="legendDot ok"></span>On track</span><span><span class="legendDot risk"></span>Needs attention</span></div></div><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
 <section class="calmSection"><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div><p class="quietNote">Shipment details and status come from your file. Live carrier events and verified route positions are not connected.</p></section>
 <section class="calmSection"><div class="calmHead"><h3>Upcoming</h3><button type="button" class="inlineLink" data-open-view="planning">Planning</button></div><div id="overviewPlanning"><p class="quiet">No upcoming shipments yet.</p></div></section>
 <section class="calmSection"><div class="calmHead"><h3>In transit</h3><button type="button" class="inlineLink" data-open-view="tracking">Tracking</button></div><div id="overviewTracking"><p class="quiet">No shipments in transit yet.</p></div></section>
@@ -606,8 +614,22 @@ function numberWord(n){
  const words=["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
  return words[n]||String(n);
 }
-function attentionExample(r){
- return (r.reference||"one shipment")+", which "+attentionReason(r);
+function cityOnly(v){
+ return String(v||"").split(",")[0].trim();
+}
+function attentionExample(r,also){
+ let reason=attentionReason(r);
+ if(also)reason=reason.replace(/^is /,"is also ");
+ return (r.reference||"one shipment")+", which "+reason;
+}
+function attentionPriority(r,today){
+ const eta=parseDateValue(r.eta);
+ const overdue=eta&&eta<today&&stageOf(r)!=="delivered";
+ const st=String(r.status||"");
+ if(overdue&&/delay|late|breach/i.test(st))return 0;
+ if(/delay|late|breach/i.test(st))return 1;
+ if(/at risk/i.test(st))return 2;
+ return 3;
 }
 function calmSummary(planning,active,delivered,unknown,attention){
  if(!cleaned.length)return "Upload your shipment spreadsheet, or try the sample data. SHIFT will put what is planned, moving and needing attention on this page.";
@@ -618,7 +640,7 @@ function calmSummary(planning,active,delivered,unknown,attention){
  }else{
   const bits=[];
   if(active.length)bits.push(active.length+" "+(active.length===1?"is":"are")+" still in transit");
-  if(planning.length)bits.push(planning.length+" "+(planning.length===1?"is":"are")+" upcoming");
+  if(planning.length)bits.push(active.length?planning.length+" upcoming":planning.length+" "+(planning.length===1?"is":"are")+" upcoming");
   if(delivered.length)bits.push(delivered.length+" "+(delivered.length===1?"has":"have")+" already been delivered");
   if(unknown.length)bits.push(unknown.length+" still "+(unknown.length===1?"needs":"need")+" a status");
   if(bits.length)s+=" "+joinList(bits)+".";
@@ -629,25 +651,32 @@ function calmSummary(planning,active,delivered,unknown,attention){
  const next=dated.find(x=>x.d>=today);
  let urgent=null;
  if(overdue.length){
-  const x=overdue[0];urgent=x.r;
+  const x=overdue.slice().sort((a,b)=>attentionPriority(a.r,today)-attentionPriority(b.r,today)||a.d-b.d)[0];urgent=x.r;
   const st=String(x.r.status||"");
   const state=/delay|late|breach/i.test(st)?"is delayed":/at risk/i.test(st)?"is at risk":"has not arrived yet";
-  s+=" "+(x.r.reference||"One shipment")+" needs your immediate attention — it was due"+(x.r.destination?" in "+x.r.destination:"")+" on "+fmtDay(x.d)+" and "+state+".";
+  s+=" "+(x.r.reference||"One shipment")+" needs your immediate attention. It was due"+(x.r.destination?" in "+cityOnly(x.r.destination):"")+" on "+fmtDay(x.d)+" and "+state+".";
  }else if(next){
-  s+=" The next arrival is "+(next.r.reference||"a shipment")+(next.r.destination?" in "+next.r.destination:"")+" on "+fmtDay(next.d)+".";
+  s+=" The next arrival is "+(next.r.reference||"a shipment")+(next.r.destination?" in "+cityOnly(next.r.destination):"")+" on "+fmtDay(next.d)+".";
  }
  const rest=attention.filter(r=>r!==urgent);
  if(rest.length){
-  const examples=rest.slice(0,2).map(attentionExample);
+  const urgentDelayed=urgent&&/delay|late|breach/i.test(String(urgent.status||""));
+  const first=attentionExample(rest[0],urgentDelayed&&/delay|late|breach/i.test(String(rest[0].status||"")));
+  const second=rest[1]?(rest[1].reference||"one shipment")+" "+attentionReason(rest[1]):null;
+  const examples=second?first+", and "+second:first;
   if(urgent){
-   s+=" "+numberWord(rest.length)+" more shipment"+(rest.length===1?"":"s")+" also need"+(rest.length===1?"s":"")+" attention, including "+examples.join(", and ")+".";
+   s+=" "+numberWord(rest.length)+" more shipment"+(rest.length===1?"":"s")+" also need"+(rest.length===1?"s":"")+" attention, including "+examples+".";
   }else if(rest.length===1){
-   s+=" One shipment needs your attention, "+examples[0]+".";
+   s+=" One shipment needs your attention, "+examples+".";
   }else{
-   s+=" "+rest.length+" shipments need your attention, including "+examples.join(", and ")+".";
+   s+=" "+rest.length+" shipments need your attention, including "+examples+".";
   }
  }else if(!urgent){
   s+=" Nothing needs your attention right now.";
+ }
+ if(attention.length){
+  const firstFix=attention.slice().sort((a,b)=>attentionPriority(a,today)-attentionPriority(b,today)||((parseDateValue(a.eta)||new Date(8640000000000000))-(parseDateValue(b.eta)||new Date(8640000000000000))))[0];
+  if(firstFix&&firstFix.reference)s+=" Please start with fixing "+firstFix.reference+".";
  }
  return s;
 }
@@ -694,7 +723,7 @@ function renderArrivals(planning,active,delivered){
   return "<div class='arrivalWeek' title='"+esc(title)+"'><div class='arrivalCount"+(w.total?"":" zero")+"'>"+w.total+"</div><div class='arrivalBar' style='height:"+h+"px'>"+(riskH?"<div class='barRisk' style='height:"+riskH+"px'></div>":"")+(okH?"<div class='barOk' style='height:"+okH+"px'></div>":"")+"</div></div>";
  }).join("");
  labels.innerHTML=weeks.map(w=>"<span>"+fmtDay(new Date(w.start))+"</span>").join("");
- note.textContent="Arrivals by week, based on the arrival dates in your file. Orange needs attention."+(noEta?" "+noEta+" shipment"+(noEta===1?"":"s")+" "+(noEta===1?"has":"have")+" no arrival date, so "+(noEta===1?"it is":"they are")+" not in this chart.":"");
+ note.textContent=noEta?noEta+" shipment"+(noEta===1?"":"s")+" "+(noEta===1?"has":"have")+" no arrival date.":"";
 }
 function calmRow(r){
  const stage=stageOf(r);
@@ -759,10 +788,10 @@ function persist(){try{localStorage.setItem(snapshotKey(),JSON.stringify(cleaned
 function restore(){try{const saved=JSON.parse(localStorage.getItem(snapshotKey())||"null");if(Array.isArray(saved)){const map=new Map(saved.map(r=>[String(r.reference),r]));cleaned=cleaned.map(r=>({...r,...(map.get(String(r.reference))||{})}))}}catch(e){}}
 function saveShipment(ref,patch){const i=cleaned.findIndex(r=>String(r.reference)===String(ref));if(i<0)return;cleaned[i]={...cleaned[i],...patch,_edited:true};persist();if(typeof render==="function")render();refreshPlanning();refreshDocumentOptions()}
 function refreshPlanning(){const list=$("planningList"),schedule=$("planningSchedule"),readiness=$("readinessList");if(!list)return;const rows=cleaned.filter(r=>stageOf(r)==="planning").sort((a,b)=>(parseShiftDate(a.plannedDeparture)?.getTime()||Infinity)-(parseShiftDate(b.plannedDeparture)?.getTime()||Infinity));const row=r=>"<button class='shipmentRow' data-shipment-ref='"+esc(r.reference)+"' type='button'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Not assigned")+"</span><span class='shipDate'>"+esc(r.plannedDeparture||"Not scheduled")+"</span><span class='shipState'>"+(r.plannedDeparture?"Scheduled":"Needs date")+"</span></button>";list.innerHTML=rows.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned departure</span><span>Readiness</span></div>"+rows.map(row).join(""):"<p class='quiet'>No upcoming shipments.</p>";if($("planningViewCount"))$("planningViewCount").textContent=rows.length+" shipments";const dated=rows.filter(r=>r.plannedDeparture);schedule.innerHTML=dated.length?dated.map(r=>"<div class='scheduleItem'><span class='scheduleDate'>"+esc(r.plannedDeparture)+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span></div>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";const checks=["plannedDeparture","origin","destination","carrier"];const labels={plannedDeparture:"planned departure",origin:"origin",destination:"destination",carrier:"carrier"};const incomplete=rows.map(r=>({r,missing:checks.filter(k=>!String(r[k]||"").trim())})).filter(x=>x.missing.length);readiness.innerHTML=incomplete.length?incomplete.map(x=>"<div class='readinessItem'><strong>"+esc(x.r.reference)+"</strong><div class='readinessText'>"+esc((x.r.origin||"?")+" → "+(x.r.destination||"?"))+"<span>Missing: "+esc(x.missing.map(k=>labels[k]).join(", "))+"</span><button type='button' data-shipment-ref='"+esc(x.r.reference)+"'>Complete shipment details</button></div></div>").join(""):"<p class='quiet'>All listed planning fields are complete.</p>"}
-function refreshDocumentOptions(){const sel=$("documentShipment");if(!sel)return;const value=sel.value;sel.innerHTML="<option value=''>Select a shipment</option>"+cleaned.map(r=>"<option value='"+esc(r.reference||"")+"'>"+esc((r.reference||"Shipment")+" — "+(r.origin||"?")+" to "+(r.destination||"?"))+"</option>").join("");if(cleaned.some(r=>String(r.reference)===value))sel.value=value}
+function refreshDocumentOptions(){const sel=$("documentShipment");if(!sel)return;const value=sel.value;sel.innerHTML="<option value=''>Select a shipment</option>"+cleaned.map(r=>"<option value='"+esc(r.reference||"")+"'>"+esc((r.reference||"Shipment")+", "+(r.origin||"?")+" to "+(r.destination||"?"))+"</option>").join("");if(cleaned.some(r=>String(r.reference)===value))sel.value=value}
 const docFields=[["exporter","Exporter / seller"],["consignee","Consignee / buyer"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["quantity","Quantity"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"]];
 function prepareDocument(){const ref=$("documentShipment").value,r=cleaned.find(x=>String(x.reference)===ref),type=$("documentType").value;if(!r){$("documentMissing").textContent="Select a shipment first.";return}const extra=docFields.map(([k,label])=>({k,label,value:r[k]||""}));const container=$("documentFields");container.innerHTML=extra.map(f=>"<label>"+esc(f.label)+"<input data-document-field='"+f.k+"' value='"+esc(f.value)+"' placeholder='Enter "+esc(f.label.toLowerCase())+"'></label>").join("")+"<button type='button' id='saveDocumentFields'>Save details to shipment</button>";$("saveDocumentFields").onclick=()=>{const patch={};container.querySelectorAll("[data-document-field]").forEach(el=>patch[el.dataset.documentField]=el.value.trim());saveShipment(ref,patch);buildDraft(ref,type)};buildDraft(ref,type)}
-function buildDraft(ref,type){const r=cleaned.find(x=>String(x.reference)===String(ref));if(!r)return;const missing=[];const v=(k,label)=>{const value=String(r[k]||"").trim();if(!value)missing.push(label);return value||"[MISSING]"};const headings={invoice:"COMMERCIAL INVOICE",packing:"PACKING LIST",bill:"BILL OF LADING — DRAFT",instructions:"SHIPPING INSTRUCTIONS"};const lines=["SHIFT — "+headings[type],"WORKING DRAFT — COMPLETE AND REVIEW BEFORE USE","", "Shipment reference: "+v("reference","Shipment reference"),"Exporter / seller: "+v("exporter","Exporter / seller"),"Consignee / buyer: "+v("consignee","Consignee / buyer"),"Carrier: "+v("carrier","Carrier"),"Mode: "+(r.mode||"[MISSING]"),"Origin: "+v("origin","Origin"),"Destination: "+v("destination","Destination"),"Planned departure: "+v("plannedDeparture","Planned departure"),"ETA: "+(r.eta||"Not supplied"),"Container / tracking reference: "+(r.container||r.tracking||"Not supplied"),"","GOODS AND COMMERCIAL DETAILS","Description: "+v("goodsDescription","Goods description"),"Quantity: "+v("quantity","Quantity"),"Unit value: "+v("unitValue","Unit value"),"Currency: "+v("currency","Currency"),"Total value: "+v("totalValue","Total value"),"Incoterms: "+v("incoterms","Incoterms"),"Invoice number: "+v("invoiceNumber","Invoice number"),"Invoice date: "+v("invoiceDate","Invoice date"),"","Source: uploaded register and user-completed fields.","Missing fields must be completed and verified before use. This is not a carrier-issued or legally validated document."];$("documentPreview").value=lines.join("\n");$("documentMissing").innerHTML=missing.length?"<strong>"+missing.length+" fields need completion</strong><br>"+missing.map(esc).join(" · "):"<strong>Required fields are populated.</strong> Review all details before use.";$("downloadDocument").disabled=false;$("printDocument").disabled=false}
+function buildDraft(ref,type){const r=cleaned.find(x=>String(x.reference)===String(ref));if(!r)return;const missing=[];const v=(k,label)=>{const value=String(r[k]||"").trim();if(!value)missing.push(label);return value||"[MISSING]"};const headings={invoice:"COMMERCIAL INVOICE",packing:"PACKING LIST",bill:"BILL OF LADING DRAFT",instructions:"SHIPPING INSTRUCTIONS"};const lines=["SHIFT: "+headings[type],"WORKING DRAFT. COMPLETE AND REVIEW BEFORE USE","", "Shipment reference: "+v("reference","Shipment reference"),"Exporter / seller: "+v("exporter","Exporter / seller"),"Consignee / buyer: "+v("consignee","Consignee / buyer"),"Carrier: "+v("carrier","Carrier"),"Mode: "+(r.mode||"[MISSING]"),"Origin: "+v("origin","Origin"),"Destination: "+v("destination","Destination"),"Planned departure: "+v("plannedDeparture","Planned departure"),"ETA: "+(r.eta||"Not supplied"),"Container / tracking reference: "+(r.container||r.tracking||"Not supplied"),"","GOODS AND COMMERCIAL DETAILS","Description: "+v("goodsDescription","Goods description"),"Quantity: "+v("quantity","Quantity"),"Unit value: "+v("unitValue","Unit value"),"Currency: "+v("currency","Currency"),"Total value: "+v("totalValue","Total value"),"Incoterms: "+v("incoterms","Incoterms"),"Invoice number: "+v("invoiceNumber","Invoice number"),"Invoice date: "+v("invoiceDate","Invoice date"),"","Source: uploaded register and user-completed fields.","Missing fields must be completed and verified before use. This is not a carrier-issued or legally validated document."];$("documentPreview").value=lines.join("\n");$("documentMissing").innerHTML=missing.length?"<strong>"+missing.length+" fields need completion</strong><br>"+missing.map(esc).join(" · "):"<strong>Required fields are populated.</strong> Review all details before use.";$("downloadDocument").disabled=false;$("printDocument").disabled=false}
 function setupIntelligence(){
  const query=$("intelQuery"),results=$("intelResults"),topics=$("intelTopics"),suggestions=$("intelSuggestions");if(!query||!results||!topics)return;
  const routes=[...new Set(cleaned.map(r=>[r.origin,r.destination].filter(Boolean).join(" → ")).filter(Boolean))].slice(0,6);
@@ -775,7 +804,7 @@ function setupIntelligence(){
    const response=await fetch("/api/intelligence?type=weather&place="+encodeURIComponent(place));
    const data=await response.json();if(!response.ok)throw new Error(data.error||"Weather source unavailable");
    const locations=data.locations||[];
-   results.innerHTML=locations.map(x=>x.missing?"<article class='intelResult'><strong>"+esc(x.name)+"</strong><small>Location not found. Try a nearby city or port city.</small></article>":"<article class='intelResult'><strong>"+esc(x.requested||x.name)+"</strong><small>"+(x.fallback?"Nearby weather station: "+esc(x.name)+" · ":"")+"Current conditions · "+esc(x.current.time||"Latest available")+" · Open-Meteo</small><p>"+esc(String(x.current.temperature_2m??"—")+" "+(x.units.temperature_2m||"°C")+" · Wind "+String(x.current.wind_speed_10m??"—")+" "+(x.units.wind_speed_10m||"km/h")+" · Precipitation "+String(x.current.precipitation??"—")+" "+(x.units.precipitation||"mm"))+"</p><small>Next 24 hours · Peak gust "+esc(String(Math.round(x.peakGust))+" "+(x.units.wind_speed_10m||"km/h"))+" · Highest hourly precipitation probability "+esc(String(Math.round(x.peakRain))+"%")+"</small></article>").join("");
+   results.innerHTML=locations.map(x=>x.missing?"<article class='intelResult'><strong>"+esc(x.name)+"</strong><small>Location not found. Try a nearby city or port city.</small></article>":"<article class='intelResult'><strong>"+esc(x.requested||x.name)+"</strong><small>"+(x.fallback?"Nearby weather station: "+esc(x.name)+" · ":"")+"Current conditions · "+esc(x.current.time||"Latest available")+" · Open-Meteo</small><p>"+esc(String(x.current.temperature_2m??"n/a")+" "+(x.units.temperature_2m||"°C")+" · Wind "+String(x.current.wind_speed_10m??"n/a")+" "+(x.units.wind_speed_10m||"km/h")+" · Precipitation "+String(x.current.precipitation??"n/a")+" "+(x.units.precipitation||"mm"))+"</p><small>Next 24 hours · Peak gust "+esc(String(Math.round(x.peakGust))+" "+(x.units.wind_speed_10m||"km/h"))+" · Highest hourly precipitation probability "+esc(String(Math.round(x.peakRain))+"%")+"</small></article>").join("");
   }catch(error){results.innerHTML="<p class='quiet'>Weather data could not be loaded. Try a nearby city or check the connection.</p>";}
  }
  async function searchIntel(topic){

@@ -80,11 +80,11 @@ function stage(r){const s=String(r.stage||r.lifecycleStage||r.status||"").toLowe
 function parseDay(v){if(!v)return null;const d=new Date(String(v).trim());return isNaN(d.getTime())?null:d}
 function fmtDay(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}
 function statusSentence(r){
- const ref=r.reference||"This shipment",dest=r.destination,eta=parseDay(r.eta),today=new Date();today.setHours(0,0,0,0);
+ const ref=r.reference||"This shipment",dest=String(r.destination||"").split(",")[0].trim(),eta=parseDay(r.eta),today=new Date();today.setHours(0,0,0,0);
  const days=eta?Math.round((new Date(eta.getFullYear(),eta.getMonth(),eta.getDate())-today)/86400000):null;
  const when=days===null?"":days===0?" today":days===1?" tomorrow":days>1?" in "+days+" days":" on "+fmtDay(eta);
- if(stage(r)==="Delivered")return ref+" has been delivered"+(dest?" to "+dest:"")+(r.actualDelivery?" — recorded on "+r.actualDelivery:"")+".";
- if(/delay|late|breach/i.test(r.status||""))return ref+" is delayed"+(dest?" on its way to "+dest:"")+(eta?", with arrival now shown as "+fmtDay(eta):"")+".";
+ if(stage(r)==="Delivered")return ref+" has been delivered"+(dest?" to "+dest:"")+(r.actualDelivery?", recorded on "+r.actualDelivery:"")+".";
+ if(/delay|late|breach/i.test(r.status||""))return ref+" is delayed"+(dest?" on its way to "+dest:"")+(eta?", arriving "+fmtDay(eta):"")+".";
  if(/at risk/i.test(r.status||""))return ref+" is at risk"+(dest?" on its way to "+dest:"")+(eta?", arriving "+fmtDay(eta)+" if nothing changes":"")+".";
  if(stage(r)==="In transit")return ref+" is on its way"+(dest?" to "+dest:"")+(eta?", arriving"+when:"")+".";
  if(stage(r)==="Planned")return ref+" is planned"+(r.origin&&dest?" from "+r.origin+" to "+dest:dest?" to "+dest:"")+(r.plannedDeparture?", departing "+r.plannedDeparture:"")+".";
