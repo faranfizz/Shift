@@ -103,12 +103,10 @@ const movement=[["reference","Shipment reference"],["mode","Transport mode"],["c
 const tracking=[["container","Container reference"],["tracking","Carrier tracking reference"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill (AWB)"],["consignmentNumber","Consignment number"],["trackingUrl","Carrier tracking URL"]];
 const cargo=[["exporter","Shipper / exporter"],["consignee","Consignee / buyer"],["notifyParty","Notify party"],["goodsDescription","Cargo description"],["quantity","Quantity"],["unit","Quantity unit"],["packageCount","Package count"],["grossWeight","Gross weight (kg)"],["netWeight","Net weight (kg)"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total cargo value"],["incoterms","Incoterms"],["invoiceNumber","Commercial invoice"],["invoiceDate","Invoice date"]];
 const documents=[["documentStatus","Document status"],["documentIssue","Document issue / correction needed"],["documentReference","Document reference"],["dispatchEmailReference","Dispatch email reference"],["dispatchEmailNote","Dispatch note / email detail"]];
-const legacySampleValues={mode:"Ocean",carrier:"MSC",origin:"Nhava Sheva, India",destination:"Antwerp, Belgium",plannedDeparture:"2026-12-18",actualDeparture:"2026-12-19",eta:"2027-01-04",actualDelivery:"",vessel:"MSC Isabella",container:"MSCU1234567",status:"In transit",tracking:"MSCU1234567",billOfLading:"MEDU123456789",bookingReference:"MSC-BK-78241",awb:"",consignmentNumber:"",trackingUrl:"https://www.msc.com/en/track-a-shipment",exporter:"Malabar Textiles Pvt Ltd",consignee:"Antwerp Textile Imports BV",notifyParty:"Antwerp Textile Imports BV",goodsDescription:"Cotton yarn",quantity:"520",unit:"packages",packageCount:"520",grossWeight:"18500",netWeight:"17900",unitValue:"42",currency:"USD",totalValue:"21840",incoterms:"CIF",invoiceNumber:"MT-INV-2026-118",invoiceDate:"2026-12-12"};
 function removeLegacySampleValues(){
- const marker=row.container==="MSCU1234567"||row.tracking==="MSCU1234567"||row.billOfLading==="MEDU123456789"||row.bookingReference==="MSC-BK-78241"||row.vessel==="MSC Isabella"||(row._events||[]).some(e=>/Sample update/i.test(String(e.note||"")));
- if(!marker)return;
- Object.entries(legacySampleValues).forEach(([field,value])=>{if(row[field]===value)delete row[field]});
- if(Array.isArray(row._events))row._events=row._events.filter(e=>!/Sample update/i.test(String(e.note||"")));
+ const hasSampleEvents=(row._events||[]).some(e=>/Sample update/i.test(String(e.note||"")));
+ if(!hasSampleEvents)return;
+ row._events=row._events.filter(e=>!/Sample update/i.test(String(e.note||"")));
  const index=rows.indexOf(row);if(index>=0)rows[index]={...row};
  localStorage.setItem(key,JSON.stringify(rows));
 }
