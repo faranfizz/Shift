@@ -14,7 +14,7 @@ SHIFT is my attempt to remove that first, tedious step and put the whole operati
 
 - **Import a shipment spreadsheet** — Excel (`.xlsx`, `.xls`) or CSV, up to 5,000 rows. Messy headers are recognised through aliases: `Shipment ID`, `Shipping Line`, `POL`, `POD`, `Estimated Arrival`, `Freight Charges`, `Container Number`, `Bill of Lading`, `Air Waybill`, `Consignment Number` and more, including planned/actual departure and delivery dates, vessel and service, and commercial fields (exporter, consignee, goods, quantity, values, Incoterms, invoice details).
 - **Clean register with validation** — references and statuses are standardised (for example `SHP 1048` becomes `SHP1048`, `Moving` becomes `In transit`). Missing references, routes, carriers, ETAs and statuses, plus duplicate references, are flagged under "Needs review". Your original uploaded values stay available in the Source data view, and the cleaned register can be exported as CSV.
-- **Operations workspace** — shipments are separated by lifecycle stage using the supplied status and dates: **Planning** (before departure, with departure schedule and readiness review), **Tracking** (confirmed dispatched or in transit), delivered, and needs-attention. The overview summarises counts, what needs attention, what's moving and what's coming up.
+- **Operations workspace** — shipments are separated by lifecycle stage using the supplied status and dates: **Planning** (before departure, with departure schedule and readiness review), **Tracking** (confirmed dispatched or in transit), delivered, and needs-attention. The overview opens with a plain-language summary of the whole picture, an arrival horizon showing each shipment on its supplied arrival date, a Needs your attention list with fix links, then Upcoming, In transit and Delivered as quiet lists.
 - **Tracking readiness** — SHIFT recognises the identifier each mode needs (container / Bill of Lading / booking reference for ocean, AWB for air, consignment number for road) and shows how many shipments are ready to track. Live carrier events are **not** connected yet — statuses are shown as supplied, and the UI says so.
 - **Shipment records** — open any shipment for a detail page with movement dates, parties and cargo, editable fields, and a shipment history where you can record events (pickup confirmed, documents received, and so on). Edits are saved in your browser's local register.
 - **Document drafts** — generate working drafts of a commercial invoice, packing list, bill of lading or shipping instructions from a shipment record. Available details are filled in automatically; anything missing is marked `[MISSING]` for you to complete. Drafts can be downloaded as text. They are working drafts, not carrier-issued or legally validated documents.
@@ -31,10 +31,10 @@ Uploaded rows are sent to SHIFT's processing endpoint (`/api/process`) to organi
 
 ## Run it locally
 
-The site is plain HTML/CSS/JavaScript with two small serverless API routes, deployed on Vercel. The pages live at the repository root (mirrored under `src/` and `src/public/` for the deployment setup), and the API routes are in `api/`.
+The site is plain HTML/CSS/JavaScript with two small serverless API routes, deployed on Vercel from the repository root — that is the only copy of the site. The pages are `index.html` (landing and upload), `workspace.html` (operations workspace) and `shipment.html` (individual shipment record), and the API routes are in `api/`. In Vercel project settings, Root Directory must be the repository root (`./`).
 
 ```bash
-git clone -b shift-connected-workflows https://github.com/faranfizz/Shift.git
+git clone -b shift-calm-workspace https://github.com/faranfizz/Shift.git
 cd Shift
 python3 -m http.server 8001
 ```
