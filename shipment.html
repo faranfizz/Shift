@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Shipment record | SHIFT</title>
 <style>
 :root{color-scheme:light;--bg:#f5f6f3;--paper:#fff;--ink:#252c25;--muted:#737d72;--line:#e4e8e1;--green:#40583e;--red:#b63830;--red-bg:#fff3f1;--red-line:#efc9c4}
@@ -61,6 +61,10 @@ h1{font-size:clamp(30px,3.5vw,43px);letter-spacing:-.06em;line-height:1.05;margi
 @media(max-width:600px){.page{width:calc(100% - 36px);padding-top:18px}.fields{grid-template-columns:1fr}.issueHead{display:block}.issueAction{margin-top:12px}.event{grid-template-columns:80px 1fr}.subline{gap:8px 12px}}
 
 body,h1,.section h2,.issuePanel h2,.eventForm h3,.field label,.event time{font-family:Arial,sans-serif}
+/* Shipment dossier typography and source clarity */
+body{font-family:"Instrument Sans",Arial,sans-serif}
+h1,.section h2,.issuePanel h2,.eventForm h3,.field label,.event time{font-family:"Instrument Sans",Arial,sans-serif}
+.sampleNotice{font-size:11px;line-height:1.6;color:#7b8579}
 </style>
 </head>
 <body><main class="page">
@@ -68,7 +72,7 @@ body,h1,.section h2,.issuePanel h2,.eventForm h3,.field label,.event time{font-f
 
 <header class="hero">
  <div class="heroTop"><div><h1 id="ref">Shipment</h1><div class="route" id="route">Route not supplied</div></div></div>
- <div class="subline" id="shipmentMeta"></div><div class="sampleNotice">Prototype test record · generated sample values · editable</div>
+ <div class="subline" id="shipmentMeta"></div><div class="sampleNotice">Values come from the uploaded register. Missing information is left blank until supplied.</div>
  
 </header>
 <section class="issuePanel" id="issuePanel" hidden><div class="issueHead"><div><h2 id="issueTitle">Needs your attention</h2><p id="issueDescription"></p></div><button class="issueAction" id="fixIssueButton" type="button">Add missing details</button></div></section>
@@ -99,11 +103,19 @@ const movement=[["reference","Shipment reference"],["mode","Transport mode"],["c
 const tracking=[["container","Container reference"],["tracking","Carrier tracking reference"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill (AWB)"],["consignmentNumber","Consignment number"],["trackingUrl","Carrier tracking URL"]];
 const cargo=[["exporter","Shipper / exporter"],["consignee","Consignee / buyer"],["notifyParty","Notify party"],["goodsDescription","Cargo description"],["quantity","Quantity"],["unit","Quantity unit"],["packageCount","Package count"],["grossWeight","Gross weight (kg)"],["netWeight","Net weight (kg)"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total cargo value"],["incoterms","Incoterms"],["invoiceNumber","Commercial invoice"],["invoiceDate","Invoice date"]];
 const documents=[["documentStatus","Document status"],["documentIssue","Document issue / correction needed"],["documentReference","Document reference"],["dispatchEmailReference","Dispatch email reference"],["dispatchEmailNote","Dispatch note / email detail"]];
-const sampleDefaults={mode:"Ocean",carrier:"MSC",origin:"Nhava Sheva, India",destination:"Antwerp, Belgium",plannedDeparture:"2026-12-18",actualDeparture:"2026-12-19",eta:"2027-01-04",actualDelivery:"",vessel:"MSC Isabella",container:"MSCU1234567",status:"In transit",tracking:"MSCU1234567",billOfLading:"MEDU123456789",bookingReference:"MSC-BK-78241",awb:"",consignmentNumber:"",trackingUrl:"https://www.msc.com/en/track-a-shipment",exporter:"Malabar Textiles Pvt Ltd",consignee:"Antwerp Textile Imports BV",notifyParty:"Antwerp Textile Imports BV",goodsDescription:"Cotton yarn",quantity:"520",unit:"packages",packageCount:"520",grossWeight:"18500",netWeight:"17900",unitValue:"42",currency:"USD",totalValue:"21840",incoterms:"CIF",invoiceNumber:"MT-INV-2026-118",invoiceDate:"2026-12-12"};
+const legacySampleValues={mode:"Ocean",carrier:"MSC",origin:"Nhava Sheva, India",destination:"Antwerp, Belgium",plannedDeparture:"2026-12-18",actualDeparture:"2026-12-19",eta:"2027-01-04",actualDelivery:"",vessel:"MSC Isabella",container:"MSCU1234567",status:"In transit",tracking:"MSCU1234567",billOfLading:"MEDU123456789",bookingReference:"MSC-BK-78241",awb:"",consignmentNumber:"",trackingUrl:"https://www.msc.com/en/track-a-shipment",exporter:"Malabar Textiles Pvt Ltd",consignee:"Antwerp Textile Imports BV",notifyParty:"Antwerp Textile Imports BV",goodsDescription:"Cotton yarn",quantity:"520",unit:"packages",packageCount:"520",grossWeight:"18500",netWeight:"17900",unitValue:"42",currency:"USD",totalValue:"21840",incoterms:"CIF",invoiceNumber:"MT-INV-2026-118",invoiceDate:"2026-12-12"};
+function removeLegacySampleValues(){
+ const marker=row.container==="MSCU1234567"||row.tracking==="MSCU1234567"||row.billOfLading==="MEDU123456789"||row.bookingReference==="MSC-BK-78241"||row.vessel==="MSC Isabella"||(row._events||[]).some(e=>/Sample update/i.test(String(e.note||"")));
+ if(!marker)return;
+ Object.entries(legacySampleValues).forEach(([field,value])=>{if(row[field]===value)delete row[field]});
+ if(Array.isArray(row._events))row._events=row._events.filter(e=>!/Sample update/i.test(String(e.note||"")));
+ const index=rows.indexOf(row);if(index>=0)rows[index]={...row};
+ localStorage.setItem(key,JSON.stringify(rows));
+}
+
 const selectOptions={mode:["Ocean","Air","Road","Rail","Multimodal"],carrier:["MSC","Maersk","CMA CGM","Hapag-Lloyd","DHL","UPS","FedEx"],status:["Planned","Booked","In transit","Delayed","At risk","Delivered","On hold"],unit:["pieces","packages","pallets","cartons","containers","kg","tonnes"],currency:["USD","EUR","INR","CAD","GBP"],incoterms:["EXW","FCA","FAS","FOB","CFR","CIF","CPT","CIP","DAP","DPU","DDP"]};
 const dateFields=new Set(["plannedDeparture","actualDeparture","eta","promisedDeliveryDate","actualDelivery","invoiceDate"]);
-function seedSampleValues(){Object.entries(sampleDefaults).forEach(([k,v])=>{if(row[k]===undefined||row[k]===null||String(row[k]).trim()==="")row[k]=v});}
-function fields(target,items){$(target).innerHTML=items.map(([k,label])=>{const value=String(row[k]??"");let control;if(selectOptions[k]){control="<select id='f-"+k+"' data-field='"+k+"'>"+selectOptions[k].map(v=>"<option value='"+esc(v)+"'"+(value===v?" selected":"")+">"+esc(v)+"</option>").join("")+"</select>"}else{const type=dateFields.has(k)?"date":k==="trackingUrl"?"url":"text";control="<input id='f-"+k+"' data-field='"+k+"' type='"+type+"' value='"+esc(value)+"' placeholder='Enter "+esc(label.toLowerCase())+"'>"}return "<div class='field'><label for='f-"+k+"'>"+esc(label)+"</label>"+control+"</div>"}).join("")}
+function fields(target,items){$(target).innerHTML=items.map(([k,label])=>{const value=String(row[k]??"");let control;if(selectOptions[k]){const blank=value?"":"<option value='' selected disabled>Not supplied</option>";control="<select id='f-"+k+"' data-field='"+k+"'>"+blank+selectOptions[k].map(v=>"<option value='"+esc(v)+"'"+(value===v?" selected":"")+">"+esc(v)+"</option>").join("")+"</select>"}else{const type=dateFields.has(k)?"date":k==="trackingUrl"?"url":"text";control="<input id='f-"+k+"' data-field='"+k+"' type='"+type+"' value='"+esc(value)+"' placeholder='Enter "+esc(label.toLowerCase())+"'>"}return "<div class='field'><label for='f-"+k+"'>"+esc(label)+"</label>"+control+"</div>"}).join("")}
 
 function issueDetails(){
  const s=String(row.status||""),dispatch=String(row.dispatchEmailNote||"");
@@ -129,7 +141,7 @@ function recalculateIssues(){const missing=[];if(!String(row.reference||"").trim
 function save(){document.querySelectorAll("[data-field]").forEach(el=>row[el.dataset.field]=el.value.trim());recalculateIssues();const i=rows.indexOf(row);if(i>=0)rows[i]={...row};localStorage.setItem(key,JSON.stringify(rows));$("ref").textContent=row.reference||"Shipment";$("route").textContent=[row.origin,row.destination].filter(Boolean).join(" → ")||"Route details not added yet";$("shipmentMeta").innerHTML=[[row.status||stage(row),"status"],[row.carrier,"carrier"],[row.mode,"mode"]].filter(x=>x[0]&&x[0]!=="Needs classification").map(x=>"<span>"+esc(x[0])+"</span>").join("");$("saved").textContent="Saved to this browser's shipment register";renderIssue();renderTrackingLink();renderEvents();setTimeout(()=>$("saved").textContent="",3000)}
 if(!ref||!findData()){$("ref").textContent="Shipment record unavailable";$("route").textContent="Return to overview and open a shipment from the register.";return}
 $("ref").textContent=row.reference||"Shipment";$("route").textContent=[row.origin,row.destination].filter(Boolean).join(" → ")||"Route details not added yet";$("shipmentMeta").innerHTML=[[stage(row),"status"],[row.carrier,"carrier"],[row.mode,"mode"]].filter(x=>x[0]&&x[0]!=="Needs classification").map(x=>"<span>"+esc(x[0])+"</span>").join("");
-seedSampleValues();if(!Array.isArray(row._events)||!row._events.length){row._events=[{title:"Booking confirmed",date:"2026-12-15T09:30",note:"Sample update · MSC booking confirmation MSC-BK-78241"},{title:"Container received at origin terminal",date:"2026-12-17T14:00",note:"Sample update · terminal gate-in reference TGHU-8821"}];}localStorage.setItem(key,JSON.stringify(rows));fields("movement",movement);fields("trackingFields",tracking);fields("cargo",cargo);fields("documents",documents);renderIssue();renderTrackingLink();renderEvents();$("save").onclick=save;
+removeLegacySampleValues();fields("movement",movement);fields("trackingFields",tracking);fields("cargo",cargo);fields("documents",documents);renderIssue();renderTrackingLink();renderEvents();$("save").onclick=save;
 $("addEvent").onclick=()=>{const selectedMilestone=$("eventMilestone").value,customTitle=$("eventTitle").value.trim(),title=selectedMilestone==="Other"?customTitle:selectedMilestone,date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Choose a milestone and enter its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});const i=rows.indexOf(row);if(i>=0)rows[i]={...row};localStorage.setItem(key,JSON.stringify(rows));$("eventTitle").value="";$("eventMilestone").value="Booking confirmed";$("eventDate").value="";$("eventNote").value="";renderEvents()};
 })();
 </script></body></html>
