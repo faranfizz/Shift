@@ -12,7 +12,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 @keyframes calmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .top{display:flex;justify-content:space-between;align-items:center}
 .brandLogo{width:104px;height:36px;object-fit:contain;object-position:left;filter:brightness(.12) saturate(.6);display:block}
-.fixSection{margin:40px 0 8px}
+.hero{margin-top:40px}.fixSection{margin:36px 0 8px}
 .fixSection h2{font:700 clamp(24px,3.4vw,34px)/1.2 Arial,sans-serif;letter-spacing:-.03em;color:#111;margin:0}
 .fixSection p{font:400 clamp(16px,2vw,19px)/1.6 Arial,sans-serif;color:#222;margin:12px 0 0;max-width:720px}
 .fixFields{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:10px;max-width:720px}
@@ -20,7 +20,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .fixActions{margin-top:26px;max-width:720px}
 .fixAction{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
 .fixAction p{font-size:15px;margin:0;color:#222}
-.fixAction button,.fixAction a{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:4px 0;font-size:13px;text-decoration:none;flex:none}
+.fixAction button,.fixAction a{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:4px 0;font-size:15px;text-decoration:none;text-align:left}
 .fixAction .primary{color:#c1271b;border-color:#c1271b;font-weight:700}
 .fixInline{display:flex;gap:14px;align-items:end;max-width:520px;margin-top:8px}
 .fixInline .field{flex:1}
@@ -46,8 +46,6 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .routeEnds div{max-width:46%}.routeEnds div:last-child{text-align:right}
 .routeEnds strong{display:block;font-size:16px;color:#111}
 .routeEnds span{font-size:12px;color:var(--muted)}
-.subline{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#55524a;font-size:13px}
-.subline .status{color:#111;font-weight:700}.subline .status.warn{color:var(--accent)}
 .columns{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;padding-top:20px}
 .section{margin-top:48px}.section h2{font-size:16px;font-weight:700;margin:0 0 6px;color:#111}
 .fields{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
@@ -78,13 +76,13 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 </head>
 <body><main class="page">
 <div class="top"><a href="/" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a><button class="back" onclick="history.back()">Back to operations</button></div>
+<header class="hero"><p class="statusSentence" id="statusSentence">Shipment</p></header>
 <section class="fixSection" id="fixSection" hidden><h2 id="fixHeading">This shipment needs your attention.</h2><p id="fixText"></p><div class="fixFields" id="fixFields"></div><button class="fixSave" id="fixSave" type="button">Save fix</button> <span class="saved" id="fixSaved"></span><div class="fixActions" id="fixActions"></div></section>
-<header class="hero"><p class="statusSentence" id="statusSentence">Shipment</p>
-<h2 class="trackingHead">Live tracking</h2>
+<section class="trackingSection"><h2 class="trackingHead">Live tracking</h2>
 <div class="routeLine"><div class="routeTrack"><i class="start"></i><i class="end"></i></div><div class="routeEnds"><div><strong id="routeFrom">Origin not supplied</strong><span id="routeFromDate"></span></div><div><strong id="routeTo">Destination not supplied</strong><span id="routeToDate"></span></div></div></div>
 <p class="trackingNote" id="trackingNote"></p>
 <div class="trackingForm"><div class="field"><label for="trackingId">Tracking ID</label><input id="trackingId" type="text" autocomplete="off"></div><button id="saveTracking" type="button">Save</button><span class="saved" id="trackingSaved"></span></div>
-<div class="subline"><span id="ref">Shipment</span><span id="stage" class="status">Status not classified</span><span id="carrierMode">Carrier not supplied</span></div></header>
+</section>
 <div class="columns"><div>
 <section class="section"><h2>Check the data</h2><p class="checkLine">Please check the data, make any changes needed, and fill in the missing details.</p><div class="fields" id="movement"></div></section>
 <section class="section"><h2>Parties and cargo</h2><div class="fields" id="cargo"></div><div class="saveRow"><button class="save" id="save">Save changes</button><span class="saved" id="saved"></span></div></section>
@@ -98,7 +96,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 const params=new URLSearchParams(location.search),ref=params.get("ref"),sourceRow=params.get("sourceRow");const prefix="shift-workflow-v1:";
 let key=null,rows=[],row=null;
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function stage(r){const s=String(r.stage||r.lifecycleStage||r.status||"").toLowerCase();if(r.actualDelivery||/deliver|complete/.test(s))return"Delivered";if(r.actualDeparture||/in transit|moving|departed|dispatched|shipped/.test(s))return"In transit";if(r.plannedDeparture||/planned|preparing|ready|pending|booked/.test(s))return"Planned";return"Needs classification"}
+function stage(r){const s=String(r.stage||r.lifecycleStage||r.status||"").toLowerCase();if(r.actualDelivery||/deliver|complete/.test(s))return"Delivered";if(r.actualDeparture||/in transit|moving|departed|dispatched|shipped|delay|late|breach|at risk/.test(s))return"In transit";if(r.plannedDeparture||/planned|preparing|ready|pending|booked/.test(s))return"Planned";return"Needs classification"}
 
 function parseDay(v){if(!v)return null;const d=new Date(String(v).trim());return isNaN(d.getTime())?null:d}
 function fmtDay(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}
@@ -113,17 +111,14 @@ function statusSentence(r){
  if(/at risk/i.test(r.status||""))return ref+" is at risk"+(dest?" on its way to "+dest:"")+(eta?", arriving "+fmtDay(eta)+" if nothing changes":"")+".";
  if(stage(r)==="In transit")return ref+" is on its way"+(dest?" to "+dest:"")+(eta?", arriving"+when:"")+".";
  if(stage(r)==="Planned")return ref+" is planned"+(r.origin&&dest?" from "+r.origin+" to "+dest:dest?" to "+dest:"")+(r.plannedDeparture?", departing "+r.plannedDeparture:"")+".";
- return ref+" needs a status before SHIFT can say where it stands.";
+ return ref+" needs a status update.";
 }
-function statusLabel(r){const st=String(r.status||"");if(/delay|late|breach/i.test(st))return stage(r)==="In transit"?"Delayed, in transit":"Delayed";if(/at risk/i.test(st))return stage(r)==="In transit"?"At risk, in transit":"At risk";return stage(r)}
-function paintStage(){$("stage").textContent=statusLabel(row);$("stage").classList.toggle("warn",/delay|late|risk/i.test(row.status||""))}
 function paintHeader(){
  $("statusSentence").textContent=statusSentence(row);
  $("routeFrom").textContent=row.origin||"Origin not supplied";
  $("routeTo").textContent=row.destination||"Destination not supplied";
  $("routeFromDate").textContent=row.actualDeparture?("Departed "+fmtFull(row.actualDeparture)):row.plannedDeparture?("Planned departure "+fmtFull(row.plannedDeparture)):"";
  $("routeToDate").textContent=row.actualDelivery?("Delivered "+fmtFull(row.actualDelivery)):row.eta?("Estimated arrival "+fmtFull(row.eta)):"";
- $("carrierMode").textContent=[row.carrier,titleMode(row.mode)].filter(Boolean).join(", ")||"Carrier not supplied";
  $("trackingId").value=row.tracking||"";
  $("trackingNote").textContent=row.tracking?"":"Tracking is not available for this shipment yet. Add a tracking ID and SHIFT will track it live.";
 }
@@ -141,9 +136,12 @@ function handledSignature(r){return String(r.status||"")+"|"+String(r.eta||"")}
 function isHandled(r){return !!(r._handled&&r._handled.signature===handledSignature(r))}
 function fixProblems(){
  const missing=missingFields(row),problems=[],fields=[];
- if(missing.length){problems.push("It is missing "+joinHuman(missing.map(x=>x[1]))+".");missing.forEach(([k,label])=>fields.push([k,label.replace(/^an? /,""),k==="eta"?"date":"text"]))}
+ const missingOther=missing.filter(([k])=>k!=="status");
+ if(missingOther.length)problems.push("It is missing "+joinHuman(missingOther.map(x=>x[1]))+".");
+ if(missing.some(([k])=>k==="status"))problems.push("This shipment needs a status update.");
+ missing.forEach(([k,label])=>fields.push([k,label.replace(/^an? /,""),k==="eta"?"date":"text"]));
  if(row.duplicate){problems.push("It uses the same reference as another shipment.");if(!fields.some(f=>f[0]==="reference"))fields.push(["reference","reference","text"])}
- if(stage(row)==="Needs classification"&&!missing.some(([k])=>k==="status")){problems.push("It needs a status so SHIFT can place it.");if(!fields.some(f=>f[0]==="status"))fields.push(["status","status","text"])}
+ if(stage(row)==="Needs classification"&&!missing.some(([k])=>k==="status")&&!delayState(row)){problems.push("This shipment needs a status update.");if(!fields.some(f=>f[0]==="status"))fields.push(["status","status","text"])}
  const delay=delayState(row);
  return {problems,fields,delay,handled:!!delay&&isHandled(row)};
 }
@@ -154,11 +152,8 @@ function renderFix(){
  sec.hidden=false;
  $("fixHeading").textContent=handled&&!problems.length?"You marked this as handled.":"This shipment needs your attention.";
  let text=problems.join(" ");
- if(showDelay){
-  const dest=String(row.destination||"").split(",")[0].trim(),eta=parseDay(row.eta);
-  text+=(text?" ":"")+"It is "+delay+(dest?" on its way to "+dest:"")+(eta?", arriving "+fmtDay(eta):"")+". Editing the date or status will not fix a delay, so here is what you can actually do.";
- }
- if(fields.some(([k])=>!String(row[k]||"").trim()))text+=" Please fill in the missing details below.";
+ if(fields.some(([k])=>!String(row[k]||"").trim()))text+=(text?" ":"")+"Please fill in the missing details below.";
+ if(showDelay)text+=(text?" ":"")+"Here is what you can actually do.";
  if(handled&&!problems.length)text="This shipment is "+delay+", and you have already dealt with it. It will stay out of Needs your attention until the status or arrival date changes.";
  $("fixText").textContent=text;
  $("fixFields").innerHTML=fields.map(([k,label,type])=>"<div class='field'><label for='fix-"+k+"'>"+esc(label[0].toUpperCase()+label.slice(1))+"</label><input id='fix-"+k+"' data-fix-field='"+k+"' type='"+type+"' value='"+esc(row[k]||"")+"'>"+(type==="date"&&row[k]?"<small class='dateHint'>"+esc(dateHint(row[k]))+"</small>":"")+"</div>").join("");
@@ -166,13 +161,13 @@ function renderFix(){
  if(showDelay){
   const dest=String(row.destination||"").split(",")[0].trim();
   $("fixActions").innerHTML=
-   "<div class='fixAction'><p>Add a tracking ID and SHIFT will track it live.</p><button type='button' class='primary' id='actTracking'>Add tracking ID</button></div>"
-  +"<div class='fixAction'><p>Check what is happening around "+esc(dest||"the destination")+".</p><a href='/workspace.html?intel="+encodeURIComponent(dest||row.destination||"")+"#intelligence'>Check route updates</a></div>"
-  +"<div class='fixAction'><p>Record what the carrier told you.</p><button type='button' id='actNoteToggle'>Record an update</button></div>"
+   "<div class='fixAction'><button type='button' class='primary' id='actTracking'>Add a tracking ID and SHIFT will track it live.</button></div>"
+  +"<div class='fixAction'><a href='/workspace.html?intel="+encodeURIComponent(dest||row.destination||"")+"#intelligence'>Check what is happening around "+esc(dest||"the destination")+".</a></div>"
+  +"<div class='fixAction'><button type='button' id='actNoteToggle'>Record what the carrier told you.</button></div>"
   +"<div id='noteWrap' hidden><textarea class='fixNote' id='fixNote' placeholder='e.g. Carrier said the vessel is waiting for a berth'></textarea><div class='fixInline'><button type='button' id='actNoteSave'>Save update</button><span class='saved' id='noteSaved'></span></div></div>"
   +"<div class='fixAction'><p>Carrier gave a new arrival date?</p></div>"
   +"<div class='fixInline'><div class='field'><label for='fix-newEta'>New arrival date</label><input id='fix-newEta' type='date' value='"+esc(row.eta||"")+"'>"+(row.eta?"<small class='dateHint'>Currently "+esc(dateHint(row.eta))+"</small>":"")+"</div><button type='button' id='actNewEta'>Save new date</button><span class='saved' id='etaSaved'></span></div>"
-  +"<div class='fixAction'><p>Already dealt with this?</p><button type='button' id='actHandled'>Mark as handled</button></div>";
+  +"<div class='fixAction'><button type='button' id='actHandled'>Mark as handled.</button></div>";
   $("actTracking").onclick=()=>{const el=$("trackingId");el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("fixFocus");setTimeout(()=>el.focus({preventScroll:true}),350)};
   $("actNoteToggle").onclick=()=>{const w=$("noteWrap");w.hidden=!w.hidden;if(!w.hidden)$("fixNote").focus()};
   $("actNoteSave").onclick=()=>{const note=$("fixNote").value.trim();if(!note){$("fixNote").focus();return}row._events=row._events||[];row._events.push({title:"Update recorded",date:new Date().toISOString().slice(0,16),note,recordedAt:new Date().toISOString()});persistRow();renderEvents();$("fixNote").value="";$("noteSaved").textContent="Saved to shipment history."};
@@ -185,14 +180,14 @@ function renderFix(){
   $("fixActions").innerHTML="";
  }
 }
-function save(){document.querySelectorAll("[data-field]").forEach(el=>row[el.dataset.field]=el.value.trim());document.querySelectorAll("[data-fix-field]").forEach(el=>{if(el.value.trim())row[el.dataset.fixField]=el.value.trim()});refreshIssues();persistRow();paintHeader();paintStage();fields("movement",movement);fields("cargo",cargo);renderFix();$("saved").textContent="Saved";setTimeout(()=>$("saved").textContent="",2400)}
+function save(){document.querySelectorAll("[data-field]").forEach(el=>row[el.dataset.field]=el.value.trim());document.querySelectorAll("[data-fix-field]").forEach(el=>{if(el.value.trim())row[el.dataset.fixField]=el.value.trim()});refreshIssues();persistRow();paintHeader();fields("movement",movement);fields("cargo",cargo);renderFix();$("saved").textContent="Saved";setTimeout(()=>$("saved").textContent="",2400)}
 function renderEvents(){const ev=[...(row._events||[])];const known=[["Actual departure",row.actualDeparture],["Actual delivery",row.actualDelivery]].filter(x=>x[1]).map(x=>({title:x[0],date:x[1],note:""}));const all=[...known,...ev].sort((a,b)=>String(b.date).localeCompare(String(a.date)));$("timeline").innerHTML=all.length?all.map(e=>"<div class='event'><time>"+esc(e.date)+"</time><div><strong>"+esc(e.title)+"</strong><p>"+esc(e.note||"")+"</p></div></div>").join(""):"<p class='empty'>No events recorded yet.</p>"}
 if(!ref||!findData()){$("statusSentence").textContent="This shipment record is unavailable. Return to the workspace and open a shipment from the register.";return}
-$("ref").textContent=row.reference||"Shipment";paintHeader();paintStage();
+paintHeader();
 fields("movement",movement);fields("cargo",cargo);renderEvents();renderFix();
 $("fixSave").onclick=()=>{save();$("fixSaved").textContent=$("fixSection").hidden?"Fixed and saved.":"Saved. This shipment still needs attention above.";setTimeout(()=>$("fixSaved").textContent="",3000)};
 $("saveTracking").onclick=()=>{row.tracking=$("trackingId").value.trim();persistRow();paintHeader();$("trackingSaved").textContent="Saved";setTimeout(()=>$("trackingSaved").textContent="",2400)};
-const fix=params.get("fix");if(fix||params.has("fix")){const el=document.getElementById("fix-"+fix)||(fix==="eta"?document.getElementById("fix-newEta"):null)||document.querySelector("[data-fix-field]")||document.getElementById("f-"+fix);if(el){el.classList.add("fixFocus");$("fixSection").scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>el.focus({preventScroll:true}),350)}}else if(!$("fixSection").hidden){$("fixSection").scrollIntoView({block:"start"})}
+const fix=params.get("fix");if(fix||params.has("fix")){const el=document.getElementById("fix-"+fix)||(fix==="eta"?document.getElementById("fix-newEta"):null)||document.querySelector("[data-fix-field]")||document.getElementById("f-"+fix);if(el){el.classList.add("fixFocus");$("fixSection").scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>el.focus({preventScroll:true}),350)}}
 $("save").onclick=save;
 $("addEvent").onclick=()=>{const title=$("eventTitle").value.trim(),date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Enter an event and its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});const i=rows.findIndex(x=>String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow)));if(i>=0)rows[i]=row;localStorage.setItem(key,JSON.stringify(rows));$("eventTitle").value="";$("eventDate").value="";$("eventNote").value="";renderEvents()};
 $("documents").onclick=()=>{location.href="/workspace.html#documents"};$("planning").onclick=()=>{location.href="/workspace.html#planning"};

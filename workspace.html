@@ -579,7 +579,7 @@ function parseDateValue(v){if(!v)return null;const x=String(v).trim();let d;if(x
 function stageOf(r){
  const raw=String(r.stage||r.lifecycleStage||r.status||"").trim().toLowerCase();
  if(String(r.actualDelivery||"").trim()||/deliver|complete/.test(raw))return "delivered";
- if(String(r.actualDeparture||"").trim()||/in transit|moving|out for delivery|departed|dispatched|shipped/.test(raw))return "active";
+ if(String(r.actualDeparture||"").trim()||/in transit|moving|out for delivery|departed|dispatched|shipped|delay|late|breach|at risk/.test(raw))return "active";
  if(String(r.plannedDeparture||"").trim()||/planned|preparing|ready for dispatch|pending|awaiting pickup|booked/.test(raw))return "planning";
  return "unknown";
 }
@@ -606,7 +606,7 @@ function attentionReason(r){
  if(r.duplicate)parts.push("uses the same reference as another shipment");
  if(/delay|late|breach/i.test(String(r.status||"")))parts.push("is delayed");
  else if(/at risk/i.test(String(r.status||"")))parts.push("is at risk");
- if(stageOf(r)==="unknown"&&!parts.length)parts.push("needs a status so SHIFT can place it");
+ if(stageOf(r)==="unknown"&&!parts.length)parts.push("needs a status update");
  return parts.join(", and ")||"needs a closer look";
 }
 function firstFixField(r){
@@ -647,7 +647,7 @@ function calmSummary(planning,active,delivered,unknown,attention){
  const total=cleaned.length;
  let s="We have "+total+" shipment"+(total===1?"":"s")+" in total.";
  if(delivered.length===total){
-  s+=" All "+total+" "+(total===1?"has":"have")+" already been delivered.";
+  s+=total===1?" It has already been delivered.":" All "+total+" have already been delivered.";
  }else{
   const bits=[];
   if(active.length)bits.push(active.length+" "+(active.length===1?"is":"are")+" still in transit");
@@ -675,8 +675,10 @@ function calmSummary(planning,active,delivered,unknown,attention){
   const first=attentionExample(rest[0],urgentDelayed&&/delay|late|breach/i.test(String(rest[0].status||"")));
   const second=rest[1]?(rest[1].reference||"one shipment")+" "+attentionReason(rest[1]):null;
   const examples=second?first+", and "+second:first;
-  if(urgent){
-   s+=" "+numberWord(rest.length)+" more shipment"+(rest.length===1?"":"s")+" also need"+(rest.length===1?"s":"")+" attention, including "+examples+".";
+  if(urgent&&rest.length===1){
+   s+=" "+(rest[0].reference||"One more shipment")+" also needs your attention.";
+  }else if(urgent){
+   s+=" "+numberWord(rest.length)+" more shipments also need attention, including "+examples+".";
   }else if(rest.length===1){
    s+=" One shipment needs your attention, "+examples+".";
   }else{
@@ -689,7 +691,7 @@ function calmSummary(planning,active,delivered,unknown,attention){
  if(noEta)s+=" "+(noEta===1?"One shipment has":noEta+" shipments have")+" no arrival date yet.";
  if(attention.length){
   const firstFix=attention.slice().sort((a,b)=>attentionPriority(a,today)-attentionPriority(b,today)||((parseDateValue(a.eta)||new Date(8640000000000000))-(parseDateValue(b.eta)||new Date(8640000000000000))))[0];
-  if(firstFix&&firstFix.reference)s+=" Please start with fixing "+firstFix.reference+".";
+  if(firstFix&&firstFix.reference)s+=" Please start with "+firstFix.reference+" asap.";
  }
  return s;
 }
@@ -709,7 +711,7 @@ function arrivalWeeks(dated,today){
  for(let i=0;i<count;i++)weeks.push({start:start+i*week,total:0,risk:0,refs:[]});
  dated.forEach(x=>{
   const i=Math.floor((x.d.getTime()-start)/week);
-  if(weeks[i]){weeks[i].total++;if(needsAttentionNow(x.r)||(x.d<today&&!isHandled(x.r)))weeks[i].risk++;weeks[i].refs.push(x.r.reference||"Shipment");}
+  if(weeks[i]){weeks[i].total++;if(needsAttentionNow(x.r))weeks[i].risk++;weeks[i].refs.push(x.r.reference||"Shipment");}
  });
  return weeks;
 }
@@ -730,7 +732,8 @@ function renderArrivals(planning,active,delivered){
  const maxH=140;
  bars.innerHTML=weeks.map(w=>{
   const h=w.total?Math.max(10,Math.round(w.total/max*maxH)):0;
-  const riskH=w.total?Math.round(h*w.risk/w.total):0;
+  let riskH=w.risk?Math.max(6,Math.round(h*w.risk/w.total)):0;
+  if(w.risk&&w.risk<w.total)riskH=Math.min(riskH,h-4);
   const okH=h-riskH;
   const title="Week of "+fmtDay(new Date(w.start))+", "+w.total+" arrival"+(w.total===1?"":"s")+(w.risk?", "+w.risk+" needing attention":"")+(w.refs.length?": "+w.refs.join(", "):"");
   return "<div class='arrivalWeek' title='"+esc(title)+"'><div class='arrivalCount"+(w.total?"":" zero")+"'>"+w.total+"</div><div class='arrivalBar' style='height:"+h+"px'>"+(riskH?"<div class='barRisk' style='height:"+riskH+"px'></div>":"")+(okH?"<div class='barOk' style='height:"+okH+"px'></div>":"")+"</div></div>";
