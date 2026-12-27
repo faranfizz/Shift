@@ -5,7 +5,7 @@
 <title>Shipment record | SHIFT</title>
 <link rel="icon" type="image/svg+xml" href="/shift-mark.svg"><meta name="description" content="SHIFT shipment record: movement, parties, cargo and shipment history."><meta property="og:title" content="Shipment record | SHIFT"><meta property="og:type" content="website">
 <style>
-:root{color-scheme:light;--bg:#f7f5f0;--ink:#111;--muted:#7a766c;--line:#e4e0d6;--accent:#b3541e}
+:root{color-scheme:light;--bg:#f7f5f0;--ink:#111;--muted:#4f574d;--line:#e4e0d6;--accent:#b3541e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit}button{cursor:pointer}
 .page{width:min(980px,calc(100% - 56px));margin:0 auto;padding:34px 0 90px;animation:calmIn .35s ease}
@@ -72,12 +72,12 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 @media(max-width:760px){.page{width:calc(100% - 38px)}.columns{grid-template-columns:1fr;gap:8px}}
 @media(max-width:430px){.fields,.fixFields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.page{animation:none}}
-.fixAction,.event{transition:background-color .15s ease,padding-left .15s ease}.fixAction:hover,.event:hover{background:#efece3;padding-left:12px}@media(prefers-reduced-motion:reduce){.fixAction,.event{transition:none}}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #111;outline-offset:2px}.fixAction button,.fixAction a,.actions button,.handledNote button{min-height:40px;display:inline-flex;align-items:center}.fixAction,.event{transition:background-color .15s ease,padding-left .15s ease}.fixAction:hover,.event:hover{background:#efece3;padding-left:12px}@media(prefers-reduced-motion:reduce){.fixAction,.event{transition:none}}
 </style>
 </head>
 <body><main class="page">
 <div class="top"><a href="/" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a><button class="back" onclick="location.href='/workspace.html'">Back to operations</button></div>
-<header class="hero"><p class="statusSentence" id="statusSentence">Shipment</p></header>
+<header class="hero"><h1 class="statusSentence" id="statusSentence">Shipment</h1></header>
 <section class="fixSection" id="fixSection" hidden><h2 id="fixHeading">This shipment needs your attention.</h2><p id="fixText"></p><div class="fixFields" id="fixFields"></div><button class="fixSave" id="fixSave" type="button">Save fix</button> <span class="saved" id="fixSaved"></span><div class="fixActions" id="fixActions"></div></section>
 <section class="trackingSection"><h2 class="trackingHead">Tracking</h2>
 <div class="routeLine"><div class="routeTrack"><i class="start"></i><i class="end"></i></div><div class="routeEnds"><div><strong id="routeFrom">Origin not supplied</strong><span id="routeFromDate"></span></div><div><strong id="routeTo">Destination not supplied</strong><span id="routeToDate"></span></div></div></div>
@@ -127,8 +127,11 @@ function titleCaseMode(v){return String(v||"").trim().toLowerCase().replace(/\b\
 function canonicalStatus(raw){
  const s=String(raw||"").trim().toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
  if(!s||s==="not supplied"||s==="unknown"||s==="n/a")return {status:"Not supplied",stage:"unknown"};
- if(/cancel/.test(s))return {status:"Cancelled",stage:"unknown"};
- if(/customs hold|held at customs|customs/.test(s))return {status:"Customs hold",stage:"active"};
+ if(/partially delivered|part delivered|partial delivery/.test(s))return {status:"Partially delivered",stage:"active"};
+ if(/customs (cleared|released|clearance complete)|cleared customs|released by customs/.test(s))return {status:"Customs cleared",stage:"active"};
+ if(/not cancelled|not canceled|cancellation withdrawn|cancelled in error|canceled in error/.test(s))return {status:"In transit",stage:"active"};
+ if(/\bcancel/.test(s))return {status:"Cancelled",stage:"unknown"};
+ if(/customs hold|held at customs|held by customs|customs detention|detained at customs|seized by customs|customs examination/.test(s))return {status:"Customs hold",stage:"active"};
  if(/not delivered|undelivered|delivery failed|failed delivery|out for delivery|in transit|moving|departed|dispatched|shipped|on its way/.test(s))return {status:"In transit",stage:"active"};
  if(/delay|late|breach|overdue/.test(s))return {status:"Delayed",stage:"active"};
  if(/at risk|risk/.test(s))return {status:"At risk",stage:"active"};
@@ -164,7 +167,8 @@ function paintHeader(){
  $("routeFromDate").textContent=row.actualDeparture?("Departed "+fmtFull(row.actualDeparture)):row.plannedDeparture?("Planned departure "+fmtFull(row.plannedDeparture)):"";
  $("routeToDate").textContent=row.actualDelivery?("Delivered "+fmtFull(row.actualDelivery)):row.eta?("Estimated arrival "+fmtFull(row.eta)):"";
  $("trackingId").value=row.tracking||"";
- $("trackingNote").textContent=row.tracking?"Carrier updates are not connected yet. This identifier is saved with the shipment so updates can be matched when a connection is available.":"Add a tracking ID so SHIFT can match carrier updates to this shipment when a connection is available.";
+ if(row._demoFields&&row._demoFields.length)$("trackingNote").textContent="DEMO email update applied to: "+row._demoFields.join(", ")+". Undo it in Tracking, Email updates.";
+ else $("trackingNote").textContent=row.tracking?"Carrier updates are not connected yet. This identifier is saved with the shipment so updates can be matched when a connection is available.":"Add a tracking ID so SHIFT can match carrier updates to this shipment when a connection is available.";
 }
 function findData(){
  try{
@@ -176,12 +180,12 @@ function findData(){
  }catch(e){}
  for(let i=0;i<localStorage.length;i++){
   const k=localStorage.key(i);if(!k||!k.startsWith(prefix))continue;
-  try{const data=JSON.parse(localStorage.getItem(k));if(Array.isArray(data)&&data.some(x=>String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow)))){key=k;rows=data;row=data.find(x=>String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow)));return true}}catch(e){}
+  try{const data=JSON.parse(localStorage.getItem(k));if(Array.isArray(data)&&data.some(x=>(rowId&&x._rowId===rowId)||(ref&&String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow)))||(!ref&&sourceRow&&String(x.sourceRow)===String(sourceRow)))){key=k;rows=data;row=data.find(x=>(rowId&&x._rowId===rowId)||(ref&&String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow)))||(!ref&&sourceRow&&String(x.sourceRow)===String(sourceRow)));return true}}catch(e){}
  }
  return false;
 }
-const movement=[["plannedDeparture","Planned departure","date"],["actualDeparture","Actual departure","date"],["eta","Estimated arrival","date"],["actualDelivery","Actual delivery","date"],["carrier","Carrier","text"],["mode","Transport mode","text"],["origin","Origin","text"],["destination","Destination","text"],["cost","Freight cost","text"],["vessel","Vessel / service","text"],["container","Container reference","text"],["billOfLading","Bill of Lading","text"],["bookingReference","Booking reference","text"],["awb","Air Waybill (AWB)","text"],["consignmentNumber","Consignment number","text"],["trackingUrl","Carrier tracking URL","text"],["status","Supplied status","text"]];
-const cargo=[["exporter","Exporter / seller"],["consignee","Consignee / buyer"],["notifyParty","Notify party"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"]];
+const movement=[["reference","Reference","text"],["plannedDeparture","Planned departure","date"],["actualDeparture","Actual departure","date"],["eta","Estimated arrival","date"],["actualDelivery","Actual delivery","date"],["carrier","Carrier","text"],["mode","Transport mode","text"],["origin","Origin","text"],["destination","Destination","text"],["cost","Freight cost","text"],["vessel","Vessel / service","text"],["container","Container reference","text"],["billOfLading","Bill of Lading","text"],["bookingReference","Booking reference","text"],["awb","Air Waybill (AWB)","text"],["consignmentNumber","Consignment number","text"],["trackingUrl","Carrier tracking URL","text"],["status","Supplied status","text"]];
+const cargo=[["exporter","Exporter / seller"],["exporterAddress","Exporter address"],["consignee","Consignee / buyer"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["poReference","PO / contract reference"],["paymentTerms","Payment terms"],["countryOfOrigin","Country of origin"],["marksNumbers","Marks and numbers"],["sealNumber","Seal number"],["volume","Volume"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["freightTerms","Freight terms"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"]];
 function dateHint(v){const d=parseDay(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):""}
 function fieldValue(k,type){if(type==="date")return isoDateValue(row[k]);if(k==="mode")return titleMode(row.mode);if(k==="vessel")return [row.vessel,row.service].filter((x,i,a)=>x&&a.indexOf(x)===i).join(" · ");return row[k]||""}
 function fields(target,items){$(target).innerHTML=items.map(([k,label,type])=>"<div class='field'><label for='f-"+k+"'>"+esc(label)+"</label><input id='f-"+k+"' data-field='"+k+"' type='"+(type||"text")+"' value='"+esc(fieldValue(k,type))+"'>"+(type==="date"&&row[k]?"<small class='dateHint'>"+esc(dateHint(row[k]))+"</small>":"")+"</div>").join("")}
@@ -195,7 +199,7 @@ function persistRow(){
  }catch(e){alert("This change could not be saved in this browser. Storage may be full.");return false}
 }
 function missingFields(r){const checks=[["reference","a reference"],["origin","an origin"],["destination","a destination"],["carrier","a carrier"],["eta","an arrival date"]];const missing=checks.filter(([k])=>!String(r[k]||"").trim());if(canonicalStatus(r.status).status==="Not supplied")missing.push(["status","a status"]);return missing}
-function refreshIssues(){row.issues=missingFields(row).map(([k])=>"Missing "+(k==="eta"?"ETA":k[0].toUpperCase()+k.slice(1)));if(String(row.eta||"").trim()&&!parseDay(row.eta))row.issues.push("Invalid arrival date");const canon=canonicalStatus(row.status);row.status=canon.status;if(canon.status==="Cancelled")row.issues.push("Cancelled");if(canon.status==="Customs hold")row.issues.push("Customs hold");if(rows.some(x=>x!==row&&String(x.reference||"").trim()&&String(x.reference).toLowerCase()===String(row.reference||"").trim().toLowerCase())){row.duplicate=true;row.issues.push("Duplicate reference")}else delete row.duplicate}
+function refreshIssues(){row.issues=missingFields(row).map(([k])=>"Missing "+(k==="eta"?"ETA":k[0].toUpperCase()+k.slice(1)));if(String(row.eta||"").trim()&&!parseDay(row.eta))row.issues.push("Invalid arrival date");const canon=canonicalStatus(row.status);row.status=canon.status;if(canon.status==="Customs hold")row.issues.push("Customs hold");if(rows.some(x=>x!==row&&String(x.reference||"").trim()&&String(x.reference).toLowerCase()===String(row.reference||"").trim().toLowerCase())){row.duplicate=true;row.issues.push("Duplicate reference")}else delete row.duplicate}
 function joinHuman(items){if(items.length<=1)return items.join("");if(items.length===2)return items[0]+" and "+items[1];return items.slice(0,-1).join(", ")+", and "+items[items.length-1]}
 function delayState(r){const st=String(r.status||"");if(/delay|late|breach/i.test(st))return "delayed";if(/customs hold/i.test(st))return "on customs hold";if(/at risk/i.test(st))return "at risk";if(isOverdue(r))return "overdue";return ""}
 function handledSignature(r){return String(r.status||"")+"|"+String(r.eta||"")}
@@ -257,16 +261,16 @@ function save(){
  });
  document.querySelectorAll("[data-fix-field]").forEach(el=>{const v=el.value.trim();row[el.dataset.fixField]=el.type==="date"?(v?(isoDateValue(v)||v):""):v});
  row._edited=true;
- refreshIssues();persistRow();paintHeader();fields("movement",movement);fields("cargo",cargo);renderFix();
- $("saved").textContent="Saved";setTimeout(()=>$("saved").textContent="",2400);
+ refreshIssues();const ok=persistRow();paintHeader();fields("movement",movement);fields("cargo",cargo);renderFix();
+ $("saved").textContent=ok?"Saved":"Not saved";setTimeout(()=>$("saved").textContent="",2400);return ok;
 }
 function renderEvents(){const ev=[...(row._events||[])];const known=[["Actual departure",row.actualDeparture],["Actual delivery",row.actualDelivery]].filter(x=>x[1]).map(x=>({title:x[0],date:x[1],note:""}));const all=[...known,...ev].sort((a,b)=>String(isoDateValue(b.date)||b.date).localeCompare(String(isoDateValue(a.date)||a.date)));$("timeline").innerHTML=all.length?all.map(e=>"<div class='event'><time>"+esc(fmtFull(e.date)||e.date)+"</time><div><strong>"+esc(e.title)+"</strong><p>"+esc(e.note||"")+"</p></div></div>").join(""):"<p class='empty'>No events recorded yet.</p>"}
-if(!ref||!findData()){$("statusSentence").textContent="This shipment record is unavailable. Return to the workspace and open a shipment from the register.";return}
+if(!(rowId||ref||sourceRow)||!findData()){$("statusSentence").textContent="This shipment record is unavailable. Return to the workspace and open a shipment from the register.";return}
 rows.forEach(r=>normaliseRowDates(r));
 paintHeader();
 fields("movement",movement);fields("cargo",cargo);renderEvents();renderFix();
-$("fixSave").onclick=()=>{save();$("fixSaved").textContent=$("fixSection").hidden?"Fixed and saved.":"Saved. This shipment still needs attention above.";setTimeout(()=>$("fixSaved").textContent="",3000)};
-$("saveTracking").onclick=()=>{row.tracking=$("trackingId").value.trim();persistRow();paintHeader();$("trackingSaved").textContent="Saved";setTimeout(()=>$("trackingSaved").textContent="",2400)};
+$("fixSave").onclick=()=>{const ok=save();$("fixSaved").textContent=!ok?"Not saved. Storage may be full.":$("fixSection").hidden?"Fixed and saved.":"Saved. This shipment still needs attention above.";setTimeout(()=>$("fixSaved").textContent="",3000)};
+$("saveTracking").onclick=()=>{row.tracking=$("trackingId").value.trim();const ok=persistRow();paintHeader();$("trackingSaved").textContent=ok?"Saved":"Not saved";setTimeout(()=>$("trackingSaved").textContent="",2400)};
 const fix=params.get("fix");if(fix||params.has("fix")){const el=document.getElementById("fix-"+fix)||(fix==="eta"?document.getElementById("fix-newEta"):null)||document.querySelector("[data-fix-field]")||document.getElementById("f-"+fix);if(el){el.classList.add("fixFocus");$("fixSection").scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>el.focus({preventScroll:true}),350)}}
 $("save").onclick=save;
 $("addEvent").onclick=()=>{const title=$("eventTitle").value.trim(),date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Enter an event and its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});persistRow();$("eventTitle").value="";$("eventDate").value="";$("eventNote").value="";renderEvents()};

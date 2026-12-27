@@ -275,7 +275,20 @@ export default async function handler(req, res) {
           "freightTerms": [
                 "freightterms",
                 "freightpaymentterms"
-          ]
+          ],
+          "exporterAddress": ["exporteraddress","selleraddress","shipperaddress","supplieraddress"],
+          "consigneeAddress": ["consigneeaddress","buyeraddress","receiveraddress","customeraddress"],
+          "notifyAddress": ["notifyaddress","notifypartyaddress"],
+          "poReference": ["poreference","ponumber","purchaseorder","purchaseordernumber","contractreference","orderreference"],
+          "paymentTerms": ["paymentterms","termsofpayment"],
+          "countryOfOrigin": ["countryoforigin","originofgoods","goodsoforigin"],
+          "marksNumbers": ["marksandnumbers","marksnumbers","marks","shippingmarks"],
+          "sealNumber": ["sealnumber","seal","containerseal"],
+          "volume": ["volume","volumecbm","cbm","cubicmetres","cubicmeters"],
+          "dangerousGoods": ["dangerousgoods","dgdeclaration","hazardousgoods","unclass"],
+          "vgmWeight": ["vgm","vgmweight","verifiedgrossmass"],
+          "placeOfIssue": ["placeofissue","issuedat","issueplace"],
+          "signedBy": ["signedby","signatory","authorisedsignatory","authorizedsignatory"]
     };
     const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
     function isoDateValue(v){
@@ -304,16 +317,19 @@ export default async function handler(req, res) {
     function displayDate(v){const iso=isoDateValue(v);if(!iso)return String(v||"");const p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
     function titleCaseMode(v){return String(v||"").trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
     function canonicalStatus(raw){
-      const x=String(raw||"").trim().toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
-      if(!x||x==="not supplied"||x==="unknown"||x==="n/a")return {status:"Not supplied",stage:"unknown"};
-      if(/cancel/.test(x))return {status:"Cancelled",stage:"unknown"};
-      if(/customs hold|held at customs|customs/.test(x))return {status:"Customs hold",stage:"active"};
-      if(/not delivered|undelivered|delivery failed|failed delivery|out for delivery|in transit|moving|departed|dispatched|shipped|on its way/.test(x))return {status:"In transit",stage:"active"};
-      if(/delay|late|breach|overdue/.test(x))return {status:"Delayed",stage:"active"};
-      if(/at risk|risk/.test(x))return {status:"At risk",stage:"active"};
-      if(/delivered|complete|completed|pod received/.test(x))return {status:"Delivered",stage:"delivered"};
-      if(/booked|pending|awaiting pickup|planned|preparing|ready/.test(x))return {status:x==="booked"?"Booked":x==="pending"?"Pending":"Planned",stage:"planning"};
-      return {status:x.replace(/\b\w/g,c=>c.toUpperCase()),stage:"unknown"};
+      const s=String(raw||"").trim().toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
+      if(!s||s==="not supplied"||s==="unknown"||s==="n/a")return {status:"Not supplied",stage:"unknown"};
+      if(/partially delivered|part delivered|partial delivery/.test(s))return {status:"Partially delivered",stage:"active"};
+      if(/customs (cleared|released|clearance complete)|cleared customs|released by customs/.test(s))return {status:"Customs cleared",stage:"active"};
+      if(/not cancelled|not canceled|cancellation withdrawn|cancelled in error|canceled in error/.test(s))return {status:"In transit",stage:"active"};
+      if(/\bcancel/.test(s))return {status:"Cancelled",stage:"unknown"};
+      if(/customs hold|held at customs|held by customs|customs detention|detained at customs|seized by customs|customs examination/.test(s))return {status:"Customs hold",stage:"active"};
+      if(/not delivered|undelivered|delivery failed|failed delivery|out for delivery|in transit|moving|departed|dispatched|shipped|on its way/.test(s))return {status:"In transit",stage:"active"};
+      if(/delay|late|breach|overdue/.test(s))return {status:"Delayed",stage:"active"};
+      if(/at risk|risk/.test(s))return {status:"At risk",stage:"active"};
+      if(/delivered|complete|completed|pod received/.test(s))return {status:"Delivered",stage:"delivered"};
+      if(/booked|pending|awaiting pickup|planned|preparing|ready/.test(s))return {status:s==="booked"?"Booked":s==="pending"?"Pending":"Planned",stage:"planning"};
+      return {status:s.replace(/\b\w/g,c=>c.toUpperCase()),stage:"unknown"};
     }
     const norm = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
     const seen = new Set();
@@ -346,7 +362,7 @@ export default async function handler(req, res) {
       if (!out.eta) out.issues.push("Missing ETA");
       if (!out.status || out.status === "Not supplied") out.issues.push("Missing status");
       for (const k of DATE_FIELDS) { if (String(out[k] || "").trim() && !isoDateValue(out[k])) out.issues.push("Invalid " + (k === "eta" ? "arrival date" : k.replace(/([A-Z])/g, " $1").toLowerCase())); }
-      if (out.status === "Cancelled") out.issues.push("Cancelled");
+      
       if (out.status === "Customs hold") out.issues.push("Customs hold");
       return out;
     });
