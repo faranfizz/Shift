@@ -303,6 +303,18 @@ export default async function handler(req, res) {
     function normaliseRowDates(r){for(const k of DATE_FIELDS){if(r[k]!=null&&r[k]!==""){const iso=isoDateValue(r[k]);if(iso)r[k]=iso}}return r}
     function displayDate(v){const iso=isoDateValue(v);if(!iso)return String(v||"");const p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
     function titleCaseMode(v){return String(v||"").trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+    function canonicalStatus(raw){
+      const x=String(raw||"").trim().toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
+      if(!x||x==="not supplied"||x==="unknown"||x==="n/a")return {status:"Not supplied",stage:"unknown"};
+      if(/cancel/.test(x))return {status:"Cancelled",stage:"unknown"};
+      if(/customs hold|held at customs|customs/.test(x))return {status:"Customs hold",stage:"active"};
+      if(/not delivered|undelivered|delivery failed|failed delivery|out for delivery|in transit|moving|departed|dispatched|shipped|on its way/.test(x))return {status:"In transit",stage:"active"};
+      if(/delay|late|breach|overdue/.test(x))return {status:"Delayed",stage:"active"};
+      if(/at risk|risk/.test(x))return {status:"At risk",stage:"active"};
+      if(/delivered|complete|completed|pod received/.test(x))return {status:"Delivered",stage:"delivered"};
+      if(/booked|pending|awaiting pickup|planned|preparing|ready/.test(x))return {status:x==="booked"?"Booked":x==="pending"?"Pending":"Planned",stage:"planning"};
+      return {status:x.replace(/\b\w/g,c=>c.toUpperCase()),stage:"unknown"};
+    }
     const norm = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
     const seen = new Set();
     const cleaned = rows.map((row, index) => {
@@ -317,9 +329,9 @@ export default async function handler(req, res) {
         if (field === "reference" || field === "status" || field === "mode") continue;
         out[field] = DATE_FIELDS.includes(field) ? (isoDateValue(out[field]) || String(out[field] ?? "").trim()) : String(out[field] ?? "").trim();
       }
-      const statusMap = {"in transit":"In transit","moving":"In transit","delivered":"Delivered","complete":"Delivered","completed":"Delivered","delay":"Delayed","delayed":"Delayed","late":"Delayed","at risk":"At risk","pending":"Pending","awaiting pickup":"Pending","booked":"Booked","dispatched":"Dispatched"};
-      const rawStatus = String(out.status || "").trim().toLowerCase();
-      out.status = statusMap[rawStatus] || (rawStatus ? rawStatus.replace(/\b\w/g, c => c.toUpperCase()) : "Not supplied");
+      const canon = canonicalStatus(out.status);
+      out.status = canon.status;
+      out._stage = canon.stage;
       out.mode = String(out.mode || "").trim().toUpperCase();
       out.sourceRow = index + 1;
       out.issues = [];
@@ -333,6 +345,9 @@ export default async function handler(req, res) {
       if (!out.carrier) out.issues.push("Missing carrier");
       if (!out.eta) out.issues.push("Missing ETA");
       if (!out.status || out.status === "Not supplied") out.issues.push("Missing status");
+      for (const k of DATE_FIELDS) { if (String(out[k] || "").trim() && !isoDateValue(out[k])) out.issues.push("Invalid " + (k === "eta" ? "arrival date" : k.replace(/([A-Z])/g, " $1").toLowerCase())); }
+      if (out.status === "Cancelled") out.issues.push("Cancelled");
+      if (out.status === "Customs hold") out.issues.push("Customs hold");
       return out;
     });
     return res.status(200).json({ rows: cleaned, count: cleaned.length });

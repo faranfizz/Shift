@@ -50,10 +50,10 @@ export default async function handler(req, res) {
       let domain = source ? decode(source[1].trim()) : "";
       if (!domain) { try { domain = new URL(link).hostname.replace(/^www\./, ""); } catch {} }
       return { title, url: link, domain, seendate: published };
-    }).filter(item => item.title && item.url).slice(0, 12);
+    }).filter(item => item.title && /^https:\/\//i.test(item.url)).slice(0, 12);
     return res.status(200).json({ articles, source: "Google News RSS", count: articles.length });
   } catch (error) {
-    console.error("SHIFT intelligence source error", error);
-    return res.status(502).json({ error: "External intelligence source is temporarily unavailable." });
+    console.error("SHIFT route updates source error", error);
+    return res.status(502).json({ error: "Route updates are temporarily unavailable." });
   }
 }
