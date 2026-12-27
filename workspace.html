@@ -633,14 +633,14 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <main class="workspaceMain"><div class="workspaceHead"><p id="fileName" hidden>No shipment data loaded</p></div>
 <div class="workspaceContent">
 <div class="workspaceView active" id="view-overview">
-<div class="calmTop"><h1 class="greeting" id="greeting">Good afternoon</h1><p class="calmDate" id="calmDate"></p>
-<p class="calmSummary" id="overviewStatement">Upload your shipment spreadsheet, or try the sample data. SHIFT will put what is planned, moving and needing attention on this page.</p>
-<div class="calmActions" id="drop"><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="Upload a shipment spreadsheet" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database.</p><p class="qualityLine" id="dataQualityLine"></p></div>
-<section class="arrivalsWrap" id="arrivalsWrap" aria-label="Arrivals by week"><div class="arrivalsHead"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalsLegend"><span><span class="legendDot ok"></span>On track</span><span><span class="legendDot risk"></span>Needs attention</span></div></div><div class="chartScroll"><div class="chartInner"><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div></div></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
-<section class="calmSection"><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div></section>
-<section class="calmSection"><div class="calmHead"><h3>Upcoming</h3><button type="button" class="inlineLink" data-open-view="planning">Planning</button></div><div id="overviewPlanning"><p class="quiet">No upcoming shipments yet.</p></div></section>
-<section class="calmSection"><div class="calmHead"><h3>In transit</h3><button type="button" class="inlineLink" data-open-view="tracking">Tracking</button></div><div id="overviewTracking"><p class="quiet">No shipments in transit yet.</p></div></section>
-<section class="calmSection"><div class="calmHead"><h3>Delivered</h3><button type="button" class="inlineLink" data-open-view="data">All shipments</button></div><div id="overviewDelivered"><p class="quiet">No delivered shipments yet.</p></div></section>
+<div class="calmTop"><h1 class="greeting" id="greeting"></h1><p class="calmDate" id="calmDate"></p>
+<p class="calmSummary" id="overviewStatement"></p>
+<div class="calmActions" id="drop" hidden><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="Upload a shipment spreadsheet" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database.</p><p class="qualityLine" id="dataQualityLine"></p></div>
+<section class="arrivalsWrap" data-needs-data id="arrivalsWrap" aria-label="Arrivals by week"><div class="arrivalsHead"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalsLegend"><span><span class="legendDot ok"></span>On track</span><span><span class="legendDot risk"></span>Needs attention</span></div></div><div class="chartScroll"><div class="chartInner"><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div></div></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
+<section class="calmSection" data-needs-data><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div></section>
+<section class="calmSection" data-needs-data><div class="calmHead"><h3>Upcoming</h3><button type="button" class="inlineLink" data-open-view="planning">Planning</button></div><div id="overviewPlanning"><p class="quiet">No upcoming shipments yet.</p></div></section>
+<section class="calmSection" data-needs-data><div class="calmHead"><h3>In transit</h3><button type="button" class="inlineLink" data-open-view="tracking">Tracking</button></div><div id="overviewTracking"><p class="quiet">No shipments in transit yet.</p></div></section>
+<section class="calmSection" data-needs-data><div class="calmHead"><h3>Delivered</h3><button type="button" class="inlineLink" data-open-view="data">All shipments</button></div><div id="overviewDelivered"><p class="quiet">No delivered shipments yet.</p></div></section>
 </div><div class="workspaceView" id="view-planning"><div class="viewIntro"><div><h3>Planning</h3><p>Upcoming departures and what is missing.</p></div><span class="viewCount" id="planningViewCount">0 shipments</span></div><section class="calmSection planningAttention"><h3>Needs your attention</h3><div id="planningAttention"><p class="quiet">Nothing needs your attention right now.</p></div></section>
 <div class="planningTools"><section class="planningRegister"><div class="sectionLine"><h4>Upcoming shipments</h4><span>Planned departure</span></div><div id="planningList" class="shipmentList"><p class="quiet">No upcoming shipments.</p></div></section><section class="planningLower"><div><div class="sectionLine"><h4>Departure schedule</h4><span>By planned date</span></div><div id="planningSchedule" class="scheduleList"><p class="quiet">No scheduled departures.</p></div></div><div><div class="sectionLine"><h4>Readiness review</h4><span>Information to complete</span></div><div id="readinessList" class="readinessList"><p class="quiet">No shipments to review.</p></div></div></section></div></div><div class="workspaceView" id="view-tracking"><div class="viewIntro"><div><h3>Tracking</h3><p id="trackingCoverage">No shipments loaded yet.</p></div><span class="viewCount" id="trackingViewCount">0 shipments</span></div>
 <section class="trackingSetup">
@@ -973,7 +973,7 @@ function render(){
  const attention=sortedAttention(cleaned);
  const attentionCount=cleaned.filter(needsAttentionNow).length;
  const sentence=document.getElementById("dataSentence");
- const quality=shiftDataQuality(cleaned,Object.keys(aliases));if(sentence)sentence.textContent=cleaned.length?cleaned.length+" shipment"+(cleaned.length===1?"":"s")+". "+(attentionCount?attentionCount+" need"+(attentionCount===1?"s":"")+" attention.":"Nothing needs attention.")+" "+quality.sentence:"No shipments loaded yet.";const qualityLine=document.getElementById("dataQualityLine");if(qualityLine)qualityLine.textContent=cleaned.length?quality.sentence:"";
+ const quality=(typeof window!=="undefined"&&window.shiftDataQuality)?window.shiftDataQuality(cleaned,Object.keys(aliases)):{sentence:""};if(sentence)sentence.textContent=cleaned.length?cleaned.length+" shipment"+(cleaned.length===1?"":"s")+". "+(attentionCount?attentionCount+" need"+(attentionCount===1?"s":"")+" attention.":"Nothing needs attention.")+" "+quality.sentence:"No shipments loaded yet.";const qualityLine=document.getElementById("dataQualityLine");if(qualityLine)qualityLine.textContent=cleaned.length?quality.sentence:"";
  document.getElementById("rowCount").textContent=cleaned.length+" shipment"+(cleaned.length===1?"":"s");
  document.getElementById("tableNote").textContent=currentTab==="issues"?"Shipments that need attention, in the same order as the overview.":currentTab==="original"?"Original values from the uploaded spreadsheet.":dataEditing?"Edit any field. Changes save in this browser as you leave each field.":"Your spreadsheet, cleaned into standard fields. Choose Edit data to change any field.";
  const showMore=document.getElementById("dataShowMore");
@@ -982,10 +982,10 @@ function render(){
  document.getElementById("greeting").textContent=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
  document.getElementById("calmDate").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
  revealSummary(calmSummary(planning,active,delivered,unknown,attention));
- document.getElementById("drop").hidden=cleaned.length>0;
+ document.getElementById("drop").hidden=cleaned.length>0;document.querySelectorAll("[data-needs-data]").forEach(el=>el.hidden=!cleaned.length);
  renderArrivals(planning,active,delivered);
  const attentionSorted=sortedAttention(cleaned);
- const attentionHtml=attentionSorted.length?attentionSorted.slice(0,8).map(r=>{const eta=parseDateValue(r.eta);const phrase=shiftDayPhrase(r);return "<div class='attentionRow'><p><strong>"+esc(r.reference||"One shipment")+"</strong> "+esc(attentionReason(r))+". <span class='attentionMeta'>"+esc((r.origin||"Origin not supplied")+" to "+(r.destination||"Destination not supplied")+(eta?", due "+fmtDay(eta):"")+(phrase?", "+phrase.charAt(0).toLowerCase()+phrase.slice(1):""))+"</span></p><button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(firstFixField(r))+"'>Fix</button></div>"}).join("")+(attentionSorted.length>8?"<p class='quiet'>And "+(attentionSorted.length-8)+" more in Data.</p>":""):"<p class='quiet'>Nothing needs your attention right now.</p>";
+ const attentionHtml=attentionSorted.length?attentionSorted.slice(0,8).map(r=>{const eta=parseDateValue(r.eta);const phrase=(typeof window!=="undefined"&&window.shiftDayPhrase)?window.shiftDayPhrase(r):"";return "<div class='attentionRow'><p><strong>"+esc(r.reference||"One shipment")+"</strong> "+esc(attentionReason(r))+". <span class='attentionMeta'>"+esc((r.origin||"Origin not supplied")+" to "+(r.destination||"Destination not supplied")+(eta?", due "+fmtDay(eta):"")+(phrase?", "+phrase.charAt(0).toLowerCase()+phrase.slice(1):""))+"</span></p><button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(firstFixField(r))+"'>Fix</button></div>"}).join("")+(attentionSorted.length>8?"<p class='quiet'>And "+(attentionSorted.length-8)+" more in Data.</p>":""):"<p class='quiet'>Nothing needs your attention right now.</p>";
  document.getElementById("attentionList").innerHTML=attentionHtml;
  const planningAttention=document.getElementById("planningAttention");if(planningAttention)planningAttention.innerHTML=attentionHtml;
  document.getElementById("overviewPlanning").innerHTML=planning.length?planning.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No upcoming shipments yet.</p>";
@@ -1013,6 +1013,29 @@ function persistRegister(){
 }
 function clearRegisterStorage(){
  try{localStorage.removeItem(REGISTER_KEY);const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("shift-workflow-v1:"))keys.push(k)}keys.forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem("shiftWorkspacePayload")}catch(e){}
+}
+
+function restoreRegisterEarly(){
+ if(cleaned.length)return true;
+ try{
+  const saved=JSON.parse(localStorage.getItem(REGISTER_KEY)||"null");
+  if(saved&&Array.isArray(saved.rows)&&saved.rows.length){
+   emailMock=saved.emailMock||null;
+   loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true,keepEmail:true,originalRows:saved.original});
+   return true;
+  }
+ }catch(e){}
+ try{
+  let legacy=null;
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+   if(k&&k.startsWith("shift-workflow-v1:")){
+    try{const rows=JSON.parse(localStorage.getItem(k));if(Array.isArray(rows)&&rows.length)legacy=rows}catch(e){}
+   }
+  }
+  if(legacy){loadRows(legacy,"Shipment data",legacy,{quiet:true,keepView:true});return true;}
+ }catch(e){}
+ return false;
 }
 function recomputeIssues(r,duplicateKnown){
  const issues=[];
@@ -1123,7 +1146,7 @@ if(dataFilterEl)dataFilterEl.addEventListener("change",()=>{dataFilter=dataFilte
 if(dataShowMore)dataShowMore.onclick=()=>{dataLimit+=100;render()};
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{currentTab=t.dataset.tab;dataLimit=100;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));render()});
 const drop=document.getElementById("drop");["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("drag")}));["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag")}));drop.addEventListener("drop",async e=>{const f=e.dataTransfer.files[0];if(f)try{await readFile(f)}catch(err){toast(err.message)}});
-</script><script>(()=>{try{const raw=sessionStorage.getItem('shiftWorkspacePayload');sessionStorage.removeItem('shiftWorkspacePayload');if(raw){const payload=JSON.parse(raw);if(payload&&Array.isArray(payload.rows)&&payload.rows.length){loadRows(payload.rows,payload.name||'Shipment data',payload.processed||[]);}}const workspace=document.querySelector('.workspace');if(workspace)workspace.classList.add('show');const view=location.hash.slice(1);if(view){const nav=document.querySelector(".workspaceNavBtn[data-view='"+view+"']");if(nav)nav.click();}}catch(e){const workspace=document.querySelector('.workspace');if(workspace)workspace.classList.add('show');}})();</script><script>
+</script><script>(()=>{try{const raw=sessionStorage.getItem('shiftWorkspacePayload');sessionStorage.removeItem('shiftWorkspacePayload');if(raw){const payload=JSON.parse(raw);if(payload&&Array.isArray(payload.rows)&&payload.rows.length){loadRows(payload.rows,payload.name||'Shipment data',payload.processed||[]);}}if(typeof restoreRegisterEarly==='function')restoreRegisterEarly();if(typeof render==='function')render();document.body.classList.add('ready');const workspace=document.querySelector('.workspace');if(workspace)workspace.classList.add('show');const view=location.hash.slice(1);if(view){const nav=document.querySelector(".workspaceNavBtn[data-view='"+view+"']");if(nav)nav.click();}}catch(e){try{if(typeof render==='function')render()}catch(_){}document.body.classList.add('ready');const workspace=document.querySelector('.workspace');if(workspace)workspace.classList.add('show');}})();</script><script>
 (function(){const byId=id=>document.getElementById(id);
 })();
 </script>
@@ -1206,6 +1229,7 @@ function shiftDataQuality(rows,fields){
  var sentence="Data is "+percent+" percent complete across "+fields.length+" fields."+(top.length?" Missing most often: "+top.join(", ")+".":" Every field is filled.");
  return {percent:percent,filled:filled,total:total,missingByField:missingByField,sentence:sentence};
 }
+window.shiftDataQuality=shiftDataQuality;window.shiftDayPhrase=shiftDayPhrase;
 function shiftCity(v){return String(v||"").split(",")[0].trim()}
 function shiftRouteRisk(r,signals,today){
  r=r||{};signals=signals||{};
