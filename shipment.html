@@ -168,7 +168,7 @@ function statusSentence(r){
  if(stage(r)==="Planned")return ref+" is planned"+(r.origin&&dest?" from "+r.origin+" to "+dest:dest?" to "+dest:"")+(r.plannedDeparture?", departing "+fmtFull(r.plannedDeparture):"")+".";
  return ref+" needs a status update.";
 }
-/* SHIFT route risk, readiness, waiting time and data quality.
+/* SHIFT route risk, readiness and waiting time.
    Plain rules from shipment data, weather and public reporting.
    No AI claim. Shared by workspace and shipment pages. */
 function shiftEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -223,19 +223,6 @@ function shiftReadiness(r){
  ];
  var missing=checks.filter(function(c){return !c.ok});
  return {checks:checks,missing:missing,ready:missing.length===0};
-}
-function shiftDataQuality(rows,fields){
- rows=rows||[];fields=fields||[];
- if(!rows.length||!fields.length)return {percent:0,filled:0,total:0,missingByField:[],sentence:"No shipments loaded yet."};
- var filled=0,total=rows.length*fields.length,counts={};
- fields.forEach(function(k){counts[k]=0});
- rows.forEach(function(r){fields.forEach(function(k){if(shiftFilled(r,k))filled++;else counts[k]++})});
- var percent=Math.round(filled/total*100);
- var missingByField=fields.filter(function(k){return counts[k]>0}).map(function(k){return {field:k,count:counts[k]}}).sort(function(a,b){return b.count-a.count||a.field.localeCompare(b.field)});
- var labels={reference:"reference",carrier:"carrier",origin:"origin",destination:"destination",mode:"transport mode",status:"status",eta:"arrival date",plannedDeparture:"planned departure",actualDeparture:"actual departure",actualDelivery:"actual delivery",tracking:"tracking ID",container:"container number",billOfLading:"Bill of Lading",bookingReference:"booking reference",awb:"Air Waybill",consignmentNumber:"consignment number",trackingUrl:"tracking URL",vessel:"vessel",service:"service",exporter:"exporter",consignee:"consignee",notifyParty:"notify party",invoiceNumber:"invoice number",invoiceDate:"invoice date",goodsDescription:"goods description",hsCode:"HS code",quantity:"quantity",unit:"unit",unitValue:"unit value",currency:"currency",totalValue:"total value",incoterms:"Incoterms",packageCount:"package count",grossWeight:"gross weight",netWeight:"net weight",freightTerms:"freight terms",exporterAddress:"exporter address",consigneeAddress:"consignee address",notifyAddress:"notify address",poReference:"PO reference",paymentTerms:"payment terms",countryOfOrigin:"country of origin",marksNumbers:"marks and numbers",sealNumber:"seal number",volume:"volume",dangerousGoods:"dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"place of issue",signedBy:"signed by",cost:"freight cost"};
- var top=missingByField.slice(0,3).map(function(m){return (labels[m.field]||m.field)+" missing on "+m.count+(m.count===1?" shipment":" shipments")});
- var sentence="Data is "+percent+" percent complete across "+fields.length+" fields."+(top.length?" Missing most often: "+top.join(", ")+".":" Every field is filled.");
- return {percent:percent,filled:filled,total:total,missingByField:missingByField,sentence:sentence};
 }
 function shiftCity(v){return String(v||"").split(",")[0].trim()}
 function shiftRouteRisk(r,signals,today){
@@ -351,7 +338,6 @@ function paintHeader(){
  $("deliverySection").hidden=!delivered;
  $("trackingForm").hidden=delivered;
  if(delivered){const dest=String(row.destination||"").split(",")[0].trim();$("deliveryText").textContent="Delivered"+(dest?" in "+dest:"")+(row.actualDelivery?" on "+fmtFull(row.actualDelivery):"")+".";$("actualDeliveryInput").value=isoDateValue(row.actualDelivery);$("receivedBy").value=row.receivedBy||"";$("podNote").value=row.podNote||"";$("trackingNote").textContent="";}
- else if(row._demoFields&&row._demoFields.length)$("trackingNote").textContent="DEMO email update applied to: "+row._demoFields.join(", ")+". Undo it in Tracking, Email updates.";
  else $("trackingNote").textContent="Carrier updates are not connected yet.";
 }
 function findData(){

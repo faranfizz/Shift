@@ -539,10 +539,10 @@ body.workspace-page .viewIntro p,body.workspace-page .quiet,body.workspace-page 
 .trackingSetup p{font-size:15px;line-height:1.65;color:#394238;max-width:680px;margin:0 0 12px}
 .trackingSetup .trackingIds{color:#697265;font-size:14px}
 .connectBtn{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:4px 0;font-size:15px;font-weight:650;cursor:pointer}
-.emailMockHead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
-.emailMockHead h4{margin:0 0 6px;font-size:17px;color:#20251f}
-.emailMockHead p{margin:0;font-size:14px;color:#697265}
-.demoTag{font-size:11px;font-weight:700;letter-spacing:.08em;color:#b3541e}
+.emailHead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.emailHead h4{margin:0 0 6px;font-size:17px;color:#20251f}
+.emailHead p{margin:0;font-size:14px;color:#697265}
+.emailSetup{margin:18px 0}.emailSetup label{display:block;font-size:14px;color:#20251f}.emailSetup input{display:block;width:min(520px,100%);margin:8px 0;padding:10px 12px;border:1px solid #cfd6cb;border-radius:8px;font:14px system-ui,Arial,sans-serif}.emailError{color:#b3541e;font-size:14px}
 .emailRow{padding:14px 0;border-bottom:1px solid #e4e0d6;transition:background-color .15s ease,padding-left .15s ease}
 .emailRow:hover{background:#efece3;padding-left:12px}
 .emailRow strong{color:#20251f;font-size:15px}
@@ -559,8 +559,6 @@ body.workspace-page .viewIntro p,body.workspace-page .quiet,body.workspace-page 
 .emailSent{margin-top:18px}
 @media(prefers-reduced-motion:reduce){.emailRow{transition:none}}
 .comingLater{color:#7b8378;font-size:13px;margin-left:10px}
-.dataSentence{font-size:16px;color:#20251f;margin:20px 0 4px}
-.qualityLine{font-size:15px;color:#41483f;margin:18px 0 0}
 .riskBlock{padding:14px 0;border-bottom:1px solid #e4e0d6}
 .riskBlock h4{margin:0 0 8px;font-size:15px}
 .riskBlock p{font-size:15px;line-height:1.6;color:#20251f;margin:0 0 8px}
@@ -635,17 +633,17 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div class="workspaceView active" id="view-overview">
 <div class="calmTop"><h1 class="greeting" id="greeting"></h1><p class="calmDate" id="calmDate"></p>
 <p class="calmSummary" id="overviewStatement"></p>
-<div class="calmActions" id="drop" hidden><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="Upload a shipment spreadsheet" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database.</p><p class="qualityLine" id="dataQualityLine"></p></div>
+<div class="calmActions" id="drop" hidden><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="Upload a shipment spreadsheet" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database.</p></div>
 <section class="arrivalsWrap" data-needs-data id="arrivalsWrap" aria-label="Arrivals by week"><div class="arrivalsHead"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalsLegend"><span><span class="legendDot ok"></span>On track</span><span><span class="legendDot risk"></span>Needs attention</span></div></div><div class="chartScroll"><div class="chartInner"><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div></div></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
 <section class="calmSection" data-needs-data><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div></section>
 <section class="calmSection" data-needs-data><div class="calmHead"><h3>Upcoming</h3><button type="button" class="inlineLink" data-open-view="planning">Planning</button></div><div id="overviewPlanning"><p class="quiet">No upcoming shipments yet.</p></div></section>
 <section class="calmSection" data-needs-data><div class="calmHead"><h3>In transit</h3><button type="button" class="inlineLink" data-open-view="tracking">Tracking</button></div><div id="overviewTracking"><p class="quiet">No shipments in transit yet.</p></div></section>
 <section class="calmSection" data-needs-data><div class="calmHead"><h3>Delivered</h3><button type="button" class="inlineLink" data-open-view="data">All shipments</button></div><div id="overviewDelivered"><p class="quiet">No delivered shipments yet.</p></div></section>
-</div><div class="workspaceView" id="view-planning"><div class="viewIntro"><div><h3>Planning</h3><p>Upcoming departures and what is missing.</p></div><span class="viewCount" id="planningViewCount">0 shipments</span></div><section class="calmSection planningAttention"><h3>Needs your attention</h3><div id="planningAttention"><p class="quiet">Nothing needs your attention right now.</p></div></section>
-<div class="planningTools"><section class="planningRegister"><div class="sectionLine"><h4>Upcoming shipments</h4><span>Planned departure</span></div><div id="planningList" class="shipmentList"><p class="quiet">No upcoming shipments.</p></div></section><section class="planningLower"><div><div class="sectionLine"><h4>Departure schedule</h4><span>By planned date</span></div><div id="planningSchedule" class="scheduleList"><p class="quiet">No scheduled departures.</p></div></div><div><div class="sectionLine"><h4>Readiness review</h4><span>Information to complete</span></div><div id="readinessList" class="readinessList"><p class="quiet">No shipments to review.</p></div></div></section></div></div><div class="workspaceView" id="view-tracking"><div class="viewIntro"><div><h3>Tracking</h3><p id="trackingCoverage">No shipments loaded yet.</p></div><span class="viewCount" id="trackingViewCount">0 shipments</span></div>
+</div><div class="workspaceView" id="view-planning"><div class="viewIntro"><div><h3>Planning</h3><p>Upcoming departures and what is missing.</p></div></div><section class="calmSection planningAttention"><h3>Needs your attention</h3><div id="planningAttention"><p class="quiet">Nothing needs your attention right now.</p></div></section>
+<div class="planningTools"><section class="planningRegister"><div class="sectionLine"><h4>Upcoming shipments</h4><span>Planned departure</span></div><div id="planningList" class="shipmentList"><p class="quiet">No upcoming shipments.</p></div></section><section class="planningLower"><div><div class="sectionLine"><h4>Departure schedule</h4><span>By planned date</span></div><div id="planningSchedule" class="scheduleList"><p class="quiet">No scheduled departures.</p></div></div><div><div class="sectionLine"><h4>Readiness review</h4><span>Information to complete</span></div><div id="readinessList" class="readinessList"><p class="quiet">No shipments to review.</p></div></div></section></div></div><div class="workspaceView" id="view-tracking"><div class="viewIntro"><div><h3>Tracking</h3></div></div>
 <section class="trackingSetup">
 <p class="trackingIds">Ocean needs a container number, Bill of Lading or booking reference. Air needs an Air Waybill. Road and rail need a consignment or carrier tracking number.</p>
-<div id="emailMockRoot"></div>
+<div id="emailRoot"></div>
 </section>
 <div class="sectionLine trackingListHeading"><h4>Shipments</h4><span>Open a shipment to add or check its identifier</span></div><div id="trackingList" class="shipmentList"><p class="quiet">No shipment data loaded.</p></div></div>
 <div class="workspaceView" id="view-intelligence">
@@ -665,10 +663,9 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div id="documentSheet" class="documentPage docSheet"><p class="docEmpty">Choose a shipment and the document will appear here.</p></div>
 <textarea id="documentPreview" hidden></textarea>
 </div>
-</div></div><div class="workspaceView" id="view-data"><div class="viewIntro"><div><h3>Data</h3><p>Your spreadsheet itself. Edit any field by hand.</p></div><span class="viewCount" id="rowCount">0 shipments</span></div><div class="sourceActions"><button class="sourceAction" id="editData">Edit data</button><button class="sourceAction" id="export">Export spreadsheet</button><button class="sourceAction" id="reset">Start a new register</button></div>
-<p class="dataSentence" id="dataSentence">No shipments loaded yet.</p>
+</div></div><div class="workspaceView" id="view-data"><div class="viewIntro"><div><h3>Data</h3></div></div><div class="sourceActions"><button class="sourceAction" id="editData">Edit data</button><button class="sourceAction" id="export">Export spreadsheet</button><button class="sourceAction" id="reset">Start a new register</button></div>
 <div class="dataTools"><label>Search shipments<input id="dataSearch" type="search" placeholder="Reference, route, carrier, goods"></label><label>Show<select id="dataFilter"><option value="all">All shipments</option><option value="attention">Needs attention</option><option value="planning">Planning</option><option value="active">In transit</option><option value="delivered">Delivered</option><option value="unknown">Needs a status</option></select></label></div>
-<div class="tabs"><button class="tab active" data-tab="clean">Shipments</button><button class="tab" data-tab="original">Original values</button><button class="tab" data-tab="issues">Needs attention</button></div><div class="tableScroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="belowTable"><span id="tableNote">Original uploaded values remain available.</span> <button type="button" id="dataShowMore" hidden>Show more</button></div></div>
+<div class="tabs"><button class="tab active" data-tab="clean">Shipments</button><button class="tab" data-tab="original">Original values</button><button class="tab" data-tab="issues">Needs attention</button></div><div class="tableScroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="belowTable"><button type="button" id="dataShowMore" hidden>Show more</button></div></div>
 <aside class="shipmentDetail" id="shipmentDetail" hidden aria-live="polite"><div class="detailTop"><div><span class="eyebrow">SHIPMENT RECORD</span><h3 id="detailReference">Shipment</h3></div><button class="detailClose" id="closeDetail" aria-label="Close shipment details">×</button></div><div class="detailRoute" id="detailRoute"></div><div class="detailMeta" id="detailMeta"></div><p class="detailFoot">Values shown here come from the uploaded file. Carrier updates are not connected for this shipment.</p></aside>
 </div></main></div></section>
 
@@ -693,7 +690,7 @@ const sampleRows=buildSampleRows().map(r=>Object.assign({
  volume:"12.5 CBM",dangerousGoods:"Not dangerous goods",vgmWeight:r.grossWeight,placeOfIssue:r.origin,signedBy:r.exporter,
  freightTerms:"Freight prepaid"
 },r));
-let original=[],cleaned=[],currentTab="clean",registerId="",registerName="",dataEditing=false,emailMock=null,dataQuery="",dataFilter="all",dataLimit=100;const aliases={"reference":["reference","shipmentid","shipment","shipmentreference","orderid","trackingnumber","awb","waybill","consignmentnumber"],"carrier":["carrier","shippingline","shippingcompany","provider","transportercode","freightforwarder","forwarder"],"origin":["origin","originport","pol","from","originlocation","pickup","portofloading","loadingport","portofdeparture","departureport","shipfrom"],"destination":["destination","destinationport","pod","to","destinationlocation","deliverylocation","portofdischarge","dischargeport","portofarrival","arrivalport","shipto"],"mode":["mode","transportmode","shipmentmode","transport"],"status":["status","shipmentstatus","deliverystatus"],"eta":["eta","etadate","estimatedarrival","estimatedarrivaldate","arrivaldate","expectedarrival","deliverydate","expecteddelivery","promiseddate"],"cost":["cost","freightcost","freightcharges","freightcharge","amount","charge"],"plannedDeparture":["planneddeparture","planneddeparturedate","scheduleddeparture","scheduleddeparturedate","etd","etddate","estimateddeparture","departuredate","plannedshipdate"],"actualDeparture":["actualdeparture","actualdeparturedate","actualdeparturetime","actualshipdate","actualpickupdate","actualdispatchdate","departureactual","atd"],"actualDelivery":["actualdelivery","actualdeliverydate","deliveryconfirmeddate","proofofdeliverydate","delivereddate","poddate","deliveryactual"],"tracking":["tracking","trackingnumber","trackingreference","trackingid","trackingcode","carriertrackingnumber"],"container":["containernumber","container","containerid"],"billOfLading":["billoflading","billofladingnumber","blnumber","bolnumber","bol","bl"],"bookingReference":["bookingreference","bookingnumber","bookingno","shippingbooking"],"awb":["airwaybill","airwaybillnumber","airwaybillno","awb"],"consignmentNumber":["consignmentnumber","consignmentnote","pronumber","pro"],"trackingUrl":["trackingurl","carriertrackingurl","trackinglink","carriertrackinglink"],"vessel":["vessel","vesselname","shipname"],"service":["service","vesselservice","voyage","voyagenumber","voyageno","flightnumber","flight"],"exporter":["exporter","exportername","seller","shipper","shippername","supplier","suppliername"],"consignee":["consignee","consigneename","buyer","receiver","customer","customername"],"notifyParty":["notifyparty","notify","notifyname"],"invoiceNumber":["invoicenumber","invoiceno","invoice"],"invoiceDate":["invoicedate","dateofinvoice"],"goodsDescription":["goodsdescription","descriptionofgoods","productdescription","commodity","product","goods","description","itemdescription"],"hsCode":["hscode","hs","harmonizedcode","tariffcode","commoditycode"],"quantity":["quantity","qty","units"],"unit":["unit","uom","unitofmeasure"],"unitValue":["unitvalue","unitprice","priceperunit"],"currency":["currency","currencycode"],"totalValue":["totalvalue","invoiceamount","totalamount","amount"],"incoterms":["incoterms","incoterm","deliveryterms"],"packageCount":["packagecount","numberofpackages","noofpackages","numpackages","packages","packagesnos","pieces"],"grossWeight":["grossweight","grossweightkg","weight","weightkg","weightkgs","totalweight"],"netWeight":["netweight","netweightkg"],"freightTerms":["freightterms","freightpaymentterms"],"exporterAddress":["exporteraddress","selleraddress","shipperaddress","supplieraddress"],"consigneeAddress":["consigneeaddress","buyeraddress","receiveraddress","customeraddress"],"notifyAddress":["notifyaddress","notifypartyaddress"],"poReference":["poreference","ponumber","purchaseorder","purchaseordernumber","contractreference","orderreference"],"paymentTerms":["paymentterms","termsofpayment"],"countryOfOrigin":["countryoforigin","originofgoods","goodsoforigin"],"marksNumbers":["marksandnumbers","marksnumbers","marks","shippingmarks"],"sealNumber":["sealnumber","seal","containerseal"],"volume":["volume","volumecbm","cbm","cubicmetres","cubicmeters"],"dangerousGoods":["dangerousgoods","dgdeclaration","hazardousgoods","unclass"],"vgmWeight":["vgm","vgmweight","verifiedgrossmass"],"placeOfIssue":["placeofissue","issuedat","issueplace"],"signedBy":["signedby","signatory","authorisedsignatory","authorizedsignatory"]};
+let original=[],cleaned=[],currentTab="clean",registerId="",registerName="",dataEditing=false,dataQuery="",dataFilter="all",dataLimit=100;const aliases={"reference":["reference","shipmentid","shipment","shipmentreference","orderid","trackingnumber","awb","waybill","consignmentnumber"],"carrier":["carrier","shippingline","shippingcompany","provider","transportercode","freightforwarder","forwarder"],"origin":["origin","originport","pol","from","originlocation","pickup","portofloading","loadingport","portofdeparture","departureport","shipfrom"],"destination":["destination","destinationport","pod","to","destinationlocation","deliverylocation","portofdischarge","dischargeport","portofarrival","arrivalport","shipto"],"mode":["mode","transportmode","shipmentmode","transport"],"status":["status","shipmentstatus","deliverystatus"],"eta":["eta","etadate","estimatedarrival","estimatedarrivaldate","arrivaldate","expectedarrival","deliverydate","expecteddelivery","promiseddate"],"cost":["cost","freightcost","freightcharges","freightcharge","amount","charge"],"plannedDeparture":["planneddeparture","planneddeparturedate","scheduleddeparture","scheduleddeparturedate","etd","etddate","estimateddeparture","departuredate","plannedshipdate"],"actualDeparture":["actualdeparture","actualdeparturedate","actualdeparturetime","actualshipdate","actualpickupdate","actualdispatchdate","departureactual","atd"],"actualDelivery":["actualdelivery","actualdeliverydate","deliveryconfirmeddate","proofofdeliverydate","delivereddate","poddate","deliveryactual"],"tracking":["tracking","trackingnumber","trackingreference","trackingid","trackingcode","carriertrackingnumber"],"container":["containernumber","container","containerid"],"billOfLading":["billoflading","billofladingnumber","blnumber","bolnumber","bol","bl"],"bookingReference":["bookingreference","bookingnumber","bookingno","shippingbooking"],"awb":["airwaybill","airwaybillnumber","airwaybillno","awb"],"consignmentNumber":["consignmentnumber","consignmentnote","pronumber","pro"],"trackingUrl":["trackingurl","carriertrackingurl","trackinglink","carriertrackinglink"],"vessel":["vessel","vesselname","shipname"],"service":["service","vesselservice","voyage","voyagenumber","voyageno","flightnumber","flight"],"exporter":["exporter","exportername","seller","shipper","shippername","supplier","suppliername"],"consignee":["consignee","consigneename","buyer","receiver","customer","customername"],"notifyParty":["notifyparty","notify","notifyname"],"invoiceNumber":["invoicenumber","invoiceno","invoice"],"invoiceDate":["invoicedate","dateofinvoice"],"goodsDescription":["goodsdescription","descriptionofgoods","productdescription","commodity","product","goods","description","itemdescription"],"hsCode":["hscode","hs","harmonizedcode","tariffcode","commoditycode"],"quantity":["quantity","qty","units"],"unit":["unit","uom","unitofmeasure"],"unitValue":["unitvalue","unitprice","priceperunit"],"currency":["currency","currencycode"],"totalValue":["totalvalue","invoiceamount","totalamount","amount"],"incoterms":["incoterms","incoterm","deliveryterms"],"packageCount":["packagecount","numberofpackages","noofpackages","numpackages","packages","packagesnos","pieces"],"grossWeight":["grossweight","grossweightkg","weight","weightkg","weightkgs","totalweight"],"netWeight":["netweight","netweightkg"],"freightTerms":["freightterms","freightpaymentterms"],"exporterAddress":["exporteraddress","selleraddress","shipperaddress","supplieraddress"],"consigneeAddress":["consigneeaddress","buyeraddress","receiveraddress","customeraddress"],"notifyAddress":["notifyaddress","notifypartyaddress"],"poReference":["poreference","ponumber","purchaseorder","purchaseordernumber","contractreference","orderreference"],"paymentTerms":["paymentterms","termsofpayment"],"countryOfOrigin":["countryoforigin","originofgoods","goodsoforigin"],"marksNumbers":["marksandnumbers","marksnumbers","marks","shippingmarks"],"sealNumber":["sealnumber","seal","containerseal"],"volume":["volume","volumecbm","cbm","cubicmetres","cubicmeters"],"dangerousGoods":["dangerousgoods","dgdeclaration","hazardousgoods","unclass"],"vgmWeight":["vgm","vgmweight","verifiedgrossmass"],"placeOfIssue":["placeofissue","issuedat","issueplace"],"signedBy":["signedby","signatory","authorisedsignatory","authorizedsignatory"]};
 const normal=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function pick(row,key){const keys=Object.keys(row);for(const a of aliases[key]){const found=keys.find(k=>normal(k)===normal(a));if(found!=null&&row[found]!==""&&row[found]!=null)return row[found]}return ""}
 const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
 function isoDateValue(v){
@@ -972,10 +969,6 @@ function render(){
  const planning=cleaned.filter(r=>stageOf(r)==="planning").sort(byDate),active=cleaned.filter(r=>stageOf(r)==="active").sort(byDate),delivered=cleaned.filter(r=>stageOf(r)==="delivered").sort((a,b)=>byDate(b,a)),unknown=cleaned.filter(r=>stageOf(r)==="unknown");
  const attention=sortedAttention(cleaned);
  const attentionCount=cleaned.filter(needsAttentionNow).length;
- const sentence=document.getElementById("dataSentence");
- const quality=(typeof window!=="undefined"&&window.shiftDataQuality)?window.shiftDataQuality(cleaned,Object.keys(aliases)):{sentence:""};if(sentence)sentence.textContent=cleaned.length?cleaned.length+" shipment"+(cleaned.length===1?"":"s")+". "+(attentionCount?attentionCount+" need"+(attentionCount===1?"s":"")+" attention.":"Nothing needs attention.")+" "+quality.sentence:"No shipments loaded yet.";const qualityLine=document.getElementById("dataQualityLine");if(qualityLine)qualityLine.textContent=cleaned.length?quality.sentence:"";
- document.getElementById("rowCount").textContent=cleaned.length+" shipment"+(cleaned.length===1?"":"s");
- document.getElementById("tableNote").textContent=currentTab==="issues"?"Shipments that need attention, in the same order as the overview.":currentTab==="original"?"Original values from the uploaded spreadsheet.":dataEditing?"Edit any field. Changes save in this browser as you leave each field.":"Your spreadsheet, cleaned into standard fields. Choose Edit data to change any field.";
  const showMore=document.getElementById("dataShowMore");
  if(showMore){const total=(typeof dataVisibleTotal==="number"?dataVisibleTotal:cleaned.length);showMore.hidden=total<=dataLimit;showMore.textContent="Show more ("+Math.min(dataLimit,total)+" of "+total+" shown)"}
  const now=new Date(),hour=now.getHours();
@@ -993,10 +986,7 @@ function render(){
  document.getElementById("overviewDelivered").innerHTML=delivered.length?delivered.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No delivered shipments yet.</p>";
  document.getElementById("planningList").innerHTML=planning.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned date</span><span>Stage</span></div>"+planning.map(r=>rowButton(r,"planning")).join(""):"<p class='quiet'>No future shipments were identified. Booked, pending, preparing and planned statuses appear here.</p>";
  document.getElementById("trackingList").innerHTML=cleaned.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Supplied ETA</span><span>Tracking details</span></div>"+cleaned.map(r=>{const ids=[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].filter(Boolean);const ready=ids.length>0;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(r.eta?displayDate(r.eta):"Date not supplied")+"</span><span class='shipState "+(ready?"active":"unknown")+"'>"+(ready?esc(ids.length+" identifier"+(ids.length===1?"":"s")):"Add identifier")+"</span></button>"}).join(""):"<p class='quiet'>No shipment data loaded. Import a spreadsheet to start tracking readiness.</p>";
- const readyCount=cleaned.filter(r=>[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].some(Boolean)).length;
- document.getElementById("trackingCoverage").textContent=cleaned.length?readyCount+" of "+cleaned.length+" shipment"+(cleaned.length===1?" has":"s have")+" a carrier identifier.":"No shipments loaded yet.";if(window.shiftRenderEmailMock)window.shiftRenderEmailMock();
- document.getElementById("planningViewCount").textContent=planning.length+" shipment"+(planning.length===1?"":"s");
- document.getElementById("trackingViewCount").textContent=cleaned.length+" shipment"+(cleaned.length===1?"":"s");
+ if(window.shiftRenderEmailConnection)window.shiftRenderEmailConnection();
 }
 function showShipment(ref,sourceRow,fix,rowId){window.location.href="/shipment.html?reg="+encodeURIComponent(registerId)+"&row="+encodeURIComponent(rowId||"")+"&ref="+encodeURIComponent(ref||"")+(sourceRow?"&sourceRow="+encodeURIComponent(sourceRow):"")+(fix?"&fix="+encodeURIComponent(fix):"");}
 document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".workspaceNavBtn").forEach(x=>{x.classList.toggle("active",x===btn);if(x===btn)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});document.querySelectorAll(".workspaceView").forEach(x=>x.classList.toggle("active",x.id==="view-"+btn.dataset.view));document.getElementById("shipmentDetail").hidden=true}));
@@ -1008,7 +998,7 @@ const REGISTER_KEY="shift-register-v2";
 function newRegisterId(){return "reg-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
 function persistRegister(){
  if(!registerId||!cleaned.length)return true;
- try{localStorage.setItem(REGISTER_KEY,JSON.stringify({version:2,id:registerId,name:registerName,rows:cleaned,original:original,emailMock:emailMock,updatedAt:new Date().toISOString()}));return true}
+ try{localStorage.setItem(REGISTER_KEY,JSON.stringify({version:2,id:registerId,name:registerName,rows:cleaned,original:original,updatedAt:new Date().toISOString()}));return true}
  catch(e){toast("This register could not be saved in this browser. Storage may be full. Export your data before closing the page.");return false}
 }
 function clearRegisterStorage(){
@@ -1020,8 +1010,7 @@ function restoreRegisterEarly(){
  try{
   const saved=JSON.parse(localStorage.getItem(REGISTER_KEY)||"null");
   if(saved&&Array.isArray(saved.rows)&&saved.rows.length){
-   emailMock=saved.emailMock||null;
-   loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true,keepEmail:true,originalRows:saved.original});
+   loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true,originalRows:saved.original});
    return true;
   }
  }catch(e){}
@@ -1062,7 +1051,6 @@ function loadRows(rows,name,processed,opts){
  opts=opts||{};
  if(!rows.length)throw new Error("No shipment rows found.");
  if(!document.body.classList.contains("workspace-page")){sessionStorage.setItem("shiftWorkspacePayload",JSON.stringify({rows,name,processed}));window.location.href="/workspace.html";return;}
- if(!opts.keepEmail)emailMock=null;
  registerId=opts.registerId||newRegisterId();
  registerName=name||"Shipment data";
  original=(opts.originalRows&&opts.originalRows.length?opts.originalRows:rows).map(r=>({...r}));
@@ -1160,7 +1148,7 @@ function saveShipment(rowId,patch){
  cleaned[i]={...cleaned[i],...patch,_edited:true};
  recomputeIssues(cleaned[i]);const ok=persistRegister();render();refreshPlanning();refreshDocumentOptions(false);return ok;
 }
-/* SHIFT route risk, readiness, waiting time and data quality.
+/* SHIFT route risk, readiness and waiting time.
    Plain rules from shipment data, weather and public reporting.
    No AI claim. Shared by workspace and shipment pages. */
 function shiftEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -1216,20 +1204,7 @@ function shiftReadiness(r){
  var missing=checks.filter(function(c){return !c.ok});
  return {checks:checks,missing:missing,ready:missing.length===0};
 }
-function shiftDataQuality(rows,fields){
- rows=rows||[];fields=fields||[];
- if(!rows.length||!fields.length)return {percent:0,filled:0,total:0,missingByField:[],sentence:"No shipments loaded yet."};
- var filled=0,total=rows.length*fields.length,counts={};
- fields.forEach(function(k){counts[k]=0});
- rows.forEach(function(r){fields.forEach(function(k){if(shiftFilled(r,k))filled++;else counts[k]++})});
- var percent=Math.round(filled/total*100);
- var missingByField=fields.filter(function(k){return counts[k]>0}).map(function(k){return {field:k,count:counts[k]}}).sort(function(a,b){return b.count-a.count||a.field.localeCompare(b.field)});
- var labels={reference:"reference",carrier:"carrier",origin:"origin",destination:"destination",mode:"transport mode",status:"status",eta:"arrival date",plannedDeparture:"planned departure",actualDeparture:"actual departure",actualDelivery:"actual delivery",tracking:"tracking ID",container:"container number",billOfLading:"Bill of Lading",bookingReference:"booking reference",awb:"Air Waybill",consignmentNumber:"consignment number",trackingUrl:"tracking URL",vessel:"vessel",service:"service",exporter:"exporter",consignee:"consignee",notifyParty:"notify party",invoiceNumber:"invoice number",invoiceDate:"invoice date",goodsDescription:"goods description",hsCode:"HS code",quantity:"quantity",unit:"unit",unitValue:"unit value",currency:"currency",totalValue:"total value",incoterms:"Incoterms",packageCount:"package count",grossWeight:"gross weight",netWeight:"net weight",freightTerms:"freight terms",exporterAddress:"exporter address",consigneeAddress:"consignee address",notifyAddress:"notify address",poReference:"PO reference",paymentTerms:"payment terms",countryOfOrigin:"country of origin",marksNumbers:"marks and numbers",sealNumber:"seal number",volume:"volume",dangerousGoods:"dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"place of issue",signedBy:"signed by",cost:"freight cost"};
- var top=missingByField.slice(0,3).map(function(m){return (labels[m.field]||m.field)+" missing on "+m.count+(m.count===1?" shipment":" shipments")});
- var sentence="Data is "+percent+" percent complete across "+fields.length+" fields."+(top.length?" Missing most often: "+top.join(", ")+".":" Every field is filled.");
- return {percent:percent,filled:filled,total:total,missingByField:missingByField,sentence:sentence};
-}
-window.shiftDataQuality=shiftDataQuality;window.shiftDayPhrase=shiftDayPhrase;
+window.shiftDayPhrase=shiftDayPhrase;
 function shiftCity(v){return String(v||"").split(",")[0].trim()}
 function shiftRouteRisk(r,signals,today){
  r=r||{};signals=signals||{};
@@ -1329,7 +1304,6 @@ function refreshPlanning(){
  const rows=cleaned.filter(r=>stageOf(r)==="planning").sort((a,b)=>(parseShiftDate(a.plannedDeparture)?.getTime()||Infinity)-(parseShiftDate(b.plannedDeparture)?.getTime()||Infinity));
  const row=r=>{const ready=shiftReadiness(r).ready;return "<button class='shipmentRow' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' type='button'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Not assigned")+"</span><span class='shipDate'>"+esc(r.plannedDeparture?displayDate(r.plannedDeparture):"Not scheduled")+"</span><span class='shipState'>"+(ready?"Ready to depart":"Not ready")+"</span></button>"};
  list.innerHTML=rows.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned departure</span><span>Readiness</span></div>"+rows.map(row).join(""):"<p class='quiet'>No upcoming shipments.</p>";
- if($("planningViewCount"))$("planningViewCount").textContent=rows.length+" shipment"+(rows.length===1?"":"s");
  const dated=rows.filter(r=>r.plannedDeparture);
  schedule.innerHTML=dated.length?dated.map(r=>"<button type='button' class='scheduleItem' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='scheduleDate'>"+esc(displayDate(r.plannedDeparture))+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span></button>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";
  readiness.innerHTML=rows.length?rows.map(r=>{
@@ -1634,99 +1608,183 @@ function setupRouteUpdates(){
  const intelParam=new URLSearchParams(location.search).get("intel");
  if(intelParam&&!query.dataset.intelDone){query.dataset.intelDone="1";query.value=intelParam;searchIntel()}
 }
-function mockDatePlus(iso,days){const base=isoDateValue(iso)?parseShiftDate(iso):new Date();const d=new Date(base);d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function mockCarrierEmail(r){const name=String(r.carrier||"carrier").toLowerCase().replace(/[^a-z0-9]+/g,"");return "updates@"+(name||"carrier")+".example"}
-function mockIdentifier(r){return r.container||r.awb||r.consignmentNumber||r.billOfLading||r.bookingReference||r.tracking||""}
-function buildMockEmails(){
- if(!cleaned.length)return [];
- const byStage=st=>cleaned.find(r=>stageOf(r)===st);
- const attention=typeof sortedAttention==="function"?sortedAttention(cleaned)[0]:null;
- const booking=byStage("planning")||cleaned[0];
- const dispatch=cleaned.find(r=>stageOf(r)==="active"&&r!==attention)||byStage("active")||cleaned[0];
- const delay=attention||cleaned.find(r=>/delay|risk/i.test(r.status||""))||cleaned[0];
- const delivered=byStage("delivered")||cleaned[cleaned.length-1];
- const emails=[];
- if(booking)emails.push({id:"booking-"+booking._rowId,kind:"Booking confirmation",rowId:booking._rowId,sender:mockCarrierEmail(booking),subject:"Booking confirmed for "+(booking.reference||"your shipment")+", "+(booking.origin||"origin")+" to "+(booking.destination||"destination"),change:"Set status to Booked"+(booking.bookingReference?", booking reference "+booking.bookingReference:"")+".",patch:{status:"Booked"},eventTitle:"Booking confirmed by email"});
- if(dispatch)emails.push({id:"dispatch-"+dispatch._rowId,kind:"Dispatch notice",rowId:dispatch._rowId,sender:mockCarrierEmail(dispatch),subject:(dispatch.reference||"Shipment")+" has departed "+(dispatch.origin||"origin"),change:"Set status to In transit"+(mockIdentifier(dispatch)?" and tracking ID to "+mockIdentifier(dispatch):"")+".",patch:Object.assign({status:"In transit"},mockIdentifier(dispatch)?{tracking:mockIdentifier(dispatch)}:{}),eventTitle:"Dispatch notice received"});
- if(delay){const newEta=mockDatePlus(delay.eta,3);emails.push({id:"delay-"+delay._rowId,kind:"Carrier delay update",rowId:delay._rowId,sender:mockCarrierEmail(delay),subject:"Revised arrival for "+(delay.reference||"your shipment")+" into "+(delay.destination||"destination"),change:"Move estimated arrival to "+displayDate(newEta)+" and set status to Delayed.",patch:{eta:newEta,status:"Delayed"},eventTitle:"Carrier revised the arrival date"})}
- if(delivered)emails.push({id:"delivery-"+delivered._rowId,kind:"Delivery confirmation",rowId:delivered._rowId,sender:mockCarrierEmail(delivered),subject:(delivered.reference||"Shipment")+" delivered to "+(delivered.destination||"destination"),change:"Set status to Delivered and actual delivery to "+displayDate(delivered.actualDelivery||delivered.eta||mockDatePlus("",0))+".",patch:{status:"Delivered",actualDelivery:isoDateValue(delivered.actualDelivery)||isoDateValue(delivered.eta)||mockDatePlus("",0)},eventTitle:"Delivery confirmed by email"});
- const seen=new Set();return emails.filter(e=>{if(seen.has(e.id))return false;seen.add(e.id);return true});
+/* Email connection. Real OAuth, client side only.
+   The user pastes their own Google or Microsoft OAuth client ID.
+   It is stored in localStorage on this device only.
+   Access tokens stay in memory for this session and are never sent to a SHIFT server. */
+let emailConnection={provider:"",token:"",account:"",messages:[],matches:[],applied:{},busy:false,error:""};
+let msalInstance=null;
+function emailClientId(provider){try{return localStorage.getItem("shift-email-client-"+provider)||""}catch(e){return ""}}
+function saveEmailClientId(provider,value){try{if(value)localStorage.setItem("shift-email-client-"+provider,value);else localStorage.removeItem("shift-email-client-"+provider)}catch(e){}}
+function loadScriptOnce(src){return new Promise(function(resolve,reject){if(document.querySelector("script[src='"+src+"']")){resolve();return}const s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){resolve()};s.onerror=function(){reject(new Error("Could not load the sign in library. Check your connection and try again."))};document.head.appendChild(s)})}
+function shiftEmailNorm(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function shiftEmailIdentifiers(r){return ["reference","tracking","container","awb","billOfLading","bookingReference","consignmentNumber"].map(function(k){return String((r&&r[k])||"").trim()}).filter(function(v){return shiftEmailNorm(v).length>=4})}
+function shiftEmailExtract(text){
+ const body=String(text||"");const patch={};const notes=[];
+ if(/\b(delivered|delivery confirmed|proof of delivery)\b/i.test(body)&&!/\b(not delivered|undelivered|delivery failed)\b/i.test(body)){patch.status="Delivered";notes.push("Set status to Delivered")}
+ else if(/\bcustoms hold\b/i.test(body)){patch.status="Customs hold";notes.push("Set status to Customs hold")}
+ else if(/\b(delayed|delay|revised arrival|new arrival date)\b/i.test(body)){patch.status="Delayed";notes.push("Set status to Delayed")}
+ else if(/\bout for delivery\b/i.test(body)){patch.status="Out for delivery";notes.push("Set status to Out for delivery")}
+ else if(/\b(departed|dispatched|in transit|on its way|shipped)\b/i.test(body)){patch.status="In transit";notes.push("Set status to In transit")}
+ else if(/\b(booking confirmed|booked)\b/i.test(body)){patch.status="Booked";notes.push("Set status to Booked")}
+ const lines=body.split(/\n|(?<=[.!?])\s+/);
+ for(const line of lines){
+  if(!/\b(eta|estimated arrival|arrival date|arrive|arriving|delivery date|expected delivery)\b/i.test(line))continue;
+  const m=line.match(/\b(\d{4}-\d{2}-\d{2})\b/)||line.match(/\b(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})\b/i)||line.match(/\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4})\b/i);
+  if(!m)continue;
+  const d=new Date(m[1]);if(isNaN(d.getTime()))continue;
+  const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  patch.eta=iso;notes.push("Set arrival date to "+displayDate(iso));break;
+ }
+ return {patch:patch,change:notes.join(". ")+(notes.length?".":"")};
 }
-let emailComposeRowId="",emailComposeDraft="";
-function emailComposeText(r){
- if(!r)return "";
- const id=mockIdentifier(r);
- return "Hello "+(r.carrier||"team")+",\n\nPlease share the latest update on "+(r.reference||"our shipment")+" from "+(r.origin||"origin")+" to "+(r.destination||"destination")+(id?" ("+id+")":"")+".\n\nCurrent status in our register is "+(r.status||"not supplied")+(r.eta?", with estimated arrival "+displayDate(r.eta):"")+". Please confirm if that is still correct, and let us know the next step.\n\nThank you.";
+function shiftEmailMatch(messages,rows){
+ const out=[];
+ (messages||[]).forEach(function(msg){
+  const hay=shiftEmailNorm((msg.subject||"")+" "+(msg.body||""));
+  (rows||[]).forEach(function(r){
+   const hit=shiftEmailIdentifiers(r).find(function(id){return hay.indexOf(shiftEmailNorm(id))>=0});
+   if(!hit)return;
+   const found=shiftEmailExtract((msg.subject||"")+"\n"+(msg.body||""));
+   out.push({id:String(msg.id||"")+"|"+(r._rowId||r.reference||""),messageId:msg.id,rowId:r._rowId,reference:r.reference||"",matchedOn:hit,subject:msg.subject||"(no subject)",from:msg.from||"",date:msg.date||"",patch:found.patch,change:found.change});
+  });
+ });
+ return out;
 }
-function renderEmailMock(force){
- const root=$("emailMockRoot");if(!root)return;
- const state=emailMock||{connected:false,handled:{},sent:[]};
- const emails=state.connected?buildMockEmails():[];
- const signature=JSON.stringify([state.connected,state.handled,(state.sent||[]).length,cleaned.map(r=>[r._rowId,r.reference,r.status,r.eta,r.tracking])]);
- if(!force&&root.dataset.signature===signature&&root.innerHTML)return;
- root.dataset.signature=signature;
- if(!state.connected){
-  root.innerHTML="<div class='emailMockHead'><div><span class='demoTag'>DEMO MOCKUP</span><h4>Email updates</h4><p>Connect email and SHIFT matches booking confirmations, dispatch notices and carrier updates to your shipments. This demo uses a mock mailbox. No real email is read or sent.</p></div><button type='button' class='connectBtn' id='connectEmail'>Connect email</button></div>";
-  $("connectEmail").onclick=()=>{emailMock={connected:true,handled:(emailMock&&emailMock.handled)||{},sent:(emailMock&&emailMock.sent)||[]};persistRegister();renderEmailMock(true);toast("Demo mailbox connected. No real email is being read.")};
+window.shiftEmailMatch=shiftEmailMatch;window.shiftEmailExtract=shiftEmailExtract;
+function gmailBodyText(payload){
+ if(!payload)return "";
+ let text="";
+ const walk=function(part){
+  if(!part)return;
+  if(part.mimeType==="text/plain"&&part.body&&part.body.data){
+   try{text+=atob(part.body.data.replace(/-/g,"+").replace(/_/g,"/"))+"\n"}catch(e){}
+  }
+  (part.parts||[]).forEach(walk);
+ };
+ walk(payload);return text;
+}
+async function fetchGmailMessages(token){
+ const headers={Authorization:"Bearer "+token};
+ const listRes=await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=50&q="+encodeURIComponent("newer_than:90d"),{headers:headers});
+ if(!listRes.ok)throw new Error("Gmail refused the request ("+listRes.status+"). Check the client ID and that Gmail API is enabled for it.");
+ const list=await listRes.json();const ids=(list.messages||[]).map(function(m){return m.id});
+ const messages=[];
+ for(const id of ids){
+  const res=await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/"+encodeURIComponent(id)+"?format=full",{headers:headers});
+  if(!res.ok)continue;
+  const msg=await res.json();const heads={};
+  ((msg.payload&&msg.payload.headers)||[]).forEach(function(h){heads[String(h.name).toLowerCase()]=h.value});
+  messages.push({id:msg.id,subject:heads.subject||"",from:heads.from||"",date:heads.date||"",body:gmailBodyText(msg.payload)||msg.snippet||""});
+ }
+ return messages;
+}
+async function fetchOutlookMessages(token){
+ const url="https://graph.microsoft.com/v1.0/me/messages?$top=50&$select=subject,from,receivedDateTime,bodyPreview,body&$orderby=receivedDateTime%20desc";
+ const res=await fetch(url,{headers:{Authorization:"Bearer "+token}});
+ if(!res.ok)throw new Error("Outlook refused the request ("+res.status+"). Check the client ID and the Mail.Read permission.");
+ const data=await res.json();
+ return (data.value||[]).map(function(m){
+  const raw=(m.body&&m.body.content)||m.bodyPreview||"";
+  const body=(m.body&&/html/i.test(m.body.contentType||""))?raw.replace(/<[^>]+>/g," "):raw;
+  return {id:m.id,subject:m.subject||"",from:(m.from&&m.from.emailAddress&&(m.from.emailAddress.name||m.from.emailAddress.address))||"",date:m.receivedDateTime||"",body:body};
+ });
+}
+async function refreshEmailMatches(){
+ if(!emailConnection.token)return;
+ emailConnection.busy=true;emailConnection.error="";renderEmailConnection(true);
+ try{
+  emailConnection.messages=emailConnection.provider==="gmail"?await fetchGmailMessages(emailConnection.token):await fetchOutlookMessages(emailConnection.token);
+  emailConnection.matches=shiftEmailMatch(emailConnection.messages,cleaned);
+ }catch(e){emailConnection.error=e.message||"Could not read email."}
+ emailConnection.busy=false;renderEmailConnection(true);
+}
+async function connectGmail(clientId){
+ await loadScriptOnce("https://accounts.google.com/gsi/client");
+ await new Promise(function(resolve,reject){
+  const client=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:"https://www.googleapis.com/auth/gmail.readonly",callback:function(resp){
+   if(resp&&resp.access_token){emailConnection={provider:"gmail",token:resp.access_token,account:"Gmail",messages:[],matches:[],applied:{},busy:false,error:""};resolve()}
+   else reject(new Error("Google sign in was cancelled or refused."));
+  },error_callback:function(){reject(new Error("Google sign in was cancelled or refused."))}});
+  client.requestAccessToken({prompt:""});
+ });
+ await refreshEmailMatches();
+}
+async function connectOutlook(clientId){
+ await loadScriptOnce("https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js");
+ msalInstance=new msal.PublicClientApplication({auth:{clientId:clientId,authority:"https://login.microsoftonline.com/common",redirectUri:location.origin+location.pathname},cache:{cacheLocation:"sessionStorage"}});
+ if(msalInstance.initialize)await msalInstance.initialize();
+ const login=await msalInstance.loginPopup({scopes:["Mail.Read"]});
+ let token=login.accessToken;
+ if(!token){const silent=await msalInstance.acquireTokenSilent({scopes:["Mail.Read"],account:login.account});token=silent.accessToken}
+ emailConnection={provider:"outlook",token:token,account:(login.account&&(login.account.username||login.account.name))||"Outlook",messages:[],matches:[],applied:{},busy:false,error:""};
+ await refreshEmailMatches();
+}
+function disconnectEmail(){
+ if(emailConnection.provider==="gmail"&&emailConnection.token&&window.google&&google.accounts&&google.accounts.oauth2)try{google.accounts.oauth2.revoke(emailConnection.token,function(){})}catch(e){}
+ if(msalInstance&&msalInstance.clearCache)try{msalInstance.clearCache()}catch(e){}
+ emailConnection={provider:"",token:"",account:"",messages:[],matches:[],applied:{},busy:false,error:""};
+ renderEmailConnection(true);toast("Email disconnected. The access token was cleared from this session.");
+}
+function renderEmailConnection(force){
+ const root=$("emailRoot");if(!root)return;
+ const origin=location.origin;
+ if(!emailConnection.token){
+  root.innerHTML="<div class='emailHead'><div><h4>Email connection</h4>"
+  +"<p>Connect Gmail or Outlook and SHIFT matches carrier emails to your shipments by reference and tracking ID. Read only. Your token stays in this browser session and is never sent to a SHIFT server.</p></div></div>"
+  +(emailConnection.error?"<p class='emailError'>"+esc(emailConnection.error)+"</p>":"")
+  +"<div class='emailSetup'><label>Gmail client ID<input id='gmailClientId' type='text' autocomplete='off' placeholder='Paste your Google OAuth client ID' value='"+esc(emailClientId("gmail"))+"'></label>"
+  +"<button type='button' class='connectBtn' id='connectGmail'>Connect Gmail</button>"
+  +"<p class='quiet'>Create it in Google Cloud Console, APIs and Services, Credentials, OAuth client ID, Web application. Add "+esc(origin)+" as an authorised JavaScript origin and enable the Gmail API.</p></div>"
+  +"<div class='emailSetup'><label>Outlook client ID<input id='outlookClientId' type='text' autocomplete='off' placeholder='Paste your Microsoft app client ID' value='"+esc(emailClientId("outlook"))+"'></label>"
+  +"<button type='button' class='connectBtn' id='connectOutlook'>Connect Outlook</button>"
+  +"<p class='quiet'>Create it in Microsoft Entra, App registrations. Add "+esc(origin+location.pathname)+" as a single page application redirect URI and the Mail.Read delegated permission.</p></div>"
+  +"<p class='quiet'>The client ID is saved in this browser only, so you paste it once.</p>";
+  const wire=function(provider,btnId,inputId,fn){
+   $(btnId).onclick=async function(){
+    const value=$(inputId).value.trim();
+    if(!value){emailConnection.error="Paste your "+(provider==="gmail"?"Google":"Microsoft")+" client ID first. SHIFT cannot connect without it.";renderEmailConnection(true);return}
+    saveEmailClientId(provider,value);emailConnection.busy=true;emailConnection.error="";
+    try{await fn(value)}catch(e){emailConnection.error=e.message||"Sign in failed.";emailConnection.busy=false;renderEmailConnection(true)}
+   };
+  };
+  wire("gmail","connectGmail","gmailClientId",connectGmail);
+  wire("outlook","connectOutlook","outlookClientId",connectOutlook);
   return;
  }
- if(!cleaned.some(r=>r._rowId===emailComposeRowId))emailComposeRowId=(cleaned[0]&&cleaned[0]._rowId)||"";
- const composeRow=cleaned.find(r=>r._rowId===emailComposeRowId);
- if(!emailComposeDraft)emailComposeDraft=emailComposeText(composeRow);
- const rows=emails.length?emails.map(e=>{
-  const r=cleaned.find(x=>x._rowId===e.rowId);const done=state.handled&&state.handled[e.id];
-  return "<div class='emailRow'><strong>DEMO: "+esc(e.subject)+"</strong><span class='emailMeta'>"+esc(e.kind)+" from "+esc(e.sender)+". Matched to "+esc((r&&r.reference)||"shipment")+", "+esc((r&&r.origin)||"?")+" to "+esc((r&&r.destination)||"?")+".</span><span class='emailChange'>Suggested change: "+esc(e.change)+"</span>"+(done?"<span class='emailHandled'>DEMO update applied. <button type='button' class='emailUndo' data-undo-email='"+esc(e.id)+"'>Undo demo update</button></span>":"<span class='emailActions'><button type='button' data-apply-email='"+esc(e.id)+"'>Apply update</button></span>")+"</div>";
- }).join(""):"<p class='quiet'>Load shipments first. Matched demo updates will appear here.</p>";
- const sent=(state.sent||[]).length?"<div class='emailSent'><h4>Sent updates</h4>"+state.sent.slice().reverse().map(m=>"<div class='emailRow'><strong>"+esc(m.subject)+"</strong><span class='emailMeta'>To "+esc(m.to)+". Demo only, nothing was sent.</span></div>").join("")+"</div>":"";
- root.innerHTML="<div class='emailMockHead'><div><span class='demoTag'>DEMO MOCKUP</span><h4>Demo mailbox connected</h4><p>Matched updates for this register. No real email is read or sent.</p></div><button type='button' class='connectBtn' id='disconnectEmail'>Disconnect</button></div>"
-  +rows
-  +"<div class='emailCompose'><h4>Send an update to the carrier</h4><p>Pick a shipment, check the wording, then send. Demo only.</p>"
-  +"<select id='emailComposeShipment' aria-label='Shipment for carrier update'>"+cleaned.map(r=>"<option value='"+esc(r._rowId)+"'"+(r._rowId===emailComposeRowId?" selected":"")+">"+esc((r.reference||"Shipment")+", "+(r.origin||"?")+" to "+(r.destination||"?"))+"</option>").join("")+"</select>"
-  +"<textarea id='emailComposeText' aria-label='Carrier update message'>"+esc(emailComposeDraft)+"</textarea>"
-  +"<button type='button' id='sendCarrierUpdate'>Send update</button></div>"+sent;
- $("disconnectEmail").onclick=()=>{emailMock={connected:false,handled:state.handled||{},sent:state.sent||[]};persistRegister();renderEmailMock(true);toast("Demo mailbox disconnected.")};
- root.querySelectorAll("[data-apply-email]").forEach(btn=>btn.onclick=()=>{
-  const e=emails.find(x=>x.id===btn.dataset.applyEmail);if(!e)return;
-  const r=cleaned.find(x=>x._rowId===e.rowId);if(!r)return;
-  if(!window.confirm("This is a demo email, not a real carrier update. Apply it to "+(r.reference||"this shipment")+" anyway? "+e.change))return;
-  const previous={};Object.keys(e.patch).forEach(k=>previous[k]=r[k]||"");
-  const demoFields=Array.from(new Set((r._demoFields||[]).concat(Object.keys(e.patch))));
-  const events=(r._events||[]).concat([{title:"DEMO: "+e.eventTitle,date:new Date().toISOString().slice(0,16),note:"DEMO mockup. "+e.subject+". "+e.change,recordedAt:new Date().toISOString(),demo:true}]);
-  emailMock.handled=Object.assign({},emailMock.handled,{[e.id]:{at:new Date().toISOString(),previous:previous}});
-  const ok=saveShipment(e.rowId,Object.assign({},e.patch,{_events:events,_demoFields:demoFields}));
-  if(ok){persistRegister();renderEmailMock(true);toast("DEMO update applied to "+(r.reference||"the shipment")+". You can undo it.")}
- });
- root.querySelectorAll("[data-undo-email]").forEach(btn=>btn.onclick=()=>{
-  const e=emails.find(x=>x.id===btn.dataset.undoEmail);if(!e)return;
-  const r=cleaned.find(x=>x._rowId===e.rowId);if(!r)return;
-  const rec=emailMock.handled&&emailMock.handled[e.id];
-  const previous=(rec&&rec.previous)||{};
-  const demoFields=(r._demoFields||[]).filter(k=>!Object.keys(e.patch).includes(k));
-  const events=(r._events||[]).concat([{title:"DEMO update undone",date:new Date().toISOString().slice(0,16),note:"Demo change reversed: "+e.change,recordedAt:new Date().toISOString(),demo:true}]);
-  delete emailMock.handled[e.id];
-  const ok=saveShipment(e.rowId,Object.assign({},previous,{_events:events,_demoFields:demoFields}));
-  if(ok){persistRegister();renderEmailMock(true);toast("Demo update undone.")}
- });
- const sel=$("emailComposeShipment"),text=$("emailComposeText");
- if(sel)sel.onchange=()=>{emailComposeRowId=sel.value;emailComposeDraft=emailComposeText(cleaned.find(r=>r._rowId===emailComposeRowId));renderEmailMock(true)};
- if(text)text.oninput=()=>{emailComposeDraft=text.value};
- const sendBtn=$("sendCarrierUpdate");
- if(sendBtn)sendBtn.onclick=()=>{
-  const r=cleaned.find(x=>x._rowId===emailComposeRowId);if(!r)return;
-  const body=(text?text.value:emailComposeDraft).trim();if(!body){if(text)text.focus();return}
-  const subject="Update request for "+(r.reference||"shipment")+", "+(r.origin||"origin")+" to "+(r.destination||"destination");
-  emailMock.sent=(emailMock.sent||[]).concat([{to:mockCarrierEmail(r),subject:subject,body:body,rowId:r._rowId,at:new Date().toISOString()}]);
-  const events=(r._events||[]).concat([{title:"Carrier update sent (demo)",date:new Date().toISOString().slice(0,16),note:subject,recordedAt:new Date().toISOString()}]);
-  if(saveShipment(r._rowId,{_events:events})){persistRegister();renderEmailMock(true);toast("Demo update logged. Nothing was sent.")}
- };
+ const rows=emailConnection.matches.length?emailConnection.matches.map(function(m){
+  const r=cleaned.find(function(x){return x._rowId===m.rowId});
+  const done=emailConnection.applied[m.id];
+  const hasPatch=Object.keys(m.patch).length>0;
+  return "<div class='emailRow'><strong>"+esc(m.subject)+"</strong>"
+  +"<span class='emailMeta'>"+esc(m.from)+(m.date?", "+esc(displayDate(m.date)||m.date):"")+". Matched to "+esc(m.reference||"shipment")+" on "+esc(m.matchedOn)+".</span>"
+  +(hasPatch?"<span class='emailChange'>Suggested change: "+esc(m.change)+"</span>":"<span class='emailChange'>No status or arrival date found in this email. Nothing to apply.</span>")
+  +(done?"<span class='emailHandled'>Applied.</span>":hasPatch?"<span class='emailActions'><button type='button' data-apply-email='"+esc(m.id)+"'>Apply update</button></span>":"")
+  +"</div>";
+ }).join(""):"<p class='quiet'>"+(emailConnection.busy?"Reading recent email.":"No carrier emails matched your shipments in the last 50 messages.")+"</p>";
+ root.innerHTML="<div class='emailHead'><div><h4>Email connected</h4><p>"+esc(emailConnection.account)+". Read only. Token held in this session only.</p></div>"
+ +"<span><button type='button' class='connectBtn' id='refreshEmail'>Check again</button> <button type='button' class='connectBtn' id='disconnectEmail'>Disconnect</button></span></div>"
+ +(emailConnection.error?"<p class='emailError'>"+esc(emailConnection.error)+"</p>":"")+rows;
+ $("disconnectEmail").onclick=disconnectEmail;
+ $("refreshEmail").onclick=function(){refreshEmailMatches()};
+ root.querySelectorAll("[data-apply-email]").forEach(function(btn){btn.onclick=function(){
+  const m=emailConnection.matches.find(function(x){return x.id===btn.dataset.applyEmail});if(!m)return;
+  const r=cleaned.find(function(x){return x._rowId===m.rowId});if(!r)return;
+  if(!window.confirm("Apply this email update to "+(r.reference||"this shipment")+"? "+m.change))return;
+  const events=(r._events||[]).concat([{title:"Email update applied",date:new Date().toISOString().slice(0,16),note:m.subject+". From "+m.from+". "+m.change,recordedAt:new Date().toISOString()}]);
+  if(saveShipment(m.rowId,Object.assign({},m.patch,{_events:events}))){
+   emailConnection.applied[m.id]=true;persistRegister();renderEmailConnection(true);
+   toast("Email update applied to "+(r.reference||"the shipment")+".");
+  }
+ }});
 }
-window.shiftRenderEmailMock=renderEmailMock;
+window.shiftRenderEmailConnection=renderEmailConnection;
 function restoreRegister(){
  if(cleaned.length)return;
  try{
   const saved=JSON.parse(localStorage.getItem(REGISTER_KEY)||"null");
   if(saved&&Array.isArray(saved.rows)&&saved.rows.length){
-   emailMock=saved.emailMock||null;loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true,keepEmail:true,originalRows:saved.original});
+   loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true,originalRows:saved.original});
    return;
   }
  }catch(e){}
@@ -1744,7 +1802,7 @@ function restoreRegister(){
 }
 restoreRegister();
 if(typeof render==="function")render();
-refreshPlanning();refreshDocumentOptions();setupRouteUpdates();renderEmailMock(true);
+refreshPlanning();refreshDocumentOptions();setupRouteUpdates();renderEmailConnection(true);
 $("makeDocument").onclick=prepareDocument;
 $("documentShipment").addEventListener("change",prepareDocument);
 $("documentType").addEventListener("change",prepareDocument);
@@ -1755,7 +1813,7 @@ document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener(
  if(btn.dataset.view==="intelligence")setupRouteUpdates();
  if(btn.dataset.view==="documents")refreshDocumentOptions();
  if(btn.dataset.view==="planning")refreshPlanning();
- if(btn.dataset.view==="tracking")renderEmailMock(true);
+ if(btn.dataset.view==="tracking")renderEmailConnection(true);
 }));
 window.shiftSaveShipment=saveShipment;
 window.shiftRefreshPlanning=refreshPlanning;
@@ -1764,8 +1822,8 @@ window.shiftPrepareDocument=prepareDocument;
 window.addEventListener("storage",e=>{
  if(e.key!==REGISTER_KEY||!e.newValue)return;
  try{const saved=JSON.parse(e.newValue);if(saved&&saved.id===registerId&&Array.isArray(saved.rows)&&JSON.stringify(saved.rows)!==JSON.stringify(cleaned)){
-  cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;emailMock=saved.emailMock||null;
-  recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);renderEmailMock(true);
+  cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;
+  recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);renderEmailConnection(true);
   toast("This register was updated in another tab. Showing the latest saved version.");
  }}catch(err){}
 });
@@ -1775,8 +1833,8 @@ window.addEventListener("pageshow",()=>{
   if(saved&&saved.id===registerId&&Array.isArray(saved.rows)){
    const before=JSON.stringify(cleaned);
    if(JSON.stringify(saved.rows)!==before){
-    cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;emailMock=saved.emailMock||null;
-    recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);renderEmailMock(true);
+    cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;
+    recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);renderEmailConnection(true);
    }
   }
  }catch(e){}
