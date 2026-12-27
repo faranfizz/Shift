@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shipment record | SHIFT</title>
+<link rel="icon" type="image/svg+xml" href="/shift-mark.svg"><meta name="description" content="SHIFT shipment record: movement, parties, cargo and shipment history."><meta property="og:title" content="Shipment record | SHIFT"><meta property="og:type" content="website">
+<style>
+:root{color-scheme:light;--bg:#f7f5f0;--ink:#111;--muted:#4f574d;--line:#e4e0d6;--accent:#b3541e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.page{width:min(980px,calc(100% - 56px));margin:0 auto;padding:34px 0 90px;animation:calmIn .35s ease}
+@keyframes calmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brandLogo{width:104px;height:36px;object-fit:contain;object-position:left;filter:brightness(.12) saturate(.6);display:block}
+.hero{margin-top:40px}.fixSection{margin:36px 0 8px}
+.fixSection h2{font:700 clamp(24px,3.4vw,34px)/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.03em;color:#111;margin:0}
+.fixSection p{font:400 clamp(16px,2vw,19px)/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#222;margin:12px 0 0;max-width:720px}
+.fixFields{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:10px;max-width:720px}
+.fixSave{background:#c1271b;border:1px solid #c1271b;color:#fff;padding:11px 18px;font-size:13px;font-weight:700;border-radius:999px;margin-top:20px}
+.fixActions{margin-top:26px;max-width:720px}
+.fixAction{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fixAction p{font-size:15px;margin:0;color:#222}
+.fixAction button,.fixAction a{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:4px 0;font-size:15px;text-decoration:none;text-align:left}
+.fixAction .primary{color:#c1271b;border-color:#c1271b;font-weight:700}
+.fixInline{display:flex;gap:14px;align-items:end;max-width:520px;margin-top:8px}
+.fixInline .field{flex:1}
+.fixInline button{background:transparent;border:1px solid #111;color:#111;padding:9px 16px;font-size:13px;border-radius:999px;flex:none}
+.fixNote{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:#111;padding:8px 0;font-size:14px;outline:0;resize:vertical;min-height:44px}
+.dateHint{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.handledNote{font-size:14px;color:#55524a;margin-top:14px}
+.handledNote button{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:2px 0;font-size:13px}
+.trackingHead{font-size:16px;font-weight:700;color:#111;margin:52px 0 0}
+.trackingNote{font-size:14px;color:#55524a;margin:20px 0 0}
+.trackingForm{display:flex;gap:14px;align-items:end;max-width:520px;margin-top:6px}
+.trackingForm .field{flex:1}
+.trackingForm button{background:transparent;border:1px solid #111;color:#111;padding:9px 16px;font-size:13px;border-radius:999px;flex:none}
+.checkLine{font-size:14px;color:#55524a;margin:6px 0 8px}
+.back{background:none;border:0;color:#111;padding:8px 0;border-bottom:1px solid #111;font-size:13px}
+.statusSentence{font:700 clamp(28px,4.4vw,44px)/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.035em;color:#111;margin:0;max-width:820px}
+.routeLine{margin:44px 0 8px}
+.routeTrack{position:relative;height:1px;background:#111;margin:0 6px}
+.routeTrack i{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:#111;transform:translate(-50%,-50%)}
+.routeTrack i.end{left:100%}.routeTrack i.start{left:0}
+.routeTrack i.mid{left:50%;background:#f7f5f0;border:2px solid #111}
+.routeEnds{display:flex;justify-content:space-between;gap:24px;margin-top:14px}
+.routeEnds div{max-width:46%}.routeEnds div:last-child{text-align:right}
+.routeEnds strong{display:block;font-size:16px;color:#111}
+.routeEnds span{font-size:12px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;padding-top:20px}
+.section{margin-top:48px}.section h2{font-size:16px;font-weight:700;margin:0 0 6px;color:#111}
+.fields{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.field{padding:13px 0;border-bottom:1px solid var(--line);min-width:0}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.field input{width:100%;background:transparent;border:0;color:#111;padding:3px 0;outline:0;font-size:14px}
+.field input:focus{box-shadow:0 1px 0 #111}
+.field input.fixFocus{background:#fdf3e7;box-shadow:0 1px 0 var(--accent)}
+.saveRow{display:flex;align-items:center;gap:14px;margin-top:20px}
+.save{background:#111;border:1px solid #111;color:#fff;padding:11px 18px;font-size:13px;font-weight:700;border-radius:999px}
+.saved{color:var(--muted);font-size:12px}
+.event{padding:14px 0;border-bottom:1px solid var(--line)}
+.event time{font-size:12px;color:var(--muted)}
+.event strong{display:block;font-size:14px;font-weight:600;color:#111;margin-top:2px}
+.event p{margin:3px 0 0;color:#55524a;font-size:13px}
+.empty{color:var(--muted);font-size:13px;padding:12px 0}
+.eventForm{margin-top:26px}.eventForm label{display:block;font-size:11px;color:var(--muted);margin:14px 0 5px}
+.eventForm input,.eventForm textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:#111;padding:8px 0;font-size:14px;outline:0}
+.eventForm input:focus,.eventForm textarea:focus{border-color:#111}
+.eventForm textarea{min-height:64px;resize:vertical}
+.eventForm button{margin-top:16px;background:transparent;border:1px solid #111;color:#111;padding:10px 16px;font-size:13px;border-radius:999px}
+.actions{display:flex;gap:22px;margin-top:34px}
+.actions button{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:7px 0;font-size:13px}
+@media(max-width:760px){.page{width:calc(100% - 38px)}.columns{grid-template-columns:1fr;gap:8px}}
+@media(max-width:430px){.fields,.fixFields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #111;outline-offset:2px}.fixAction button,.fixAction a,.actions button,.handledNote button{min-height:40px;display:inline-flex;align-items:center}.fixAction,.event{transition:background-color .15s ease,padding-left .15s ease}.fixAction:hover,.event:hover{background:#efece3;padding-left:12px}@media(prefers-reduced-motion:reduce){.fixAction,.event{transition:none}}
+</style>
+</head>
+<body><main class="page">
+<div class="top"><a href="/" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a><button class="back" onclick="location.href='/workspace.html'">Back to operations</button></div>
+<header class="hero"><h1 class="statusSentence" id="statusSentence">Shipment</h1></header>
+<section class="fixSection" id="fixSection" hidden><h2 id="fixHeading">This shipment needs your attention.</h2><p id="fixText"></p><div class="fixFields" id="fixFields"></div><button class="fixSave" id="fixSave" type="button">Save fix</button> <span class="saved" id="fixSaved"></span><div class="fixActions" id="fixActions"></div></section>
+<section class="trackingSection"><h2 class="trackingHead">Tracking</h2>
+<div class="routeLine"><div class="routeTrack"><i class="start"></i><i class="end"></i></div><div class="routeEnds"><div><strong id="routeFrom">Origin not supplied</strong><span id="routeFromDate"></span></div><div><strong id="routeTo">Destination not supplied</strong><span id="routeToDate"></span></div></div></div>
+<p class="trackingNote" id="trackingNote"></p>
+<div class="trackingForm"><div class="field"><label for="trackingId">Tracking ID</label><input id="trackingId" type="text" autocomplete="off"></div><button id="saveTracking" type="button">Save</button><span class="saved" id="trackingSaved"></span></div>
+</section>
+<div class="columns"><div>
+<section class="section"><h2>Check the data</h2><p class="checkLine">Please check the data, make any changes needed, and fill in the missing details.</p><div class="fields" id="movement"></div></section>
+<section class="section"><h2>Parties and cargo</h2><div class="fields" id="cargo"></div><div class="saveRow"><button class="save" id="save">Save changes</button><span class="saved" id="saved"></span></div></section>
+</div><div>
+<section class="section"><h2>Shipment history</h2><div class="timeline" id="timeline"></div>
+<div class="eventForm"><h2>Record an event</h2><label for="eventTitle">Event</label><input id="eventTitle" placeholder="e.g. Pickup confirmed"><label for="eventDate">Date and time</label><input id="eventDate" type="datetime-local"><label for="eventNote">Details</label><textarea id="eventNote" placeholder="Add the update"></textarea><button id="addEvent">Add to shipment history</button></div></section>
+<div class="actions"><button id="documents">Open documents</button><button id="planning">Open planning</button></div>
+</div></div></main>
+<script>
+(()=>{
+const params=new URLSearchParams(location.search),ref=params.get("ref"),sourceRow=params.get("sourceRow"),regId=params.get("reg"),rowId=params.get("row");const prefix="shift-workflow-v1:";let register=null;
+let key=null,rows=[],row=null;
+const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
+function isoDateValue(v){
+ if(v==null||v==="")return "";
+ if(v instanceof Date){if(isNaN(v.getTime()))return "";return v.getFullYear()+"-"+String(v.getMonth()+1).padStart(2,"0")+"-"+String(v.getDate()).padStart(2,"0")}
+ if(typeof v==="number"||/^\d{5}(\.\d+)?$/.test(String(v).trim())){
+  const n=Number(v);
+  if(n>=20000&&n<=80000){const d=new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+ }
+ const x=String(v).trim();
+ const valid=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d?y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"):""};
+ let m=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$/);
+ if(m)return valid(+m[1],+m[2],+m[3]);
+ m=x.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})(?:[T ].*)?$/);
+ if(m){let y=+m[3];if(y<100)y+=2000;return valid(y,+m[2],+m[1])}
+ const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+ m=x.match(/^(\d{1,2})(?:st|nd|rd|th)?[\s\-]+([A-Za-z]{3,9})\.?[\s,\-]+(\d{4})/i);
+ if(m&&months[m[2].slice(0,3).toLowerCase()])return valid(+m[3],months[m[2].slice(0,3).toLowerCase()],+m[1]);
+ m=x.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/i);
+ if(m&&months[m[1].slice(0,3).toLowerCase()])return valid(+m[3],months[m[1].slice(0,3).toLowerCase()],+m[2]);
+ const d=new Date(x);
+ if(!isNaN(d.getTime())&&/[A-Za-z]/.test(x))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ return "";
+}
+function normaliseRowDates(r){for(const k of DATE_FIELDS){if(r[k]!=null&&r[k]!==""){const iso=isoDateValue(r[k]);if(iso)r[k]=iso}}return r}
+function displayDate(v){const iso=isoDateValue(v);if(!iso)return String(v||"");const p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function titleCaseMode(v){return String(v||"").trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+
+function canonicalStatus(raw){
+ const s=String(raw||"").trim().toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ");
+ if(!s||s==="not supplied"||s==="unknown"||s==="n/a")return {status:"Not supplied",stage:"unknown"};
+ if(/partially delivered|part delivered|partial delivery/.test(s))return {status:"Partially delivered",stage:"active"};
+ if(/customs (cleared|released|clearance complete)|cleared customs|released by customs/.test(s))return {status:"Customs cleared",stage:"active"};
+ if(/not cancelled|not canceled|cancellation withdrawn|cancelled in error|canceled in error/.test(s))return {status:"In transit",stage:"active"};
+ if(/\bcancel/.test(s))return {status:"Cancelled",stage:"unknown"};
+ if(/customs hold|held at customs|held by customs|customs detention|detained at customs|seized by customs|customs examination/.test(s))return {status:"Customs hold",stage:"active"};
+ if(/not delivered|undelivered|delivery failed|failed delivery|out for delivery|in transit|moving|departed|dispatched|shipped|on its way/.test(s))return {status:"In transit",stage:"active"};
+ if(/delay|late|breach|overdue/.test(s))return {status:"Delayed",stage:"active"};
+ if(/at risk|risk/.test(s))return {status:"At risk",stage:"active"};
+ if(/delivered|complete|completed|pod received/.test(s))return {status:"Delivered",stage:"delivered"};
+ if(/booked|pending|awaiting pickup|planned|preparing|ready/.test(s))return {status:s==="booked"?"Booked":s==="pending"?"Pending":"Planned",stage:"planning"};
+ return {status:s.replace(/\b\w/g,c=>c.toUpperCase()),stage:"unknown"};
+}
+function stage(r){const canon=canonicalStatus(r.status);if(canon.stage==="delivered")return"Delivered";if(canon.status==="Cancelled")return"Needs classification";if(isoDateValue(r.actualDelivery))return"Delivered";if(canon.stage==="active")return"In transit";if(canon.stage==="planning")return"Planned";if(isoDateValue(r.actualDeparture))return"In transit";if(isoDateValue(r.plannedDeparture))return"Planned";return"Needs classification"}
+function isOverdue(r){const eta=parseDay(r.eta),today=new Date();today.setHours(0,0,0,0);return !!(eta&&eta<today&&stage(r)!=="Delivered"&&canonicalStatus(r.status).status!=="Cancelled")}
+
+function parseDay(v){const iso=isoDateValue(v);if(!iso)return null;const p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+function fmtDay(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"long"})}
+function fmtFull(v){const d=parseDay(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):String(v||"")}
+function titleMode(v){return String(v||"").trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+function statusSentence(r){
+ const ref=r.reference||"This shipment",dest=String(r.destination||"").split(",")[0].trim(),eta=parseDay(r.eta),today=new Date();today.setHours(0,0,0,0);
+ const days=eta?Math.round((new Date(eta.getFullYear(),eta.getMonth(),eta.getDate())-today)/86400000):null;
+ const when=days===null?"":days===0?" today":days===1?" tomorrow":days>1?" in "+days+" days":" on "+fmtDay(eta);
+ if(stage(r)==="Delivered")return ref+" has been delivered"+(dest?" to "+dest:"")+(r.actualDelivery?", recorded on "+fmtFull(r.actualDelivery):"")+".";
+ if(canonicalStatus(r.status).status==="Cancelled")return ref+" was cancelled.";
+ if(canonicalStatus(r.status).status==="Customs hold")return ref+" is on customs hold"+(dest?" on its way to "+dest:"")+".";
+ if(/delay|late|breach/i.test(r.status||""))return ref+" is delayed"+(dest?" on its way to "+dest:"")+(eta?(eta<today?", it was due "+fmtDay(eta):", arriving "+fmtDay(eta)):"")+".";
+ if(isOverdue(r))return ref+" was due"+(dest?" in "+dest:"")+" on "+fmtDay(eta)+" and has not arrived yet.";
+ if(/at risk/i.test(r.status||""))return ref+" is at risk"+(dest?" on its way to "+dest:"")+(eta?", arriving "+fmtDay(eta)+" if nothing changes":"")+".";
+ if(stage(r)==="In transit")return ref+" is on its way"+(dest?" to "+dest:"")+(eta?", arriving"+when:"")+".";
+ if(stage(r)==="Planned")return ref+" is planned"+(r.origin&&dest?" from "+r.origin+" to "+dest:dest?" to "+dest:"")+(r.plannedDeparture?", departing "+fmtFull(r.plannedDeparture):"")+".";
+ return ref+" needs a status update.";
+}
+function paintHeader(){
+ $("statusSentence").textContent=statusSentence(row);
+ $("routeFrom").textContent=row.origin||"Origin not supplied";
+ $("routeTo").textContent=row.destination||"Destination not supplied";
+ $("routeFromDate").textContent=row.actualDeparture?("Departed "+fmtFull(row.actualDeparture)):row.plannedDeparture?("Planned departure "+fmtFull(row.plannedDeparture)):"";
+ $("routeToDate").textContent=row.actualDelivery?("Delivered "+fmtFull(row.actualDelivery)):row.eta?("Estimated arrival "+fmtFull(row.eta)):"";
+ $("trackingId").value=row.tracking||"";
+ if(row._demoFields&&row._demoFields.length)$("trackingNote").textContent="DEMO email update applied to: "+row._demoFields.join(", ")+". Undo it in Tracking, Email updates.";
+ else $("trackingNote").textContent=row.tracking?"Carrier updates are not connected yet. This identifier is saved with the shipment so updates can be matched when a connection is available.":"Add a tracking ID so SHIFT can match carrier updates to this shipment when a connection is available.";
+}
+function findData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("shift-register-v2")||"null");
+  if(saved&&Array.isArray(saved.rows)&&(!regId||saved.id===regId)){
+   const found=saved.rows.find(x=>(rowId&&x._rowId===rowId)||(!rowId&&String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow))));
+   if(found){register=saved;key="shift-register-v2";rows=saved.rows;row=found;return true}
+  }
+ }catch(e){}
+ for(let i=0;i<localStorage.length;i++){
+  const k=localStorage.key(i);if(!k||!k.startsWith(prefix))continue;
+  try{const data=JSON.parse(localStorage.getItem(k));if(Array.isArray(data)&&data.some(x=>(rowId&&x._rowId===rowId)||(ref&&String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow)))||(!ref&&sourceRow&&String(x.sourceRow)===String(sourceRow)))){key=k;rows=data;row=data.find(x=>(rowId&&x._rowId===rowId)||(ref&&String(x.reference)===String(ref)&&(!sourceRow||String(x.sourceRow)===String(sourceRow)))||(!ref&&sourceRow&&String(x.sourceRow)===String(sourceRow)));return true}}catch(e){}
+ }
+ return false;
+}
+const movement=[["reference","Reference","text"],["plannedDeparture","Planned departure","date"],["actualDeparture","Actual departure","date"],["eta","Estimated arrival","date"],["actualDelivery","Actual delivery","date"],["carrier","Carrier","text"],["mode","Transport mode","text"],["origin","Origin","text"],["destination","Destination","text"],["cost","Freight cost","text"],["vessel","Vessel / service","text"],["container","Container reference","text"],["billOfLading","Bill of Lading","text"],["bookingReference","Booking reference","text"],["awb","Air Waybill (AWB)","text"],["consignmentNumber","Consignment number","text"],["trackingUrl","Carrier tracking URL","text"],["status","Supplied status","text"]];
+const cargo=[["exporter","Exporter / seller"],["exporterAddress","Exporter address"],["consignee","Consignee / buyer"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["poReference","PO / contract reference"],["paymentTerms","Payment terms"],["countryOfOrigin","Country of origin"],["marksNumbers","Marks and numbers"],["sealNumber","Seal number"],["volume","Volume"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["freightTerms","Freight terms"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"]];
+function dateHint(v){const d=parseDay(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):""}
+function fieldValue(k,type){if(type==="date")return isoDateValue(row[k]);if(k==="mode")return titleMode(row.mode);if(k==="vessel")return [row.vessel,row.service].filter((x,i,a)=>x&&a.indexOf(x)===i).join(" · ");return row[k]||""}
+function fields(target,items){$(target).innerHTML=items.map(([k,label,type])=>"<div class='field'><label for='f-"+k+"'>"+esc(label)+"</label><input id='f-"+k+"' data-field='"+k+"' type='"+(type||"text")+"' value='"+esc(fieldValue(k,type))+"'>"+(type==="date"&&row[k]?"<small class='dateHint'>"+esc(dateHint(row[k]))+"</small>":"")+"</div>").join("")}
+function persistRow(){
+ const i=rows.findIndex(x=>(row._rowId&&x._rowId===row._rowId)||x===row);
+ if(i>=0)rows[i]=row;
+ try{
+  if(register){register.rows=rows;register.updatedAt=new Date().toISOString();localStorage.setItem("shift-register-v2",JSON.stringify(register))}
+  else localStorage.setItem(key,JSON.stringify(rows));
+  return true;
+ }catch(e){alert("This change could not be saved in this browser. Storage may be full.");return false}
+}
+function missingFields(r){const checks=[["reference","a reference"],["origin","an origin"],["destination","a destination"],["carrier","a carrier"],["eta","an arrival date"]];const missing=checks.filter(([k])=>!String(r[k]||"").trim());if(canonicalStatus(r.status).status==="Not supplied")missing.push(["status","a status"]);return missing}
+function refreshIssues(){row.issues=missingFields(row).map(([k])=>"Missing "+(k==="eta"?"ETA":k[0].toUpperCase()+k.slice(1)));if(String(row.eta||"").trim()&&!parseDay(row.eta))row.issues.push("Invalid arrival date");const canon=canonicalStatus(row.status);row.status=canon.status;if(canon.status==="Customs hold")row.issues.push("Customs hold");if(rows.some(x=>x!==row&&String(x.reference||"").trim()&&String(x.reference).toLowerCase()===String(row.reference||"").trim().toLowerCase())){row.duplicate=true;row.issues.push("Duplicate reference")}else delete row.duplicate}
+function joinHuman(items){if(items.length<=1)return items.join("");if(items.length===2)return items[0]+" and "+items[1];return items.slice(0,-1).join(", ")+", and "+items[items.length-1]}
+function delayState(r){const st=String(r.status||"");if(/delay|late|breach/i.test(st))return "delayed";if(/customs hold/i.test(st))return "on customs hold";if(/at risk/i.test(st))return "at risk";if(isOverdue(r))return "overdue";return ""}
+function handledSignature(r){return String(r.status||"")+"|"+String(r.eta||"")}
+function isHandled(r){return !!(r._handled&&r._handled.signature===handledSignature(r))}
+function fixProblems(){
+ const missing=missingFields(row),problems=[],fields=[];
+ const missingOther=missing.filter(([k])=>k!=="status");
+ if(missingOther.length)problems.push("It is missing "+joinHuman(missingOther.map(x=>x[1]))+".");
+ if(missing.some(([k])=>k==="status"))problems.push("This shipment needs a status update.");
+ missing.forEach(([k,label])=>fields.push([k,label.replace(/^an? /,""),k==="eta"?"date":"text"]));
+ if(row.duplicate){problems.push("It uses the same reference as another shipment.");if(!fields.some(f=>f[0]==="reference"))fields.push(["reference","reference","text"])}
+ if(stage(row)==="Needs classification"&&!missing.some(([k])=>k==="status")&&!delayState(row)){problems.push("This shipment needs a status update.");if(!fields.some(f=>f[0]==="status"))fields.push(["status","status","text"])}
+ if(String(row.eta||"").trim()&&!parseDay(row.eta)){problems.push("The arrival date is not a valid date.");if(!fields.some(f=>f[0]==="eta"))fields.push(["eta","arrival date","date"])}
+ const delay=delayState(row);
+ return {problems,fields,delay,handled:!!delay&&isHandled(row)};
+}
+function renderFix(){
+ const {problems,fields,delay,handled}=fixProblems(),sec=$("fixSection");
+ const showDelay=delay&&!handled;
+ if(!problems.length&&!showDelay&&!handled){sec.hidden=true;return}
+ sec.hidden=false;
+ $("fixHeading").textContent=handled&&!problems.length?"You marked this as handled.":"This shipment needs your attention.";
+ let text=problems.join(" ");
+ if(fields.some(([k])=>!String(row[k]||"").trim()))text+=(text?" ":"")+"Please fill in the missing details below.";
+ if(showDelay)text+=(text?" ":"")+"Here is what you can actually do.";
+ if(handled&&!problems.length)text="This shipment is "+delay+", and you have already dealt with it. It will stay out of Needs your attention until the status or arrival date changes.";
+ $("fixText").textContent=text;
+ $("fixFields").innerHTML=fields.map(([k,label,type])=>"<div class='field'><label for='fix-"+k+"'>"+esc(label[0].toUpperCase()+label.slice(1))+"</label><input id='fix-"+k+"' data-fix-field='"+k+"' type='"+type+"' value='"+esc(type==="date"?isoDateValue(row[k]):(row[k]||""))+"'>"+(type==="date"&&row[k]?"<small class='dateHint'>"+esc(dateHint(row[k]))+"</small>":"")+"</div>").join("");
+ $("fixSave").hidden=!fields.length;
+ if(showDelay){
+  const dest=String(row.destination||"").split(",")[0].trim();
+  $("fixActions").innerHTML=
+   "<div class='fixAction'><button type='button' class='primary' id='actTracking'>Add a tracking ID for carrier updates.</button></div>"
+  +"<div class='fixAction'><a href='/workspace.html?intel="+encodeURIComponent(dest||row.destination||"")+"#intelligence'>Check route updates around "+esc(dest||"the destination")+".</a></div>"
+  +"<div class='fixAction'><button type='button' id='actNoteToggle'>Record what the carrier told you.</button></div>"
+  +"<div id='noteWrap' hidden><textarea class='fixNote' id='fixNote' placeholder='e.g. Carrier said the vessel is waiting for a berth'></textarea><div class='fixInline'><button type='button' id='actNoteSave'>Save update</button><span class='saved' id='noteSaved'></span></div></div>"
+  +"<div class='fixAction'><p>Carrier gave a new arrival date?</p></div>"
+  +"<div class='fixInline'><div class='field'><label for='fix-newEta'>New arrival date</label><input id='fix-newEta' type='date' value='"+esc(isoDateValue(row.eta))+"'>"+(row.eta?"<small class='dateHint'>Currently "+esc(dateHint(row.eta))+"</small>":"")+"</div><button type='button' id='actNewEta'>Save new date</button><span class='saved' id='etaSaved'></span></div>"
+  +"<div class='fixAction'><button type='button' id='actHandled'>Mark as handled.</button></div>";
+  $("actTracking").onclick=()=>{const el=$("trackingId");el.scrollIntoView({block:"center",behavior:"smooth"});el.classList.add("fixFocus");setTimeout(()=>el.focus({preventScroll:true}),350)};
+  $("actNoteToggle").onclick=()=>{const w=$("noteWrap");w.hidden=!w.hidden;if(!w.hidden)$("fixNote").focus()};
+  $("actNoteSave").onclick=()=>{const note=$("fixNote").value.trim();if(!note){$("fixNote").focus();return}row._events=row._events||[];row._events.push({title:"Update recorded",date:new Date().toISOString().slice(0,16),note,recordedAt:new Date().toISOString()});persistRow();renderEvents();$("fixNote").value="";$("noteSaved").textContent="Saved to shipment history."};
+  $("actNewEta").onclick=()=>{const v=$("fix-newEta").value.trim();if(!v)return;row.eta=v;delete row._handled;refreshIssues();persistRow();paintHeader();fields("movement",movement);renderFix();const el=$("etaSaved");if(el)el.textContent="Saved. Arrival is now "+dateHint(v)+"."};
+  $("actHandled").onclick=()=>{row._handled={signature:handledSignature(row),at:new Date().toISOString()};persistRow();renderFix()};
+ }else if(handled){
+  $("fixActions").innerHTML="<p class='handledNote'>Changed your mind? <button type='button' id='actUnhandled'>Bring it back to Needs your attention</button></p>";
+  $("actUnhandled").onclick=()=>{delete row._handled;persistRow();renderFix()};
+ }else{
+  $("fixActions").innerHTML="";
+ }
+}
+function save(){
+ document.querySelectorAll("[data-field]").forEach(el=>{
+  const k=el.dataset.field,v=el.value.trim();
+  if(el.type==="date"){row[k]=v?(isoDateValue(v)||v):"";return}
+  if(k==="mode"){row.mode=v?v.toUpperCase():"";return}
+  if(k==="vessel"){const combined=[row.vessel,row.service].filter((x,i,a)=>x&&a.indexOf(x)===i).join(" · ");if(v!==combined){row.vessel=v;row.service=""}return}
+  row[k]=v;
+ });
+ document.querySelectorAll("[data-fix-field]").forEach(el=>{const v=el.value.trim();row[el.dataset.fixField]=el.type==="date"?(v?(isoDateValue(v)||v):""):v});
+ row._edited=true;
+ refreshIssues();const ok=persistRow();paintHeader();fields("movement",movement);fields("cargo",cargo);renderFix();
+ $("saved").textContent=ok?"Saved":"Not saved";setTimeout(()=>$("saved").textContent="",2400);return ok;
+}
+function renderEvents(){const ev=[...(row._events||[])];const known=[["Actual departure",row.actualDeparture],["Actual delivery",row.actualDelivery]].filter(x=>x[1]).map(x=>({title:x[0],date:x[1],note:""}));const all=[...known,...ev].sort((a,b)=>String(isoDateValue(b.date)||b.date).localeCompare(String(isoDateValue(a.date)||a.date)));$("timeline").innerHTML=all.length?all.map(e=>"<div class='event'><time>"+esc(fmtFull(e.date)||e.date)+"</time><div><strong>"+esc(e.title)+"</strong><p>"+esc(e.note||"")+"</p></div></div>").join(""):"<p class='empty'>No events recorded yet.</p>"}
+if(!(rowId||ref||sourceRow)||!findData()){$("statusSentence").textContent="This shipment record is unavailable. Return to the workspace and open a shipment from the register.";return}
+rows.forEach(r=>normaliseRowDates(r));
+paintHeader();
+fields("movement",movement);fields("cargo",cargo);renderEvents();renderFix();
+$("fixSave").onclick=()=>{const ok=save();$("fixSaved").textContent=!ok?"Not saved. Storage may be full.":$("fixSection").hidden?"Fixed and saved.":"Saved. This shipment still needs attention above.";setTimeout(()=>$("fixSaved").textContent="",3000)};
+$("saveTracking").onclick=()=>{row.tracking=$("trackingId").value.trim();const ok=persistRow();paintHeader();$("trackingSaved").textContent=ok?"Saved":"Not saved";setTimeout(()=>$("trackingSaved").textContent="",2400)};
+const fix=params.get("fix");if(fix||params.has("fix")){const el=document.getElementById("fix-"+fix)||(fix==="eta"?document.getElementById("fix-newEta"):null)||document.querySelector("[data-fix-field]")||document.getElementById("f-"+fix);if(el){el.classList.add("fixFocus");$("fixSection").scrollIntoView({block:"start",behavior:"smooth"});setTimeout(()=>el.focus({preventScroll:true}),350)}}
+$("save").onclick=save;
+$("addEvent").onclick=()=>{const title=$("eventTitle").value.trim(),date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Enter an event and its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});persistRow();$("eventTitle").value="";$("eventDate").value="";$("eventNote").value="";renderEvents()};
+$("documents").onclick=()=>{location.href="/workspace.html#documents"};$("planning").onclick=()=>{location.href="/workspace.html#planning"};
+})();
+</script></body></html>
