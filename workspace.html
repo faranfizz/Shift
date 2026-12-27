@@ -442,7 +442,7 @@ body.workspace-page .workspace:not(.show){display:none!important}body.workspace-
 body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}body.workspace-page .sourceAction{border:1px solid #cfd5cb;border-radius:0;background:transparent;color:#3b4c38;padding:10px 14px;font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body.workspace-page .sourceAction:hover{background:#eef1eb}body.workspace-page,body.workspace-page *{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;letter-spacing:normal}body.workspace-page .eyebrow,body.workspace-page .panelEyebrow,body.workspace-page .sideLabel{display:none!important}
 .intelTopics{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}.intelTopics button{border:1px solid rgba(32,36,31,.25);background:transparent;color:#343b33;padding:9px 13px;font-size:11px}.intelTopics button.active,.intelTopics button:hover{background:#252c23;color:#f3f1e9;border-color:#252c23}.intelScope{font-size:11px;color:#687166;line-height:1.6;margin:12px 0 18px}.intelResult{padding:15px 0;border-top:1px solid rgba(32,36,31,.15)}.intelResult a{display:block;color:#222820;font-size:14px;font-weight:600;line-height:1.45}.intelResult small,.intelResult span{display:block;margin-top:6px;color:#6c756a;font-size:10px}.intelResult span{font-size:10px}
 .intelRelated{margin-top:24px;padding-top:14px;border-top:1px solid rgba(32,36,31,.2)}.intelRelated h4{font-size:12px;margin:0 0 8px}.intelRelated button{display:flex;gap:14px;justify-content:space-between;width:100%;padding:10px 0;background:transparent;border:0;border-bottom:1px solid rgba(32,36,31,.12);text-align:left;color:#252b24;font-size:11px}.intelRelated button span{color:#687166}.intelRelated p{font-size:10px;color:#747b70}.opsWarn{color:#b3541e}.carrierLink{color:#111;text-decoration:underline;text-underline-offset:3px;font-size:13px;white-space:nowrap}
-</style>
+.templateBlock{margin-top:36px;border-top:1px solid #ddd;padding-top:20px}.templateMapping{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px;margin:14px 0}.tplMap{display:flex;justify-content:space-between;gap:10px;align-items:center}.tplRow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee}</style>
 <style>
 body.workspace-page .detailActions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 body.workspace-page .detailActions button,body.workspace-page .intelSearch button{background:#344b37;color:white;border:0;padding:10px 14px;cursor:pointer}
@@ -644,7 +644,12 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div id="documentSheet" class="documentPage docSheet"><p class="docEmpty">Choose a shipment and the document will appear here.</p></div>
 <textarea id="documentPreview" hidden></textarea>
 </div>
-</div></div><div class="workspaceView" id="view-data"><div class="viewIntro"><div><h3>Data</h3></div></div><div class="sourceActions"><button class="sourceAction" id="editData">Edit data</button><button class="sourceAction" id="export">Export spreadsheet</button><button class="sourceAction" id="reset">Start a new register</button></div>
+</div><div class="templateBlock"><div class="sectionLine"><h4>Your template</h4><div><button type="button" id="sampleTemplate">Sample template</button></div></div>
+<p class="quiet">Upload your own DOCX, XLSX, CSV, TXT, HTML or PDF form template. Put {{consignee}} style placeholders where shipment details should go. SHIFT fills it from the shipment chosen above. Templates stay in this browser.</p>
+<div class="documentControls"><label>Template file<input type="file" id="templateFile" accept=".docx,.xlsx,.csv,.txt,.html,.htm,.pdf"></label><button type="button" id="fillTemplate" disabled>Fill template</button></div>
+<p id="templateStatus" class="quiet" aria-live="polite"></p>
+<div id="templateMapping" class="templateMapping"></div>
+<h4>Saved templates</h4><div id="savedTemplates"></div></div></div><div class="workspaceView" id="view-data"><div class="viewIntro"><div><h3>Data</h3></div></div><div class="sourceActions"><button class="sourceAction" id="editData">Edit data</button><button class="sourceAction" id="export">Export spreadsheet</button><button class="sourceAction" id="reset">Start a new register</button></div>
 <div class="dataTools"><label>Search shipments<input id="dataSearch" type="search" placeholder="Reference, route, carrier, goods"></label><label>Show<select id="dataFilter"><option value="all">All shipments</option><option value="attention">Needs attention</option><option value="planning">Planning</option><option value="active">In transit</option><option value="delivered">Delivered</option><option value="unknown">Needs a status</option></select></label></div>
 <div class="tabs"><button class="tab active" data-tab="clean">Shipments</button><button class="tab" data-tab="original">Original values</button><button class="tab" data-tab="issues">Needs attention</button></div><div class="tableScroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div class="belowTable"><button type="button" id="dataShowMore" hidden>Show more</button></div></div>
 <aside class="shipmentDetail" id="shipmentDetail" hidden aria-live="polite"><div class="detailTop"><div><span class="eyebrow">SHIPMENT RECORD</span><h3 id="detailReference">Shipment</h3></div><button class="detailClose" id="closeDetail" aria-label="Close shipment details">×</button></div><div class="detailRoute" id="detailRoute"></div><div class="detailMeta" id="detailMeta"></div><p class="detailFoot">Values shown here come from the uploaded file. Carrier updates are not connected for this shipment.</p></aside>
@@ -1701,4 +1706,144 @@ window.addEventListener("pageshow",()=>{
 });
 })();
 </script>
-<div class="toast" id="toast" role="status"></div></body></html>
+<div class="toast" id="toast" role="status"></div><script>
+(function(){
+const TPL_FIELDS=[["reference","Reference"],["carrier","Carrier"],["origin","Origin"],["destination","Destination"],["mode","Mode"],["status","Status"],["eta","ETA"],["plannedDeparture","Planned departure (ETD)"],["actualDeparture","Actual departure"],["actualDelivery","Actual delivery"],["tracking","Tracking ID"],["container","Container"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["vessel","Vessel"],["service","Voyage / service / flight"],["exporter","Exporter / shipper"],["exporterAddress","Exporter address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["volume","Volume"],["sealNumber","Seal number"],["marksNumbers","Marks and numbers"],["countryOfOrigin","Country of origin"],["poReference","PO reference"],["paymentTerms","Payment terms"],["freightTerms","Freight terms"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["cost","Cost"],["siCutoff","SI cutoff"],["vgmCutoff","VGM cutoff"],["cargoCutoff","Cargo cutoff"],["documentCutoff","Document cutoff"],["lastFreeDay","Last free day"],["freeTimeDays","Free time days"],["exceptionOwner","Owner"],["nextAction","Next action"],["__today","Today date"],["","Leave blank"]];
+const SYN={shipper:"exporter",seller:"exporter",supplier:"exporter",buyer:"consignee",receiver:"consignee",customer:"consignee",bol:"billOfLading",bl:"billOfLading",billoflading:"billOfLading",airwaybill:"awb",etd:"plannedDeparture",departure:"plannedDeparture",arrival:"eta",voyage:"service",flight:"service",goods:"goodsDescription",description:"goodsDescription",commodity:"goodsDescription",hs:"hsCode",weight:"grossWeight",value:"totalValue",amount:"totalValue",packages:"packageCount",pieces:"packageCount",seal:"sealNumber",incoterm:"incoterms",date:"__today",today:"__today",pol:"origin",pod:"destination",portofloading:"origin",portofdischarge:"destination",booking:"bookingReference",trackingid:"tracking",containernumber:"container",lfd:"lastFreeDay",lastfreeday:"lastFreeDay"};
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function autoMap(ph){
+ const n=norm(ph);
+ if(SYN[n])return SYN[n];
+ for(const [k] of TPL_FIELDS){if(norm(k)===n)return k}
+ try{for(const k in aliases){if((aliases[k]||[]).some(a=>norm(a)===n))return k}}catch(e){}
+ for(const [k,label] of TPL_FIELDS){if(norm(label)===n)return k}
+ return "";
+}
+function detectPlaceholders(text){
+ const out=[];const re=/\{\{\s*([^{}]+?)\s*\}\}/g;let m;
+ while((m=re.exec(String(text||"")))){const p=m[1].trim();if(p&&!out.includes(p))out.push(p)}
+ return out;
+}
+function fmtVal(row,key){
+ if(!key)return "";
+ if(key==="__today"){const d=new Date();return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+ let v=row?row[key]:"";if(v==null)v="";v=String(v).trim();
+ if(v&&typeof DATE_FIELDS!=="undefined"&&DATE_FIELDS.includes(key)&&typeof displayDate==="function")return displayDate(v);
+ return v;
+}
+function replaceText(text,row,mapping){
+ return String(text||"").replace(/\{\{\s*([^{}]+?)\s*\}\}/g,(all,p)=>{const key=mapping[p.trim()];return key===undefined?all:fmtVal(row,key)});
+}
+const xmlEsc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function fillXml(xml,row,mapping){
+ // Merge split runs inside paragraphs / shared string items so {{placeholders}} split across runs still fill.
+ try{
+  const doc=new DOMParser().parseFromString(xml,"text/xml");
+  if(doc.getElementsByTagName("parsererror").length)throw new Error("xml");
+  const groups=[...doc.getElementsByTagName("w:p"),...doc.getElementsByTagName("si"),...doc.getElementsByTagName("is")];
+  let changed=false;
+  for(const g of groups){
+   const ts=[...g.getElementsByTagName("w:t"),...g.getElementsByTagName("t")];
+   if(!ts.length)continue;
+   const joined=ts.map(t=>t.textContent).join("");
+   if(!joined.includes("{{"))continue;
+   const filled=replaceText(joined,row,mapping);
+   if(filled!==joined){ts[0].textContent=filled;ts.slice(1).forEach(t=>t.textContent="");changed=true}
+  }
+  if(changed)return new XMLSerializer().serializeToString(doc);
+ }catch(e){}
+ return replaceText(xml,row,mapping).replace(/\{\{\s*([^{}]+?)\s*\}\}/g,(all,p)=>all);
+}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("Could not load "+src));document.head.appendChild(s)})}
+async function ensureZip(){if(!window.JSZip)await loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");return window.JSZip}
+async function ensurePdf(){if(!window.PDFLib)await loadScript("https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js");return window.PDFLib}
+let tpl=null; // {name,ext,buffer,text,placeholders,mapping}
+const $id=id=>document.getElementById(id);
+function status(msg){const el=$id("templateStatus");if(el)el.textContent=msg||""}
+function savedTemplates(){try{return JSON.parse(localStorage.getItem("shiftTemplates")||"[]")}catch(e){return[]}}
+function renderSaved(){
+ const el=$id("savedTemplates");if(!el)return;
+ const list=savedTemplates();
+ el.innerHTML=list.length?list.map((t,i)=>"<div class='tplRow'><span>"+esc(t.name)+"</span><span><button type='button' data-tpl-use='"+i+"'>Use</button> <button type='button' data-tpl-del='"+i+"'>Delete</button></span></div>").join(""):"<p class='quiet'>No saved templates yet.</p>";
+ el.querySelectorAll("[data-tpl-use]").forEach(b=>b.onclick=async()=>{const t=savedTemplates()[+b.dataset.tplUse];if(t)await setTemplate(t.name,b64ToBuf(t.data),t.mapping)});
+ el.querySelectorAll("[data-tpl-del]").forEach(b=>b.onclick=()=>{const l=savedTemplates();l.splice(+b.dataset.tplDel,1);localStorage.setItem("shiftTemplates",JSON.stringify(l));renderSaved()});
+}
+function bufToB64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)}
+function b64ToBuf(b64){const s=atob(b64);const b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b.buffer}
+async function extractPlaceholders(ext,buffer,text){
+ if(ext==="pdf"){const {PDFDocument}=await ensurePdf();const pdf=await PDFDocument.load(buffer);return pdf.getForm().getFields().map(f=>f.getName())}
+ if(ext==="docx"||ext==="xlsx"){
+  const JSZip=await ensureZip();const zip=await JSZip.loadAsync(buffer);let all="";
+  const names=Object.keys(zip.files).filter(n=>/^(word|xl)\/.*\.xml$/.test(n));
+  for(const n of names){const x=await zip.file(n).async("string");all+=" "+x.replace(/<[^>]+>/g,"")}
+  return detectPlaceholders(all);
+ }
+ return detectPlaceholders(text);
+}
+async function setTemplate(name,buffer,savedMapping){
+ const ext=(name.split(".").pop()||"").toLowerCase();
+ if(!["docx","xlsx","csv","txt","html","htm","pdf"].includes(ext)){status("Use a DOCX, XLSX, CSV, TXT, HTML or PDF template.");return}
+ const text=["csv","txt","html","htm"].includes(ext)?new TextDecoder().decode(buffer):"";
+ let placeholders=[];
+ try{placeholders=await extractPlaceholders(ext,buffer,text)}catch(e){status("Could not read that template. "+e.message);return}
+ const mapping={};placeholders.forEach(p=>mapping[p]=(savedMapping&&savedMapping[p]!==undefined)?savedMapping[p]:autoMap(p));
+ tpl={name,ext,buffer,text,placeholders,mapping};
+ renderMapping();
+ status(placeholders.length?("Found "+placeholders.length+" placeholder"+(placeholders.length===1?"":"s")+" in "+name+". Check the matching, choose a shipment above, then fill."):"No placeholders found. Add {{consignee}} style placeholders, or PDF form fields.");
+ const fill=$id("fillTemplate");if(fill)fill.disabled=!placeholders.length;
+}
+function renderMapping(){
+ const el=$id("templateMapping");if(!el||!tpl)return;
+ if(!tpl.placeholders.length){el.innerHTML="";return}
+ el.innerHTML=tpl.placeholders.map(p=>"<label class='tplMap'><span>{{"+esc(p)+"}}</span><select data-tpl-map='"+esc(p)+"'>"+TPL_FIELDS.map(([k,label])=>"<option value='"+k+"'"+(tpl.mapping[p]===k?" selected":"")+">"+esc(label)+"</option>").join("")+"</select></label>").join("");
+ el.querySelectorAll("[data-tpl-map]").forEach(sel=>sel.onchange=()=>{tpl.mapping[sel.dataset.tplMap]=sel.value});
+}
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function fillTemplate(){
+ if(!tpl)return;
+ const row=(typeof docRow==="function")?docRow():null;
+ if(!row){status("Choose a shipment above first.");return}
+ const missing=tpl.placeholders.filter(p=>tpl.mapping[p]&&!fmtVal(row,tpl.mapping[p]));
+ if(missing.length&&!confirm("These values are missing and will be left blank: "+missing.join(", ")+". Fill anyway?"))return;
+ const base=tpl.name.replace(/\.[^.]+$/,"");
+ const outName=((row.reference||"shipment")+"-"+base+"."+tpl.ext).replace(/[^a-z0-9.\\-]+/gi,"-");
+ try{
+  if(tpl.ext==="pdf"){
+   const {PDFDocument}=await ensurePdf();const pdf=await PDFDocument.load(tpl.buffer);const form=pdf.getForm();
+   for(const p of tpl.placeholders){try{form.getTextField(p).setText(fmtVal(row,tpl.mapping[p]))}catch(e){}}
+   download(new Blob([await pdf.save()],{type:"application/pdf"}),outName);
+  }else if(tpl.ext==="docx"||tpl.ext==="xlsx"){
+   const JSZip=await ensureZip();const zip=await JSZip.loadAsync(tpl.buffer);
+   const names=Object.keys(zip.files).filter(n=>/^(word|xl)\/.*\.xml$/.test(n));
+   for(const n of names){const x=await zip.file(n).async("string");if(x.includes("{{"))zip.file(n,fillXml(x,row,tpl.mapping))}
+   download(await zip.generateAsync({type:"blob"}),outName);
+  }else{
+   const type=tpl.ext==="html"||tpl.ext==="htm"?"text/html":tpl.ext==="csv"?"text/csv":"text/plain";
+   download(new Blob([replaceText(tpl.text,row,tpl.mapping)],{type}),outName);
+  }
+  status("Filled "+outName+". Please double check before sending.");
+ }catch(e){status("Could not fill that template. "+e.message)}
+}
+function init(){
+ const input=$id("templateFile");if(!input)return;
+ input.addEventListener("change",async()=>{
+  const f=input.files[0];if(!f)return;
+  if(f.size>10*1024*1024){status("That template is over 10 MB.");return}
+  const buf=await f.arrayBuffer();
+  await setTemplate(f.name,buf);
+  if(tpl&&tpl.placeholders.length){
+   try{const l=savedTemplates().filter(t=>t.name!==f.name);l.push({name:f.name,data:bufToB64(buf),mapping:tpl.mapping});localStorage.setItem("shiftTemplates",JSON.stringify(l));renderSaved()}catch(e){status("Template loaded. It is too large to save in this browser, but you can fill it now.")}
+  }
+ });
+ $id("fillTemplate").onclick=fillTemplate;
+ $id("sampleTemplate").onclick=()=>{
+  const sample="Shipping instructions\n\nDate: {{date}}\nReference: {{reference}}\nShipper: {{shipper}}\nConsignee: {{consignee}}\nOrigin: {{origin}}\nDestination: {{destination}}\nCarrier: {{carrier}}\nVessel: {{vessel}}  Voyage: {{voyage}}\nContainer: {{container}}  Seal: {{seal}}\nBill of Lading: {{bol}}\nGoods: {{goods}}\nHS code: {{hs}}\nPackages: {{packages}}  Gross weight: {{weight}}\nIncoterms: {{incoterms}}\nETD: {{etd}}  ETA: {{eta}}\nSI cutoff: {{siCutoff}}  Last free day: {{lastFreeDay}}\n";
+  download(new Blob([sample],{type:"text/plain"}),"shift-sample-template.txt");
+ };
+ renderSaved();
+}
+window.__shiftTemplate={detectPlaceholders,autoMap,replaceText,fillXml,fmtVal};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+</body></html>
