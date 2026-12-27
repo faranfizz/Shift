@@ -1,7 +1,13 @@
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  let body;
   try {
-    const body = req.body && typeof req.body === "object" ? req.body : {};
+    body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+  } catch {
+    return res.status(400).json({ error: "Send valid JSON with shipment rows." });
+  }
+  try {
+    body = body && typeof body === "object" ? body : {};
     const rows = Array.isArray(body.rows) ? body.rows : [];
     if (!rows.length || rows.length > 5000) {
       return res.status(400).json({ error: "Upload between 1 and 5000 shipment rows." });
