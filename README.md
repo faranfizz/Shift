@@ -2,6 +2,10 @@
 
 **What needs attention first, in plain words.**
 
+Live prototype: https://shiftconcept.vercel.app
+
+Working prototype with fictional sample data. No live carrier tracking, user accounts or connected mailbox yet.
+
 SHIFT turns a messy shipment spreadsheet into an operations workspace. Upload the file you already have, Excel or CSV, with whatever column names your carrier or warehouse used, and SHIFT standardises it into a shipment register, separates planning from shipments already moving, flags what needs attention, and gives you views for planning, tracking details, documents, route updates and the data itself.
 
 ## Why I built this
@@ -34,7 +38,7 @@ Uploaded rows are sent to SHIFT's processing endpoint (`/api/process`) to organi
 The site is plain HTML/CSS/JavaScript with two small serverless API routes, deployed on Vercel from the repository root, that is the only copy of the site. The pages are `index.html` (landing and upload), `workspace.html` (operations workspace) and `shipment.html` (individual shipment record), and the API routes are in `api/`. In Vercel project settings, Root Directory must be the repository root (`./`).
 
 ```bash
-git clone -b shift-calm-workspace https://github.com/faranfizz/Shift.git
+git clone https://github.com/faranfizz/Shift.git
 cd Shift
 python3 -m http.server 8001
 ```
@@ -48,9 +52,15 @@ Then open http://localhost:8001. Note that a plain static server can't run the `
 - Vercel serverless functions (`api/process.js`, `api/intelligence.js`) for row processing, Google News RSS and Open-Meteo weather
 - Browser local/session storage for the register, edits and shipment events
 
+## Real versus demo
+
+Real: spreadsheet import and cleanup, calm overview and attention list, planning, tracking identifiers, shipment records, editable data, document drafts with PDF and DOCX export, and route updates from public news and weather.
+
+Demo: the email connection in Tracking is a labelled mockup with fictional messages. No real email is read or sent, and no carrier is connected.
+
 ## Project status
 
-SHIFT is a working MVP / concept, built solo. The import → workspace → shipment record → document draft flow works end to end, but there are no user accounts, no shared/multi-user registers, and no live carrier tracking yet. Carrier tracking is a roadmap item. Email matching is shown as a labelled demo mockup in the workspace, with no real mailbox connected.
+SHIFT is a working prototype / concept, built solo. Sample shipments, companies, routes and values are fictional. The import → workspace → shipment record → document draft flow works end to end, but there are no user accounts, no shared/multi-user registers, and no live carrier tracking yet. Carrier tracking is a roadmap item. Email matching is shown as a labelled demo mockup in the workspace, with no real mailbox connected.
 
 ## Roadmap (not built yet)
 
