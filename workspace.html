@@ -538,7 +538,26 @@ body.workspace-page .viewIntro p,body.workspace-page .quiet,body.workspace-page 
 .trackingSetup{margin:0 0 30px;padding:0 0 24px;border-bottom:1px solid #d9ded5}
 .trackingSetup p{font-size:15px;line-height:1.65;color:#394238;max-width:680px;margin:0 0 12px}
 .trackingSetup .trackingIds{color:#697265;font-size:14px}
-.connectBtn{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:4px 0;font-size:15px;font-weight:650;cursor:not-allowed;opacity:.55}
+.connectBtn{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:4px 0;font-size:15px;font-weight:650;cursor:pointer}
+.emailMockHead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.emailMockHead h4{margin:0 0 6px;font-size:17px;color:#20251f}
+.emailMockHead p{margin:0;font-size:14px;color:#697265}
+.demoTag{font-size:11px;font-weight:700;letter-spacing:.08em;color:#b3541e}
+.emailRow{padding:14px 0;border-bottom:1px solid #e4e0d6;transition:background-color .15s ease,padding-left .15s ease}
+.emailRow:hover{background:#efece3;padding-left:12px}
+.emailRow strong{color:#20251f;font-size:15px}
+.emailMeta{display:block;color:#697265;font-size:13px;line-height:1.6;margin-top:3px}
+.emailChange{display:block;color:#394238;font-size:14px;line-height:1.6;margin-top:5px}
+.emailActions{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
+.emailActions button,.emailCompose button{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:3px 0;font-size:14px;font-weight:650;cursor:pointer}
+.emailHandled{color:#697265;font-size:13px}
+.emailCompose{margin-top:24px}
+.emailCompose h4{margin:0 0 6px;font-size:17px;color:#20251f}
+.emailCompose p{font-size:14px;color:#697265;margin:0 0 12px}
+.emailCompose select{height:40px;padding:0 10px;border:1px solid #cfd5cb;background:#fff;color:#293128;font-size:14px;margin-bottom:12px;max-width:100%}
+.emailCompose textarea{display:block;width:100%;box-sizing:border-box;min-height:130px;padding:12px;border:1px solid #d8ddd4;background:#fff;color:#20251f;font-size:14px;line-height:1.6;resize:vertical;margin-bottom:12px}
+.emailSent{margin-top:18px}
+@media(prefers-reduced-motion:reduce){.emailRow{transition:none}}
 .comingLater{color:#7b8378;font-size:13px;margin-left:10px}
 .dataSentence{font-size:16px;color:#20251f;margin:20px 0 4px}
 .sourceActions{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
@@ -597,7 +616,7 @@ body.workspace-page .intelTopics button:hover,body.workspace-page .intelSuggesti
 <div class="workspaceView active" id="view-overview">
 <div class="calmTop"><div class="greeting" id="greeting">Good afternoon</div><p class="calmDate" id="calmDate"></p>
 <p class="calmSummary" id="overviewStatement">Upload your shipment spreadsheet, or try the sample data. SHIFT will put what is planned, moving and needing attention on this page.</p>
-<div class="calmActions" id="drop"><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database. Your register, edits and events are saved in this browser until you start a new register.</p></div>
+<div class="calmActions" id="drop"><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database.</p></div>
 <section class="arrivalsWrap" id="arrivalsWrap" aria-label="Arrivals by week"><div class="arrivalsHead"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalsLegend"><span><span class="legendDot ok"></span>On track</span><span><span class="legendDot risk"></span>Needs attention</span></div></div><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
 <section class="calmSection"><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div></section>
 <section class="calmSection"><div class="calmHead"><h3>Upcoming</h3><button type="button" class="inlineLink" data-open-view="planning">Planning</button></div><div id="overviewPlanning"><p class="quiet">No upcoming shipments yet.</p></div></section>
@@ -606,9 +625,8 @@ body.workspace-page .intelTopics button:hover,body.workspace-page .intelSuggesti
 </div><div class="workspaceView" id="view-planning"><div class="viewIntro"><div><h3>Planning</h3><p>What needs attention first, then what is coming up.</p></div><span class="viewCount" id="planningViewCount">0 shipments</span></div><section class="calmSection planningAttention"><h3>Needs your attention</h3><div id="planningAttention"><p class="quiet">Nothing needs your attention right now.</p></div></section>
 <div class="planningTools"><section class="planningRegister"><div class="sectionLine"><h4>Upcoming shipments</h4><span>Planned departure</span></div><div id="planningList" class="shipmentList"><p class="quiet">No upcoming shipments.</p></div></section><section class="planningLower"><div><div class="sectionLine"><h4>Departure schedule</h4><span>By planned date</span></div><div id="planningSchedule" class="scheduleList"><p class="quiet">No scheduled departures.</p></div></div><div><div class="sectionLine"><h4>Readiness review</h4><span>Information to complete</span></div><div id="readinessList" class="readinessList"><p class="quiet">No shipments to review.</p></div></div></section></div></div><div class="workspaceView" id="view-tracking"><div class="viewIntro"><div><h3>Tracking</h3><p id="trackingCoverage">No shipments loaded yet.</p></div><span class="viewCount" id="trackingViewCount">0 shipments</span></div>
 <section class="trackingSetup">
-<p>Carrier updates are not connected yet. SHIFT keeps the carrier identifier with each shipment so updates can be matched when a connection is available.</p>
 <p class="trackingIds">Ocean needs a container number, Bill of Lading or booking reference. Air needs an Air Waybill. Road and rail need a consignment or carrier tracking number.</p>
-<p><button type="button" class="connectBtn" id="connectCarrier" disabled>Connect a carrier or email</button> <span class="comingLater">Coming later. Nothing is connected and no email is being read.</span></p>
+<div id="emailMockRoot"></div>
 </section>
 <div class="sectionLine trackingListHeading"><h4>Shipments</h4><span>Open a shipment to add or check its identifier</span></div><div id="trackingList" class="shipmentList"><p class="quiet">No shipment data loaded.</p></div></div>
 <div class="workspaceView" id="view-intelligence">
@@ -618,15 +636,15 @@ body.workspace-page .intelTopics button:hover,body.workspace-page .intelSuggesti
 <div class="intelSuggestions" id="intelSuggestions"></div><div class="intelTopics" id="intelTopics"><button type="button" data-topic="port congestion OR port closure OR terminal disruption">Ports</button><button type="button" data-topic="shipping route disruption OR maritime security OR canal restriction">Routes</button><button type="button" data-topic="carrier service advisory OR container shipping schedule">Carriers</button><button type="button" data-topic="customs regulation OR tariff OR trade restriction">Trade</button><button type="button" data-topic="shipping strike OR port strike OR logistics labour disruption">Strikes</button><button type="button" data-topic="weather">Weather</button></div>
 <p class="intelScope">Public reporting and weather from outside sources. These are not carrier events and they do not change a shipment status or arrival date.</p>
 <div id="intelResults" class="intelResults"><p class="quiet">Search a port or city, or choose a topic above.</p></div>
-</div></div><div class="workspaceView" id="view-documents"><div class="viewIntro"><div><h3>Documents</h3><p>Prepare a document from a shipment record. Check it before you use it.</p></div></div><div class="documentControls"><label>Shipment<select id="documentShipment"><option value="">Select a shipment</option></select></label><label>Document<select id="documentType"><option value="invoice">Commercial invoice</option><option value="packing">Packing list</option><option value="bill">Bill of lading</option><option value="instructions">Shipping instructions</option></select></label><button type="button" id="makeDocument">Show document</button></div><div class="documentWorkspace">
+</div></div><div class="workspaceView" id="view-documents"><div class="viewIntro"><div><h3>Documents</h3><p>Everything autofilled for you. SHIFT can make mistakes. Please double check before export.</p></div></div><div class="documentControls"><label>Shipment<select id="documentShipment"><option value="">Select a shipment</option></select></label><label>Document<select id="documentType"><option value="invoice">Commercial invoice</option><option value="packing">Packing list</option><option value="bill">Bill of lading</option><option value="instructions">Shipping instructions</option></select></label><button type="button" id="makeDocument">Show document</button></div><div class="documentWorkspace">
 <div class="documentInfo">
-<h4>Check before you use it</h4>
-<p>SHIFT fills the document from the shipment record. Anything missing is marked on the document and listed here.</p>
+<h4>Everything autofilled for you</h4>
+<p>SHIFT can make mistakes. Please double check before export.</p>
 <div id="documentMissing" class="documentMissing">Choose a shipment to see its document.</div>
 <div id="documentFields" class="documentFields"></div>
 </div>
 <div class="documentEditor">
-<div class="sectionLine"><h4>Document</h4><div><button type="button" id="downloadDocument" disabled>Download</button><button type="button" id="printDocument" disabled>Print</button></div></div>
+<div class="sectionLine"><h4>Document</h4><div><button type="button" id="exportPdf" disabled>Export PDF</button><button type="button" id="exportDocx" disabled>Export DOCX</button><button type="button" id="printDocument" disabled>Print</button></div></div>
 <div id="documentSheet" class="documentPage docSheet"><p class="docEmpty">Choose a shipment and the document will appear here.</p></div>
 <textarea id="documentPreview" hidden></textarea>
 </div>
@@ -651,7 +669,7 @@ function buildSampleRows(){return [
 {reference:"SHP1088",carrier:"ONE",origin:"Osaka",destination:"Los Angeles",mode:"Ocean",status:"In transit",plannedDeparture:sampleDate(-9),actualDeparture:sampleDate(-9),eta:sampleDate(6),cost:"USD 3,210",container:"ONEU5529077",vessel:"MV Pacific Bridge",service:"PS4",billOfLading:"ONEY552018760",bookingReference:"552018760",tracking:"ONEU5529077",exporter:"BluePeak Packaging Ltd",consignee:"FreshKart Retail Inc",goodsDescription:"Packaging materials",hsCode:"4819.10",quantity:"3000",unit:"pieces",packageCount:"150",grossWeight:"4,200 kg",netWeight:"3,950 kg",unitValue:"1.85",currency:"USD",totalValue:"5,550",incoterms:"DDP Los Angeles",invoiceNumber:"INV-0424",invoiceDate:sampleDate(-10)}
 ]}
 const sampleRows=buildSampleRows();
-let original=[],cleaned=[],currentTab="clean",registerId="",registerName="",dataEditing=false;const aliases={"reference":["reference","shipmentid","shipment","shipmentreference","orderid","trackingnumber","awb","waybill","consignmentnumber"],"carrier":["carrier","shippingline","shippingcompany","provider","transportercode","freightforwarder","forwarder"],"origin":["origin","originport","pol","from","originlocation","pickup","portofloading","loadingport","portofdeparture","departureport","shipfrom"],"destination":["destination","destinationport","pod","to","destinationlocation","deliverylocation","portofdischarge","dischargeport","portofarrival","arrivalport","shipto"],"mode":["mode","transportmode","shipmentmode","transport"],"status":["status","shipmentstatus","deliverystatus"],"eta":["eta","etadate","estimatedarrival","estimatedarrivaldate","arrivaldate","expectedarrival","deliverydate","expecteddelivery","promiseddate"],"cost":["cost","freightcost","freightcharges","freightcharge","amount","charge"],"plannedDeparture":["planneddeparture","planneddeparturedate","scheduleddeparture","scheduleddeparturedate","etd","etddate","estimateddeparture","departuredate","plannedshipdate"],"actualDeparture":["actualdeparture","actualdeparturedate","actualdeparturetime","actualshipdate","actualpickupdate","actualdispatchdate","departureactual","atd"],"actualDelivery":["actualdelivery","actualdeliverydate","deliveryconfirmeddate","proofofdeliverydate","delivereddate","poddate","deliveryactual"],"tracking":["tracking","trackingnumber","trackingreference","trackingid","trackingcode","carriertrackingnumber"],"container":["containernumber","container","containerid"],"billOfLading":["billoflading","billofladingnumber","blnumber","bolnumber","bol","bl"],"bookingReference":["bookingreference","bookingnumber","bookingno","shippingbooking"],"awb":["airwaybill","airwaybillnumber","airwaybillno","awb"],"consignmentNumber":["consignmentnumber","consignmentnote","pronumber","pro"],"trackingUrl":["trackingurl","carriertrackingurl","trackinglink","carriertrackinglink"],"vessel":["vessel","vesselname","shipname"],"service":["service","vesselservice","voyage","voyagenumber","voyageno","flightnumber","flight"],"exporter":["exporter","exportername","seller","shipper","shippername","supplier","suppliername"],"consignee":["consignee","consigneename","buyer","receiver","customer","customername"],"notifyParty":["notifyparty","notify","notifyname"],"invoiceNumber":["invoicenumber","invoiceno","invoice"],"invoiceDate":["invoicedate","dateofinvoice"],"goodsDescription":["goodsdescription","descriptionofgoods","productdescription","commodity","product","goods","description","itemdescription"],"hsCode":["hscode","hs","harmonizedcode","tariffcode","commoditycode"],"quantity":["quantity","qty","units"],"unit":["unit","uom","unitofmeasure"],"unitValue":["unitvalue","unitprice","priceperunit"],"currency":["currency","currencycode"],"totalValue":["totalvalue","invoiceamount","totalamount","amount"],"incoterms":["incoterms","incoterm","deliveryterms"],"packageCount":["packagecount","numberofpackages","noofpackages","numpackages","packages","packagesnos","pieces"],"grossWeight":["grossweight","grossweightkg","weight","weightkg","weightkgs","totalweight"],"netWeight":["netweight","netweightkg"],"freightTerms":["freightterms","freightpaymentterms"]};
+let original=[],cleaned=[],currentTab="clean",registerId="",registerName="",dataEditing=false,emailMock=null;const aliases={"reference":["reference","shipmentid","shipment","shipmentreference","orderid","trackingnumber","awb","waybill","consignmentnumber"],"carrier":["carrier","shippingline","shippingcompany","provider","transportercode","freightforwarder","forwarder"],"origin":["origin","originport","pol","from","originlocation","pickup","portofloading","loadingport","portofdeparture","departureport","shipfrom"],"destination":["destination","destinationport","pod","to","destinationlocation","deliverylocation","portofdischarge","dischargeport","portofarrival","arrivalport","shipto"],"mode":["mode","transportmode","shipmentmode","transport"],"status":["status","shipmentstatus","deliverystatus"],"eta":["eta","etadate","estimatedarrival","estimatedarrivaldate","arrivaldate","expectedarrival","deliverydate","expecteddelivery","promiseddate"],"cost":["cost","freightcost","freightcharges","freightcharge","amount","charge"],"plannedDeparture":["planneddeparture","planneddeparturedate","scheduleddeparture","scheduleddeparturedate","etd","etddate","estimateddeparture","departuredate","plannedshipdate"],"actualDeparture":["actualdeparture","actualdeparturedate","actualdeparturetime","actualshipdate","actualpickupdate","actualdispatchdate","departureactual","atd"],"actualDelivery":["actualdelivery","actualdeliverydate","deliveryconfirmeddate","proofofdeliverydate","delivereddate","poddate","deliveryactual"],"tracking":["tracking","trackingnumber","trackingreference","trackingid","trackingcode","carriertrackingnumber"],"container":["containernumber","container","containerid"],"billOfLading":["billoflading","billofladingnumber","blnumber","bolnumber","bol","bl"],"bookingReference":["bookingreference","bookingnumber","bookingno","shippingbooking"],"awb":["airwaybill","airwaybillnumber","airwaybillno","awb"],"consignmentNumber":["consignmentnumber","consignmentnote","pronumber","pro"],"trackingUrl":["trackingurl","carriertrackingurl","trackinglink","carriertrackinglink"],"vessel":["vessel","vesselname","shipname"],"service":["service","vesselservice","voyage","voyagenumber","voyageno","flightnumber","flight"],"exporter":["exporter","exportername","seller","shipper","shippername","supplier","suppliername"],"consignee":["consignee","consigneename","buyer","receiver","customer","customername"],"notifyParty":["notifyparty","notify","notifyname"],"invoiceNumber":["invoicenumber","invoiceno","invoice"],"invoiceDate":["invoicedate","dateofinvoice"],"goodsDescription":["goodsdescription","descriptionofgoods","productdescription","commodity","product","goods","description","itemdescription"],"hsCode":["hscode","hs","harmonizedcode","tariffcode","commoditycode"],"quantity":["quantity","qty","units"],"unit":["unit","uom","unitofmeasure"],"unitValue":["unitvalue","unitprice","priceperunit"],"currency":["currency","currencycode"],"totalValue":["totalvalue","invoiceamount","totalamount","amount"],"incoterms":["incoterms","incoterm","deliveryterms"],"packageCount":["packagecount","numberofpackages","noofpackages","numpackages","packages","packagesnos","pieces"],"grossWeight":["grossweight","grossweightkg","weight","weightkg","weightkgs","totalweight"],"netWeight":["netweight","netweightkg"],"freightTerms":["freightterms","freightpaymentterms"]};
 const normal=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function pick(row,key){const keys=Object.keys(row);for(const a of aliases[key]){const found=keys.find(k=>normal(k)===normal(a));if(found!=null&&row[found]!==""&&row[found]!=null)return row[found]}return ""}
 const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
 function isoDateValue(v){
@@ -935,7 +953,7 @@ function render(){
  document.getElementById("planningList").innerHTML=planning.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned date</span><span>Stage</span></div>"+planning.map(r=>rowButton(r,"planning")).join(""):"<p class='quiet'>No future shipments were identified. Booked, pending, preparing and planned statuses appear here.</p>";
  document.getElementById("trackingList").innerHTML=cleaned.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Supplied ETA</span><span>Tracking details</span></div>"+cleaned.map(r=>{const ids=[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].filter(Boolean);const ready=ids.length>0;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(r.eta?displayDate(r.eta):"Date not supplied")+"</span><span class='shipState "+(ready?"active":"unknown")+"'>"+(ready?esc(ids.length+" identifier"+(ids.length===1?"":"s")):"Add identifier")+"</span></button>"}).join(""):"<p class='quiet'>No shipment data loaded. Import a spreadsheet to start tracking readiness.</p>";
  const readyCount=cleaned.filter(r=>[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].some(Boolean)).length;
- document.getElementById("trackingCoverage").textContent=cleaned.length?readyCount+" of "+cleaned.length+" shipments have a carrier identifier.":"No shipments loaded yet.";
+ document.getElementById("trackingCoverage").textContent=cleaned.length?readyCount+" of "+cleaned.length+" shipments have a carrier identifier.":"No shipments loaded yet.";if(window.shiftRenderEmailMock)window.shiftRenderEmailMock();
  document.getElementById("planningViewCount").textContent=planning.length+" shipments";
  document.getElementById("trackingViewCount").textContent=cleaned.length+" shipments";
 }
@@ -949,7 +967,7 @@ const REGISTER_KEY="shift-register-v2";
 function newRegisterId(){return "reg-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
 function persistRegister(){
  if(!registerId||!cleaned.length)return true;
- try{localStorage.setItem(REGISTER_KEY,JSON.stringify({version:2,id:registerId,name:registerName,rows:cleaned,original:original,updatedAt:new Date().toISOString()}));return true}
+ try{localStorage.setItem(REGISTER_KEY,JSON.stringify({version:2,id:registerId,name:registerName,rows:cleaned,original:original,emailMock:emailMock,updatedAt:new Date().toISOString()}));return true}
  catch(e){toast("This register could not be saved in this browser. Storage may be full. Export your data before closing the page.");return false}
 }
 function clearRegisterStorage(){
@@ -975,6 +993,7 @@ function loadRows(rows,name,processed,opts){
  opts=opts||{};
  if(!rows.length)throw new Error("No shipment rows found.");
  if(!document.body.classList.contains("workspace-page")){sessionStorage.setItem("shiftWorkspacePayload",JSON.stringify({rows,name,processed}));window.location.href="/workspace.html";return;}
+ if(!opts.keepEmail)emailMock=null;
  registerId=opts.registerId||newRegisterId();
  registerName=name||"Shipment data";
  original=rows.map(r=>({...r}));
@@ -1101,7 +1120,7 @@ function prepareDocument(){
  const sel=$("documentShipment"),typeSel=$("documentType");
  docRowId=sel?sel.value:"";docType=(typeSel&&DOC_TYPES[typeSel.value])?typeSel.value:"invoice";
  const r=docRow();
- if(!r){$("documentMissing").textContent="Choose a shipment to see its document.";$("downloadDocument").disabled=true;$("printDocument").disabled=true;return}
+ if(!r){$("documentMissing").textContent="Choose a shipment to see its document.";$("exportPdf").disabled=true;$("exportDocx").disabled=true;$("printDocument").disabled=true;return}
  const fields=DOC_TYPES[docType].fields;
  $("documentFields").innerHTML=fields.map(([k,label])=>"<label>"+esc(label)+"<input data-document-field='"+k+"' type='"+(DATE_FIELDS.includes(k)?"date":"text")+"' value='"+esc(DATE_FIELDS.includes(k)?isoDateValue(r[k]):(k==="mode"&&r[k]?titleCaseMode(r[k]):(r[k]||"")))+"' placeholder='Enter "+esc(label.toLowerCase())+"'></label>").join("")+"<button type='button' id='saveDocumentFields'>Save details to shipment</button>";
  $("documentFields").querySelectorAll("[data-document-field]").forEach(el=>el.addEventListener("input",()=>buildDraft(true)));
@@ -1141,21 +1160,79 @@ function buildDraft(fromInputs){
   +rest.map(([k,label])=>"<div class='paperTableRow docRow'><span>"+esc(label)+"</span><span class='"+(fieldValues[k]==="[MISSING]"?"docMissingValue":"")+"'>"+esc(fieldValues[k])+"</span></div>").join("")
   +"</div>"
   +(totalNote?"<p class='docTotalNote'>"+esc(totalNote)+"</p>":"")
-  +"<div class='paperFoot'><span>SHIPMENT "+esc(values.reference||"[MISSING]")+"</span><span>WORKING DRAFT</span><span>CHECK BEFORE USE</span></div>";
- const lines=[spec.title,"Working draft. Complete and check before use. It is not carrier issued or legally validated.","","Shipment: "+(values.reference||"[MISSING]")];
+  +"<div class='paperFoot'><span>SHIPMENT "+esc(values.reference||"[MISSING]")+"</span><span>WORKING DRAFT</span><span>PLEASE DOUBLE CHECK BEFORE EXPORT</span></div>";
+ const lines=[spec.title,"Working draft. SHIFT can make mistakes. Please double check before export. It is not carrier issued or legally validated.","","Shipment: "+(values.reference||"[MISSING]")];
  spec.fields.forEach(([k,label])=>lines.push(label+": "+fieldValues[k]));
  if(totalNote)lines.push("",totalNote);
  lines.push("","Source: shipment register in SHIFT.");
  $("documentPreview").value=lines.join("\n");
- $("documentMissing").innerHTML=missing.length?"<strong>"+missing.length+" field"+(missing.length===1?"":"s")+" still missing</strong><br>"+missing.map(esc).join(", "):"<strong>All fields for this document are filled.</strong> Check them before use.";
- $("downloadDocument").disabled=false;$("printDocument").disabled=false;
+ $("documentMissing").innerHTML=missing.length?"<strong>"+missing.length+" field"+(missing.length===1?"":"s")+" still missing</strong><br>"+missing.map(esc).join(", "):"";
+ $("exportPdf").disabled=false;$("exportDocx").disabled=false;$("printDocument").disabled=false;
 }
-function downloadDocument(){
- const r=docRow();if(!r)return;
- const name=((r.reference||"shipment")+"-"+docType+".txt").replace(/[^a-z0-9.\-]+/gi,"-");
- const url=URL.createObjectURL(new Blob([$("documentPreview").value],{type:"text/plain;charset=utf-8"}));
- const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+function docLines(){return $("documentPreview").value.split("\n")}
+function docFileName(ext){const r=docRow();return (((r&&r.reference)||"shipment")+"-"+docType+"."+ext).replace(/[^a-z0-9.\-]+/gi,"-")}
+function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function pdfEscape(t){return String(t).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)").replace(/[^\x20-\x7E]/g,"?")}
+function wrapLine(t,max){const words=String(t).split(/\s+/);const out=[];let cur="";for(const w of words){if((cur+" "+w).trim().length>max&&cur){out.push(cur);cur=w}else cur=(cur+" "+w).trim()}out.push(cur);return out}
+function buildPdf(lines){
+ const wrapped=[];lines.forEach((l,i)=>{wrapLine(l,i===0?52:92).forEach(x=>wrapped.push({text:x,title:i===0&&wrapped.length===0}))});
+ const perPage=46,pages=[];
+ for(let i=0;i<wrapped.length;i+=perPage)pages.push(wrapped.slice(i,i+perPage));
+ if(!pages.length)pages.push([]);
+ const objects=[];const add=body=>{objects.push(body);return objects.length};
+ const fontId=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+ const boldId=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+ const pageIds=[];
+ pages.forEach(page=>{
+  let stream="";let y=792;
+  page.forEach(line=>{
+   if(line.title){stream+="BT /F2 17 Tf 48 "+y+" Td ("+pdfEscape(line.text)+") Tj ET\n";y-=30}
+   else if(!line.text){y-=12}
+   else{stream+="BT /F1 10.5 Tf 48 "+y+" Td ("+pdfEscape(line.text)+") Tj ET\n";y-=16}
+  });
+  const contentId=add("<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream");
+  pageIds.push(add("<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 "+fontId+" 0 R /F2 "+boldId+" 0 R >> >> /Contents "+contentId+" 0 R >>"));
+ });
+ const pagesId=add("<< /Type /Pages /Kids ["+pageIds.map(id=>id+" 0 R").join(" ")+"] /Count "+pageIds.length+" >>");
+ pageIds.forEach(id=>{objects[id-1]=objects[id-1].replace("PAGES_ID",pagesId)});
+ const catalogId=add("<< /Type /Catalog /Pages "+pagesId+" 0 R >>");
+ let pdf="%PDF-1.4\n";const offsets=[];
+ objects.forEach((body,i)=>{offsets.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+body+"\nendobj\n"});
+ const xref=pdf.length;
+ pdf+="xref\n0 "+(objects.length+1)+"\n0000000000 65535 f \n";
+ offsets.forEach(o=>{pdf+=String(o).padStart(10,"0")+" 00000 n \n"});
+ pdf+="trailer\n<< /Size "+(objects.length+1)+" /Root "+catalogId+" 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+ return new Blob([pdf],{type:"application/pdf"});
 }
+function crc32(bytes){let table=crc32.table;if(!table){table=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0}crc32.table=table}let crc=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)crc=table[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0}
+function zipStore(files){
+ const enc=new TextEncoder();const chunks=[];const central=[];let offset=0;
+ const u16=v=>[v&255,(v>>8)&255];const u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255];
+ files.forEach(f=>{
+  const name=enc.encode(f.name);const data=typeof f.data==="string"?enc.encode(f.data):f.data;const crc=crc32(data);
+  const local=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0)));
+  chunks.push(local,name,data);
+  const cen=new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset)));
+  central.push(cen,name);offset+=local.length+name.length+data.length;
+ });
+ const centralSize=central.reduce((a,c)=>a+c.length,0);
+ const end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(centralSize),u32(offset),u16(0)));
+ return new Blob(chunks.concat(central,[end]),{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function xmlEscape(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function buildDocx(lines){
+ const paras=lines.map((l,i)=>{
+  if(!l)return "<w:p/>";
+  const bold=i===0;const size=bold?34:21;
+  return "<w:p><w:r><w:rPr>"+(bold?"<w:b/>":"")+"<w:sz w:val=\""+size+"\"/></w:rPr><w:t xml:space=\"preserve\">"+xmlEscape(l)+"</w:t></w:r></w:p>";
+ }).join("");
+ const documentXml="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>"+paras+"<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\"/></w:sectPr></w:body></w:document>";
+ const contentTypes="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>";
+ const rels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>";
+ return zipStore([{name:"[Content_Types].xml",data:contentTypes},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:documentXml}]);
+}
+function exportPdf(){if(!docRow())return;saveBlob(buildPdf(docLines()),docFileName("pdf"));toast("PDF exported. Please double check it before use.")}
+function exportDocx(){if(!docRow())return;saveBlob(buildDocx(docLines()),docFileName("docx"));toast("DOCX exported. Please double check it before use.")}
 function setupRouteUpdates(){
  const query=$("intelQuery"),results=$("intelResults"),topics=$("intelTopics"),suggestions=$("intelSuggestions");
  if(!query||!results||!topics||query.dataset.ready)return;
@@ -1205,12 +1282,86 @@ function setupRouteUpdates(){
  const intelParam=new URLSearchParams(location.search).get("intel");
  if(intelParam&&!query.dataset.intelDone){query.dataset.intelDone="1";query.value=intelParam;searchIntel()}
 }
+function mockDatePlus(iso,days){const base=isoDateValue(iso)?parseShiftDate(iso):new Date();const d=new Date(base);d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function mockCarrierEmail(r){const name=String(r.carrier||"carrier").toLowerCase().replace(/[^a-z0-9]+/g,"");return "updates@"+(name||"carrier")+".example"}
+function mockIdentifier(r){return r.container||r.awb||r.consignmentNumber||r.billOfLading||r.bookingReference||r.tracking||""}
+function buildMockEmails(){
+ if(!cleaned.length)return [];
+ const byStage=st=>cleaned.find(r=>stageOf(r)===st);
+ const attention=typeof sortedAttention==="function"?sortedAttention(cleaned)[0]:null;
+ const booking=byStage("planning")||cleaned[0];
+ const dispatch=cleaned.find(r=>stageOf(r)==="active"&&r!==attention)||byStage("active")||cleaned[0];
+ const delay=attention||cleaned.find(r=>/delay|risk/i.test(r.status||""))||cleaned[0];
+ const delivered=byStage("delivered")||cleaned[cleaned.length-1];
+ const emails=[];
+ if(booking)emails.push({id:"booking-"+booking._rowId,kind:"Booking confirmation",rowId:booking._rowId,sender:mockCarrierEmail(booking),subject:"Booking confirmed for "+(booking.reference||"your shipment")+", "+(booking.origin||"origin")+" to "+(booking.destination||"destination"),change:"Set status to Booked"+(booking.bookingReference?", booking reference "+booking.bookingReference:"")+".",patch:{status:"Booked"},eventTitle:"Booking confirmed by email"});
+ if(dispatch)emails.push({id:"dispatch-"+dispatch._rowId,kind:"Dispatch notice",rowId:dispatch._rowId,sender:mockCarrierEmail(dispatch),subject:(dispatch.reference||"Shipment")+" has departed "+(dispatch.origin||"origin"),change:"Set status to In transit"+(mockIdentifier(dispatch)?" and tracking ID to "+mockIdentifier(dispatch):"")+".",patch:Object.assign({status:"In transit"},mockIdentifier(dispatch)?{tracking:mockIdentifier(dispatch)}:{}),eventTitle:"Dispatch notice received"});
+ if(delay){const newEta=mockDatePlus(delay.eta,3);emails.push({id:"delay-"+delay._rowId,kind:"Carrier delay update",rowId:delay._rowId,sender:mockCarrierEmail(delay),subject:"Revised arrival for "+(delay.reference||"your shipment")+" into "+(delay.destination||"destination"),change:"Move estimated arrival to "+displayDate(newEta)+" and set status to Delayed.",patch:{eta:newEta,status:"Delayed"},eventTitle:"Carrier revised the arrival date"})}
+ if(delivered)emails.push({id:"delivery-"+delivered._rowId,kind:"Delivery confirmation",rowId:delivered._rowId,sender:mockCarrierEmail(delivered),subject:(delivered.reference||"Shipment")+" delivered to "+(delivered.destination||"destination"),change:"Set status to Delivered and actual delivery to "+displayDate(delivered.actualDelivery||delivered.eta||mockDatePlus("",0))+".",patch:{status:"Delivered",actualDelivery:isoDateValue(delivered.actualDelivery)||isoDateValue(delivered.eta)||mockDatePlus("",0)},eventTitle:"Delivery confirmed by email"});
+ const seen=new Set();return emails.filter(e=>{if(seen.has(e.id))return false;seen.add(e.id);return true});
+}
+let emailComposeRowId="",emailComposeDraft="";
+function emailComposeText(r){
+ if(!r)return "";
+ const id=mockIdentifier(r);
+ return "Hello "+(r.carrier||"team")+",\n\nPlease share the latest update on "+(r.reference||"our shipment")+" from "+(r.origin||"origin")+" to "+(r.destination||"destination")+(id?" ("+id+")":"")+".\n\nCurrent status in our register is "+(r.status||"not supplied")+(r.eta?", with estimated arrival "+displayDate(r.eta):"")+". Please confirm if that is still correct, and let us know the next step.\n\nThank you.";
+}
+function renderEmailMock(force){
+ const root=$("emailMockRoot");if(!root)return;
+ const state=emailMock||{connected:false,handled:{},sent:[]};
+ const emails=state.connected?buildMockEmails():[];
+ const signature=JSON.stringify([state.connected,state.handled,(state.sent||[]).length,cleaned.map(r=>[r._rowId,r.reference,r.status,r.eta,r.tracking])]);
+ if(!force&&root.dataset.signature===signature&&root.innerHTML)return;
+ root.dataset.signature=signature;
+ if(!state.connected){
+  root.innerHTML="<div class='emailMockHead'><div><span class='demoTag'>DEMO MOCKUP</span><h4>Email updates</h4><p>Connect email and SHIFT matches booking confirmations, dispatch notices and carrier updates to your shipments. This demo uses a mock mailbox. No real email is read or sent.</p></div><button type='button' class='connectBtn' id='connectEmail'>Connect email</button></div>";
+  $("connectEmail").onclick=()=>{emailMock={connected:true,handled:(emailMock&&emailMock.handled)||{},sent:(emailMock&&emailMock.sent)||[]};persistRegister();renderEmailMock(true);toast("Demo mailbox connected. No real email is being read.")};
+  return;
+ }
+ if(!cleaned.some(r=>r._rowId===emailComposeRowId))emailComposeRowId=(cleaned[0]&&cleaned[0]._rowId)||"";
+ const composeRow=cleaned.find(r=>r._rowId===emailComposeRowId);
+ if(!emailComposeDraft)emailComposeDraft=emailComposeText(composeRow);
+ const rows=emails.length?emails.map(e=>{
+  const r=cleaned.find(x=>x._rowId===e.rowId);const done=state.handled&&state.handled[e.id];
+  return "<div class='emailRow'><strong>"+esc(e.subject)+"</strong><span class='emailMeta'>"+esc(e.kind)+" from "+esc(e.sender)+". Matched to "+esc((r&&r.reference)||"shipment")+", "+esc((r&&r.origin)||"?")+" to "+esc((r&&r.destination)||"?")+".</span><span class='emailChange'>Suggested change: "+esc(e.change)+"</span>"+(done?"<span class='emailHandled'>Applied to the shipment record.</span>":"<span class='emailActions'><button type='button' data-apply-email='"+esc(e.id)+"'>Apply update</button></span>")+"</div>";
+ }).join(""):"<p class='quiet'>Load shipments first. Matched demo updates will appear here.</p>";
+ const sent=(state.sent||[]).length?"<div class='emailSent'><h4>Sent updates</h4>"+state.sent.slice().reverse().map(m=>"<div class='emailRow'><strong>"+esc(m.subject)+"</strong><span class='emailMeta'>To "+esc(m.to)+". Demo only, nothing was sent.</span></div>").join("")+"</div>":"";
+ root.innerHTML="<div class='emailMockHead'><div><span class='demoTag'>DEMO MOCKUP</span><h4>Demo mailbox connected</h4><p>Matched updates for this register. No real email is read or sent.</p></div><button type='button' class='connectBtn' id='disconnectEmail'>Disconnect</button></div>"
+  +rows
+  +"<div class='emailCompose'><h4>Send an update to the carrier</h4><p>Pick a shipment, check the wording, then send. Demo only.</p>"
+  +"<select id='emailComposeShipment' aria-label='Shipment for carrier update'>"+cleaned.map(r=>"<option value='"+esc(r._rowId)+"'"+(r._rowId===emailComposeRowId?" selected":"")+">"+esc((r.reference||"Shipment")+", "+(r.origin||"?")+" to "+(r.destination||"?"))+"</option>").join("")+"</select>"
+  +"<textarea id='emailComposeText' aria-label='Carrier update message'>"+esc(emailComposeDraft)+"</textarea>"
+  +"<button type='button' id='sendCarrierUpdate'>Send update</button></div>"+sent;
+ $("disconnectEmail").onclick=()=>{emailMock={connected:false,handled:state.handled||{},sent:state.sent||[]};persistRegister();renderEmailMock(true);toast("Demo mailbox disconnected.")};
+ root.querySelectorAll("[data-apply-email]").forEach(btn=>btn.onclick=()=>{
+  const e=emails.find(x=>x.id===btn.dataset.applyEmail);if(!e)return;
+  const r=cleaned.find(x=>x._rowId===e.rowId);if(!r)return;
+  const events=(r._events||[]).concat([{title:e.eventTitle,date:new Date().toISOString().slice(0,16),note:e.subject+". "+e.change,recordedAt:new Date().toISOString()}]);
+  emailMock.handled=Object.assign({},emailMock.handled,{[e.id]:true});
+  saveShipment(e.rowId,Object.assign({},e.patch,{_events:events}));
+  persistRegister();renderEmailMock(true);toast("Update applied to "+(r.reference||"the shipment")+".");
+ });
+ const sel=$("emailComposeShipment"),text=$("emailComposeText");
+ if(sel)sel.onchange=()=>{emailComposeRowId=sel.value;emailComposeDraft=emailComposeText(cleaned.find(r=>r._rowId===emailComposeRowId));renderEmailMock(true)};
+ if(text)text.oninput=()=>{emailComposeDraft=text.value};
+ const sendBtn=$("sendCarrierUpdate");
+ if(sendBtn)sendBtn.onclick=()=>{
+  const r=cleaned.find(x=>x._rowId===emailComposeRowId);if(!r)return;
+  const body=(text?text.value:emailComposeDraft).trim();if(!body){if(text)text.focus();return}
+  const subject="Update request for "+(r.reference||"shipment")+", "+(r.origin||"origin")+" to "+(r.destination||"destination");
+  emailMock.sent=(emailMock.sent||[]).concat([{to:mockCarrierEmail(r),subject:subject,body:body,rowId:r._rowId,at:new Date().toISOString()}]);
+  const events=(r._events||[]).concat([{title:"Carrier update sent (demo)",date:new Date().toISOString().slice(0,16),note:subject,recordedAt:new Date().toISOString()}]);
+  saveShipment(r._rowId,{_events:events});
+  persistRegister();renderEmailMock(true);toast("Demo update logged. Nothing was sent.");
+ };
+}
+window.shiftRenderEmailMock=renderEmailMock;
 function restoreRegister(){
  if(cleaned.length)return;
  try{
   const saved=JSON.parse(localStorage.getItem(REGISTER_KEY)||"null");
   if(saved&&Array.isArray(saved.rows)&&saved.rows.length){
-   loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true});
+   emailMock=saved.emailMock||null;loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true,keepEmail:true});
    original=Array.isArray(saved.original)&&saved.original.length?saved.original:original;
    return;
   }
@@ -1229,16 +1380,18 @@ function restoreRegister(){
 }
 restoreRegister();
 if(typeof render==="function")render();
-refreshPlanning();refreshDocumentOptions();setupRouteUpdates();
+refreshPlanning();refreshDocumentOptions();setupRouteUpdates();renderEmailMock(true);
 $("makeDocument").onclick=prepareDocument;
 $("documentShipment").addEventListener("change",prepareDocument);
 $("documentType").addEventListener("change",prepareDocument);
-$("downloadDocument").onclick=downloadDocument;
+$("exportPdf").onclick=exportPdf;
+$("exportDocx").onclick=exportDocx;
 $("printDocument").onclick=()=>window.print();
 document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{
  if(btn.dataset.view==="intelligence")setupRouteUpdates();
  if(btn.dataset.view==="documents")refreshDocumentOptions();
  if(btn.dataset.view==="planning")refreshPlanning();
+ if(btn.dataset.view==="tracking")renderEmailMock(true);
 }));
 window.shiftSaveShipment=saveShipment;
 window.shiftRefreshPlanning=refreshPlanning;
@@ -1250,8 +1403,8 @@ window.addEventListener("pageshow",()=>{
   if(saved&&saved.id===registerId&&Array.isArray(saved.rows)){
    const before=JSON.stringify(cleaned);
    if(JSON.stringify(saved.rows)!==before){
-    cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;
-    cleaned.forEach(r=>recomputeIssues(r));render();refreshPlanning();refreshDocumentOptions(false);
+    cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;emailMock=saved.emailMock||null;
+    cleaned.forEach(r=>recomputeIssues(r));render();refreshPlanning();refreshDocumentOptions(false);renderEmailMock(true);
    }
   }
  }catch(e){}

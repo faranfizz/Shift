@@ -15,9 +15,9 @@ SHIFT is my attempt to remove that first, tedious step and put the whole operati
 - **Import a shipment spreadsheet**: Excel (`.xlsx`, `.xls`) or CSV, up to 5,000 rows. Messy headers are recognised through aliases: `Shipment ID`, `Shipping Line`, `POL`, `POD`, `Estimated Arrival`, `Freight Charges`, `Container Number`, `Bill of Lading`, `Air Waybill`, `Consignment Number` and more, including planned/actual departure and delivery dates, vessel and service, and commercial fields (exporter, consignee, goods, quantity, values, Incoterms, invoice details).
 - **Clean register with validation**: references and statuses are standardised (for example `SHP 1048` becomes `SHP1048`, `Moving` becomes `In transit`). Missing references, routes, carriers, ETAs and statuses, plus duplicate references, are flagged under "Needs attention". Your original uploaded values stay available in the Data view, every cleaned field can be edited by hand there, and the full register can be exported as CSV.
 - **Operations workspace**: shipments are separated by lifecycle stage using the supplied status and dates: **Planning** (before departure, with departure schedule and readiness review), **Tracking** (confirmed dispatched or in transit), delivered, and needs-attention. The overview opens with a plain-language summary of the whole picture, arrivals by week, with the share needing attention in orange, a Needs your attention list with fix links, then Upcoming, In transit and Delivered as quiet lists.
-- **Tracking details**: SHIFT recognises the identifier each mode needs (container / Bill of Lading / booking reference for ocean, AWB for air, consignment number for road) and shows how many shipments have one. Carrier updates are **not** connected yet, and the UI says so. Connecting a carrier or email is marked as coming later.
+- **Tracking details**: SHIFT recognises the identifier each mode needs (container / Bill of Lading / booking reference for ocean, AWB for air, consignment number for road) and shows how many shipments have one. Carrier updates are **not** connected yet. The Tracking view includes a clearly labelled email mockup: a demo mailbox matches booking confirmations, dispatch notices, delay updates and delivery confirmations to shipments, suggested changes can be applied to the record, and carrier updates can be composed and logged. No real email is read or sent.
 - **Shipment records**: open any shipment for a detail page with movement dates, parties and cargo, editable fields, and a shipment history where you can record events (pickup confirmed, documents received, and so on). Edits are saved in your browser's local register.
-- **Documents**: commercial invoice, packing list, Bill of Lading draft and shipping instructions are shown as a document sheet filled from the shipment record, each with its own fields. Anything missing is marked `[MISSING]` and listed. Drafts can be downloaded as text or printed. They are working drafts, not carrier-issued or legally validated documents.
+- **Documents**: commercial invoice, packing list, Bill of Lading draft and shipping instructions are shown as a document sheet filled from the shipment record, each with its own fields. Anything missing is marked `[MISSING]` and listed. Drafts export as PDF or DOCX, or print. They are working drafts, not carrier-issued or legally validated documents.
 - **Route updates**: search recent public reporting (Google News) and current port-area weather (Open-Meteo) for a port, city, route or carrier, with topic shortcuts for ports, routes, carriers, trade, strikes and weather. Reports are research leads, not confirmed events for your shipments, and they never change a shipment's status or ETA automatically.
 
 ## Try it
@@ -50,11 +50,11 @@ Then open http://localhost:8001. Note that a plain static server can't run the `
 
 ## Project status
 
-SHIFT is a working MVP / concept, built solo. The import → workspace → shipment record → document draft flow works end to end, but there are no user accounts, no shared/multi-user registers, and no live carrier tracking yet. The landing page describes only what is connected today. Carrier tracking and email matching are roadmap items and are labelled as coming later in the workspace.
+SHIFT is a working MVP / concept, built solo. The import → workspace → shipment record → document draft flow works end to end, but there are no user accounts, no shared/multi-user registers, and no live carrier tracking yet. Carrier tracking is a roadmap item. Email matching is shown as a labelled demo mockup in the workspace, with no real mailbox connected.
 
 ## Roadmap (not built yet)
 
 - Carrier tracking events matched to container / AWB / consignment identifiers
 - Email connection to match booking confirmations and dispatch notices to shipments
 - User accounts and saved, shareable registers
-- Richer document templates with PDF output
+- Richer document templates
