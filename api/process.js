@@ -8,27 +8,301 @@ export default async function handler(req, res) {
     }
 
     const aliases = {
-      reference: ["reference", "shipmentid", "shipment", "shipmentreference", "orderid"],
-      carrier: ["carrier", "shippingline", "shippingcompany", "provider", "transportercode"],
-      origin: ["origin", "originport", "pol", "from", "originlocation", "pickup"],
-      destination: ["destination", "destinationport", "pod", "to", "destinationlocation", "deliverylocation"],
-      mode: ["mode", "transportmode", "shipmentmode", "transport"],
-      status: ["status", "shipmentstatus", "deliverystatus"],
-      eta: ["eta", "estimatedarrival", "deliverydate", "expecteddelivery", "promiseddate"],
-      cost: ["cost", "freightcost", "amount", "charge", "freightcharges"],
-      plannedDeparture: ["planneddeparture", "plannedshipdate", "scheduleddeparture", "etd", "departuredate"],
-      actualDeparture: ["actualdeparture", "actualshipdate", "departureactual", "atd"],
-      actualDelivery: ["actualdelivery", "deliveryactual", "delivereddate", "poddate"],
-      tracking: ["tracking", "trackingnumber", "trackingreference", "trackingid", "trackingcode", "carriertrackingnumber"],
-      container: ["container", "containernumber", "containerid"],
-      billOfLading: ["billoflading", "billofladingnumber", "blnumber", "bolnumber"],
-      bookingReference: ["bookingreference", "bookingnumber", "bookingno", "shippingbooking"],
-      awb: ["airwaybill", "airwaybillnumber", "airwaybillno", "awb"],
-      consignmentNumber: ["consignmentnumber", "consignmentnote", "pronumber", "pro"],
-      trackingUrl: ["trackingurl", "carriertrackingurl", "trackinglink", "carriertrackinglink"],
-      vessel: ["vessel", "vesselname"],
-      service: ["service", "voyage", "voyagenumber", "flightnumber"]
+          "reference": [
+                "reference",
+                "shipmentid",
+                "shipment",
+                "shipmentreference",
+                "orderid",
+                "trackingnumber",
+                "awb",
+                "waybill",
+                "consignmentnumber"
+          ],
+          "carrier": [
+                "carrier",
+                "shippingline",
+                "shippingcompany",
+                "provider",
+                "transportercode",
+                "freightforwarder",
+                "forwarder"
+          ],
+          "origin": [
+                "origin",
+                "originport",
+                "pol",
+                "from",
+                "originlocation",
+                "pickup",
+                "portofloading",
+                "loadingport",
+                "portofdeparture",
+                "departureport",
+                "shipfrom"
+          ],
+          "destination": [
+                "destination",
+                "destinationport",
+                "pod",
+                "to",
+                "destinationlocation",
+                "deliverylocation",
+                "portofdischarge",
+                "dischargeport",
+                "portofarrival",
+                "arrivalport",
+                "shipto"
+          ],
+          "mode": [
+                "mode",
+                "transportmode",
+                "shipmentmode",
+                "transport"
+          ],
+          "status": [
+                "status",
+                "shipmentstatus",
+                "deliverystatus"
+          ],
+          "eta": [
+                "eta",
+                "etadate",
+                "estimatedarrival",
+                "estimatedarrivaldate",
+                "arrivaldate",
+                "expectedarrival",
+                "deliverydate",
+                "expecteddelivery",
+                "promiseddate"
+          ],
+          "cost": [
+                "cost",
+                "freightcost",
+                "freightcharges",
+                "freightcharge",
+                "amount",
+                "charge"
+          ],
+          "plannedDeparture": [
+                "planneddeparture",
+                "planneddeparturedate",
+                "scheduleddeparture",
+                "scheduleddeparturedate",
+                "etd",
+                "etddate",
+                "estimateddeparture",
+                "departuredate",
+                "plannedshipdate"
+          ],
+          "actualDeparture": [
+                "actualdeparture",
+                "actualdeparturedate",
+                "actualdeparturetime",
+                "actualshipdate",
+                "actualpickupdate",
+                "actualdispatchdate",
+                "departureactual",
+                "atd"
+          ],
+          "actualDelivery": [
+                "actualdelivery",
+                "actualdeliverydate",
+                "deliveryconfirmeddate",
+                "proofofdeliverydate",
+                "delivereddate",
+                "poddate",
+                "deliveryactual"
+          ],
+          "tracking": [
+                "tracking",
+                "trackingnumber",
+                "trackingreference",
+                "trackingid",
+                "trackingcode",
+                "carriertrackingnumber"
+          ],
+          "container": [
+                "containernumber",
+                "container",
+                "containerid"
+          ],
+          "billOfLading": [
+                "billoflading",
+                "billofladingnumber",
+                "blnumber",
+                "bolnumber",
+                "bol",
+                "bl"
+          ],
+          "bookingReference": [
+                "bookingreference",
+                "bookingnumber",
+                "bookingno",
+                "shippingbooking"
+          ],
+          "awb": [
+                "airwaybill",
+                "airwaybillnumber",
+                "airwaybillno",
+                "awb"
+          ],
+          "consignmentNumber": [
+                "consignmentnumber",
+                "consignmentnote",
+                "pronumber",
+                "pro"
+          ],
+          "trackingUrl": [
+                "trackingurl",
+                "carriertrackingurl",
+                "trackinglink",
+                "carriertrackinglink"
+          ],
+          "vessel": [
+                "vessel",
+                "vesselname",
+                "shipname"
+          ],
+          "service": [
+                "service",
+                "vesselservice",
+                "voyage",
+                "voyagenumber",
+                "voyageno",
+                "flightnumber",
+                "flight"
+          ],
+          "exporter": [
+                "exporter",
+                "exportername",
+                "seller",
+                "shipper",
+                "shippername",
+                "supplier",
+                "suppliername"
+          ],
+          "consignee": [
+                "consignee",
+                "consigneename",
+                "buyer",
+                "receiver",
+                "customer",
+                "customername"
+          ],
+          "notifyParty": [
+                "notifyparty",
+                "notify",
+                "notifyname"
+          ],
+          "invoiceNumber": [
+                "invoicenumber",
+                "invoiceno",
+                "invoice"
+          ],
+          "invoiceDate": [
+                "invoicedate",
+                "dateofinvoice"
+          ],
+          "goodsDescription": [
+                "goodsdescription",
+                "descriptionofgoods",
+                "productdescription",
+                "commodity",
+                "product",
+                "goods",
+                "description",
+                "itemdescription"
+          ],
+          "hsCode": [
+                "hscode",
+                "hs",
+                "harmonizedcode",
+                "tariffcode",
+                "commoditycode"
+          ],
+          "quantity": [
+                "quantity",
+                "qty",
+                "units"
+          ],
+          "unit": [
+                "unit",
+                "uom",
+                "unitofmeasure"
+          ],
+          "unitValue": [
+                "unitvalue",
+                "unitprice",
+                "priceperunit"
+          ],
+          "currency": [
+                "currency",
+                "currencycode"
+          ],
+          "totalValue": [
+                "totalvalue",
+                "invoiceamount",
+                "totalamount",
+                "amount"
+          ],
+          "incoterms": [
+                "incoterms",
+                "incoterm",
+                "deliveryterms"
+          ],
+          "packageCount": [
+                "packagecount",
+                "numberofpackages",
+                "noofpackages",
+                "numpackages",
+                "packages",
+                "packagesnos",
+                "pieces"
+          ],
+          "grossWeight": [
+                "grossweight",
+                "grossweightkg",
+                "weight",
+                "weightkg",
+                "weightkgs",
+                "totalweight"
+          ],
+          "netWeight": [
+                "netweight",
+                "netweightkg"
+          ],
+          "freightTerms": [
+                "freightterms",
+                "freightpaymentterms"
+          ]
     };
+    const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
+    function isoDateValue(v){
+     if(v==null||v==="")return "";
+     if(v instanceof Date){if(isNaN(v.getTime()))return "";return v.getFullYear()+"-"+String(v.getMonth()+1).padStart(2,"0")+"-"+String(v.getDate()).padStart(2,"0")}
+     if(typeof v==="number"||/^\d{5}(\.\d+)?$/.test(String(v).trim())){
+      const n=Number(v);
+      if(n>=20000&&n<=80000){const d=new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+     }
+     const x=String(v).trim();
+     const valid=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d?y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0"):""};
+     let m=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ].*)?$/);
+     if(m)return valid(+m[1],+m[2],+m[3]);
+     m=x.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})(?:[T ].*)?$/);
+     if(m){let y=+m[3];if(y<100)y+=2000;return valid(y,+m[2],+m[1])}
+     const months={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+     m=x.match(/^(\d{1,2})(?:st|nd|rd|th)?[\s\-]+([A-Za-z]{3,9})\.?[\s,\-]+(\d{4})/i);
+     if(m&&months[m[2].slice(0,3).toLowerCase()])return valid(+m[3],months[m[2].slice(0,3).toLowerCase()],+m[1]);
+     m=x.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})/i);
+     if(m&&months[m[1].slice(0,3).toLowerCase()])return valid(+m[3],months[m[1].slice(0,3).toLowerCase()],+m[2]);
+     const d=new Date(x);
+     if(!isNaN(d.getTime())&&/[A-Za-z]/.test(x))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+     return "";
+    }
+    function normaliseRowDates(r){for(const k of DATE_FIELDS){if(r[k]!=null&&r[k]!==""){const iso=isoDateValue(r[k]);if(iso)r[k]=iso}}return r}
+    function displayDate(v){const iso=isoDateValue(v);if(!iso)return String(v||"");const p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+    function titleCaseMode(v){return String(v||"").trim().toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
     const norm = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
     const seen = new Set();
     const cleaned = rows.map((row, index) => {
@@ -39,21 +313,26 @@ export default async function handler(req, res) {
         out[field] = key ? source[key] : "";
       }
       out.reference = String(out.reference || "").trim().replace(/\s+/g, " ").replace(/^(SHP)[\s_#-]*/i, "$1");
-      for (const field of ["carrier", "origin", "destination", "eta", "cost", "plannedDeparture", "actualDeparture", "actualDelivery", "tracking", "container", "billOfLading", "bookingReference", "awb", "consignmentNumber", "trackingUrl", "vessel", "service"]) {
-        out[field] = String(out[field] ?? "").trim();
+      for (const field of Object.keys(aliases)) {
+        if (field === "reference" || field === "status" || field === "mode") continue;
+        out[field] = DATE_FIELDS.includes(field) ? (isoDateValue(out[field]) || String(out[field] ?? "").trim()) : String(out[field] ?? "").trim();
       }
-      out.status = String(out.status || "").trim();
+      const statusMap = {"in transit":"In transit","moving":"In transit","delivered":"Delivered","complete":"Delivered","completed":"Delivered","delay":"Delayed","delayed":"Delayed","late":"Delayed","at risk":"At risk","pending":"Pending","awaiting pickup":"Pending","booked":"Booked","dispatched":"Dispatched"};
+      const rawStatus = String(out.status || "").trim().toLowerCase();
+      out.status = statusMap[rawStatus] || (rawStatus ? rawStatus.replace(/\b\w/g, c => c.toUpperCase()) : "Not supplied");
       out.mode = String(out.mode || "").trim().toUpperCase();
       out.sourceRow = index + 1;
       out.issues = [];
       const key = out.reference.toLowerCase();
       out.duplicate = !!key && seen.has(key);
       if (key) seen.add(key);
-      if (out.duplicate) out.issues.push("Duplicate shipment reference");
-      if (!out.reference) out.issues.push("Missing shipment reference");
+      if (out.duplicate) out.issues.push("Duplicate reference");
+      if (!out.reference) out.issues.push("Missing reference");
       if (!out.origin) out.issues.push("Missing origin");
       if (!out.destination) out.issues.push("Missing destination");
-      if (!out.status) out.issues.push("Missing shipment status");
+      if (!out.carrier) out.issues.push("Missing carrier");
+      if (!out.eta) out.issues.push("Missing ETA");
+      if (!out.status || out.status === "Not supplied") out.issues.push("Missing status");
       return out;
     });
     return res.status(200).json({ rows: cleaned, count: cleaned.length });
