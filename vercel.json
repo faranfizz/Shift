@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/og-image.png", "destination": "/api/og-image" },
+    { "source": "/favicon.ico", "destination": "/api/favicon" }
+  ]
+}
