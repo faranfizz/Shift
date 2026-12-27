@@ -441,7 +441,8 @@ body.workspace-page .workspace:not(.show){display:none!important}body.workspace-
 @media(max-width:680px){body.workspace-page .workspaceShell{grid-template-columns:1fr}body.workspace-page .workspaceSidebar{padding:14px 18px;border-right:0;border-bottom:1px solid #dfe3db}body.workspace-page .sideBrand{margin:0 0 10px}body.workspace-page .workspaceNav{flex-direction:row;overflow:auto;gap:6px}body.workspace-page .workspaceNavBtn{white-space:nowrap;width:auto;border-left:0;border-bottom:2px solid transparent;padding:9px 10px}body.workspace-page .workspaceNavBtn.active{border-left:0;border-bottom-color:#425b42}body.workspace-page .workspaceMain{padding:27px 18px 55px}body.workspace-page .overviewMetrics{grid-template-columns:1fr 1fr}body.workspace-page .metricItem+.metricItem{padding-left:0;border-left:0}body.workspace-page .metricItem:nth-child(even){padding-left:15px;border-left:1px solid #d9ded5}body.workspace-page .metricItem:nth-child(n+3){border-top:1px solid #d9ded5}body.workspace-page .findingList .finding{grid-template-columns:1fr auto}body.workspace-page .findingList .finding em{grid-column:2;grid-row:1/3}body.workspace-page .miniList .shipmentRow,body.workspace-page .shipmentList .shipmentRow{grid-template-columns:1fr 1.3fr;gap:6px 12px}body.workspace-page .shipmentRow .shipCarrier{grid-column:1}body.workspace-page .shipmentRow .shipDate{grid-column:2}body.workspace-page .shipmentRow .shipState{grid-column:2;justify-self:start}body.workspace-page .documentControls{align-items:stretch;flex-direction:column}body.workspace-page .documentControls label{min-width:0}}
 body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}body.workspace-page .sourceAction{border:1px solid #cfd5cb;border-radius:0;background:transparent;color:#3b4c38;padding:10px 14px;font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body.workspace-page .sourceAction:hover{background:#eef1eb}body.workspace-page,body.workspace-page *{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;letter-spacing:normal}body.workspace-page .eyebrow,body.workspace-page .panelEyebrow,body.workspace-page .sideLabel{display:none!important}
 .intelTopics{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}.intelTopics button{border:1px solid rgba(32,36,31,.25);background:transparent;color:#343b33;padding:9px 13px;font-size:11px}.intelTopics button.active,.intelTopics button:hover{background:#252c23;color:#f3f1e9;border-color:#252c23}.intelScope{font-size:11px;color:#687166;line-height:1.6;margin:12px 0 18px}.intelResult{padding:15px 0;border-top:1px solid rgba(32,36,31,.15)}.intelResult a{display:block;color:#222820;font-size:14px;font-weight:600;line-height:1.45}.intelResult small,.intelResult span{display:block;margin-top:6px;color:#6c756a;font-size:10px}.intelResult span{font-size:10px}
-.intelRelated{margin-top:24px;padding-top:14px;border-top:1px solid rgba(32,36,31,.2)}.intelRelated h4{font-size:12px;margin:0 0 8px}.intelRelated button{display:flex;gap:14px;justify-content:space-between;width:100%;padding:10px 0;background:transparent;border:0;border-bottom:1px solid rgba(32,36,31,.12);text-align:left;color:#252b24;font-size:11px}.intelRelated button span{color:#687166}.intelRelated p{font-size:10px;color:#747b70}</style>
+.intelRelated{margin-top:24px;padding-top:14px;border-top:1px solid rgba(32,36,31,.2)}.intelRelated h4{font-size:12px;margin:0 0 8px}.intelRelated button{display:flex;gap:14px;justify-content:space-between;width:100%;padding:10px 0;background:transparent;border:0;border-bottom:1px solid rgba(32,36,31,.12);text-align:left;color:#252b24;font-size:11px}.intelRelated button span{color:#687166}.intelRelated p{font-size:10px;color:#747b70}.opsWarn{color:#b3541e}.carrierLink{color:#111;text-decoration:underline;text-underline-offset:3px;font-size:13px;white-space:nowrap}
+</style>
 <style>
 body.workspace-page .detailActions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
 body.workspace-page .detailActions button,body.workspace-page .intelSearch button{background:#344b37;color:white;border:0;padding:10px 14px;cursor:pointer}
@@ -539,24 +540,6 @@ body.workspace-page .viewIntro p,body.workspace-page .quiet,body.workspace-page 
 .trackingSetup p{font-size:15px;line-height:1.65;color:#394238;max-width:680px;margin:0 0 12px}
 .trackingSetup .trackingIds{color:#697265;font-size:14px}
 .connectBtn{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:4px 0;font-size:15px;font-weight:650;cursor:pointer}
-.emailHead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
-.emailHead h4{margin:0 0 6px;font-size:17px;color:#20251f}
-.emailHead p{margin:0;font-size:14px;color:#697265}
-.emailSetup{margin:18px 0}.emailSetup label{display:block;font-size:14px;color:#20251f}.emailSetup input{display:block;width:min(520px,100%);margin:8px 0;padding:10px 12px;border:1px solid #cfd6cb;border-radius:8px;font:14px system-ui,Arial,sans-serif}.emailError{color:#b3541e;font-size:14px}
-.emailRow{padding:14px 0;border-bottom:1px solid #e4e0d6;transition:background-color .15s ease,padding-left .15s ease}
-.emailRow:hover{background:#efece3;padding-left:12px}
-.emailRow strong{color:#20251f;font-size:15px}
-.emailMeta{display:block;color:#697265;font-size:13px;line-height:1.6;margin-top:3px}
-.emailChange{display:block;color:#394238;font-size:14px;line-height:1.6;margin-top:5px}
-.emailActions{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px}
-.emailActions button,.emailCompose button{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:3px 0;font-size:14px;font-weight:650;cursor:pointer}
-.emailHandled{color:#697265;font-size:13px}
-.emailCompose{margin-top:24px}
-.emailCompose h4{margin:0 0 6px;font-size:17px;color:#20251f}
-.emailCompose p{font-size:14px;color:#697265;margin:0 0 12px}
-.emailCompose select{height:40px;padding:0 10px;border:1px solid #cfd5cb;background:#fff;color:#293128;font-size:14px;margin-bottom:12px;max-width:100%}
-.emailCompose textarea{display:block;width:100%;box-sizing:border-box;min-height:130px;padding:12px;border:1px solid #d8ddd4;background:#fff;color:#20251f;font-size:14px;line-height:1.6;resize:vertical;margin-bottom:12px}
-.emailSent{margin-top:18px}
 @media(prefers-reduced-motion:reduce){.emailRow{transition:none}}
 .comingLater{color:#7b8378;font-size:13px;margin-left:10px}
 .riskBlock{padding:14px 0;border-bottom:1px solid #e4e0d6}
@@ -613,7 +596,6 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 #dataShowMore{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:10px 2px;min-height:40px;cursor:pointer}
 .docWatermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:700 64px Arial,sans-serif;letter-spacing:.18em;color:rgba(193,39,27,.10);transform:rotate(-24deg)}
 .documentPage{position:relative;overflow:hidden}
-.emailUndo{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:10px 2px;min-height:40px;cursor:pointer}
 </style>
 </head><body class="workspace-page">
 <section class="workspace" id="workspace">
@@ -643,7 +625,6 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div class="planningTools"><section class="planningRegister"><div class="sectionLine"><h4>Upcoming shipments</h4><span>Planned departure</span></div><div id="planningList" class="shipmentList"><p class="quiet">No upcoming shipments.</p></div></section><section class="planningLower"><div><div class="sectionLine"><h4>Departure schedule</h4><span>By planned date</span></div><div id="planningSchedule" class="scheduleList"><p class="quiet">No scheduled departures.</p></div></div><div><div class="sectionLine"><h4>Readiness review</h4><span>Information to complete</span></div><div id="readinessList" class="readinessList"><p class="quiet">No shipments to review.</p></div></div></section></div></div><div class="workspaceView" id="view-tracking"><div class="viewIntro"><div><h3>Tracking</h3></div></div>
 <section class="trackingSetup">
 <p class="trackingIds">Ocean needs a container number, Bill of Lading or booking reference. Air needs an Air Waybill. Road and rail need a consignment or carrier tracking number.</p>
-<div id="emailRoot"></div>
 </section>
 <div class="sectionLine trackingListHeading"><h4>Shipments</h4><span>Open a shipment to add or check its identifier</span></div><div id="trackingList" class="shipmentList"><p class="quiet">No shipment data loaded.</p></div></div>
 <div class="workspaceView" id="view-intelligence">
@@ -653,7 +634,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div class="intelSuggestions" id="intelSuggestions"></div><div class="intelTopics" id="intelTopics"><button type="button" data-topic="port congestion OR port closure OR terminal disruption">Ports</button><button type="button" data-topic="shipping route disruption OR maritime security OR canal restriction">Routes</button><button type="button" data-topic="carrier service advisory OR container shipping schedule">Carriers</button><button type="button" data-topic="customs regulation OR tariff OR trade restriction">Trade</button><button type="button" data-topic="shipping strike OR port strike OR logistics labour disruption">Strikes</button><button type="button" data-topic="weather">Weather</button></div>
 <p class="intelScope">News and weather for the places your shipments pass through.</p>
 <div id="intelResults" class="intelResults"><p class="quiet">Pick a topic, or search a place.</p></div>
-</div></div><div class="workspaceView" id="view-documents"><div class="viewIntro"><div><h3>Documents</h3><p>Everything autofilled for you. SHIFT can make mistakes. Please double check before export.</p></div></div><div class="documentControls"><label>Shipment<select id="documentShipment"><option value="">Select a shipment</option></select></label><label>Document<select id="documentType"><option value="invoice">Commercial invoice</option><option value="packing">Packing list</option><option value="bill">Bill of lading</option><option value="instructions">Shipping instructions</option></select></label><button type="button" id="makeDocument">Show document</button></div><div class="documentWorkspace">
+</div></div><div class="workspaceView" id="view-documents"><div class="viewIntro"><div><h3>Documents</h3><p>Everything autofilled for you. SHIFT can make mistakes. Please double check before export.</p></div></div><div class="documentControls"><label>Shipment<select id="documentShipment"><option value="">Select a shipment</option></select></label><label>Document<select id="documentType"><option value="invoice">Commercial invoice</option><option value="packing">Packing list</option><option value="bill">Bill of lading</option><option value="instructions">Shipping instructions</option><option value="arrival">Arrival notice</option><option value="deliveryOrder">Delivery order</option></select></label><label>Document status<select id="documentStatus"><option value="draft">Draft</option><option value="sent">Sent</option><option value="checked">Checked</option><option value="approved">Approved</option><option value="issued">Issued</option><option value="released">Released</option></select></label><button type="button" id="makeDocument">Show document</button></div><div class="documentWorkspace">
 <div class="documentInfo">
 <div id="documentMissing" class="documentMissing">Choose a shipment to see its document.</div>
 <div id="documentFields" class="documentFields"></div>
@@ -688,11 +669,22 @@ const sampleRows=buildSampleRows().map(r=>Object.assign({
  poReference:"PO-"+String(r.reference).replace("SHP",""),paymentTerms:"30 days from invoice date",countryOfOrigin:r.origin,
  marksNumbers:r.reference+" / 1-"+(r.packageCount||""),sealNumber:r.mode==="Ocean"?"SEAL"+String(r.reference).replace("SHP",""):"",
  volume:"12.5 CBM",dangerousGoods:"Not dangerous goods",vgmWeight:r.grossWeight,placeOfIssue:r.origin,signedBy:r.exporter,
- freightTerms:"Freight prepaid"
+ freightTerms:"Freight prepaid",
+ siCutoff:r.mode==="Ocean"?sampleDate((r.plannedDeparture?Math.round((new Date(r.plannedDeparture)-new Date(sampleDate(0)))/86400000):0)-3):"",
+ vgmCutoff:r.mode==="Ocean"?sampleDate((r.plannedDeparture?Math.round((new Date(r.plannedDeparture)-new Date(sampleDate(0)))/86400000):0)-2):"",
+ cargoCutoff:sampleDate((r.plannedDeparture?Math.round((new Date(r.plannedDeparture)-new Date(sampleDate(0)))/86400000):0)-2),
+ documentCutoff:sampleDate((r.plannedDeparture?Math.round((new Date(r.plannedDeparture)-new Date(sampleDate(0)))/86400000):0)-1),
+ freeTimeDays:r.mode==="Ocean"?"7":"",
+ lastFreeDay:r.mode==="Ocean"&&r.eta?sampleDate(Math.round((new Date(r.eta)-new Date(sampleDate(0)))/86400000)+7):"",
+ exceptionOwner:r.status==="Delayed"||r.status==="At risk"?"Operations":"",
+ exceptionDue:r.status==="Delayed"?sampleDate(0):r.status==="At risk"?sampleDate(1):"",
+ nextAction:r.status==="Delayed"?"Ask carrier for revised arrival date":r.status==="At risk"?"Check carrier update":"",
+ milestones:r.actualDeparture?{atd:r.actualDeparture}:{},
+ docStatus:{invoice:"checked",packing:"draft",bill:r.billOfLading?"sent":"draft",instructions:"approved",arrival:"draft",deliveryOrder:"draft"}
 },r));
-let original=[],cleaned=[],currentTab="clean",registerId="",registerName="",dataEditing=false,dataQuery="",dataFilter="all",dataLimit=100;const aliases={"reference":["reference","shipmentid","shipment","shipmentreference","orderid","trackingnumber","awb","waybill","consignmentnumber"],"carrier":["carrier","shippingline","shippingcompany","provider","transportercode","freightforwarder","forwarder"],"origin":["origin","originport","pol","from","originlocation","pickup","portofloading","loadingport","portofdeparture","departureport","shipfrom"],"destination":["destination","destinationport","pod","to","destinationlocation","deliverylocation","portofdischarge","dischargeport","portofarrival","arrivalport","shipto"],"mode":["mode","transportmode","shipmentmode","transport"],"status":["status","shipmentstatus","deliverystatus"],"eta":["eta","etadate","estimatedarrival","estimatedarrivaldate","arrivaldate","expectedarrival","deliverydate","expecteddelivery","promiseddate"],"cost":["cost","freightcost","freightcharges","freightcharge","amount","charge"],"plannedDeparture":["planneddeparture","planneddeparturedate","scheduleddeparture","scheduleddeparturedate","etd","etddate","estimateddeparture","departuredate","plannedshipdate"],"actualDeparture":["actualdeparture","actualdeparturedate","actualdeparturetime","actualshipdate","actualpickupdate","actualdispatchdate","departureactual","atd"],"actualDelivery":["actualdelivery","actualdeliverydate","deliveryconfirmeddate","proofofdeliverydate","delivereddate","poddate","deliveryactual"],"tracking":["tracking","trackingnumber","trackingreference","trackingid","trackingcode","carriertrackingnumber"],"container":["containernumber","container","containerid"],"billOfLading":["billoflading","billofladingnumber","blnumber","bolnumber","bol","bl"],"bookingReference":["bookingreference","bookingnumber","bookingno","shippingbooking"],"awb":["airwaybill","airwaybillnumber","airwaybillno","awb"],"consignmentNumber":["consignmentnumber","consignmentnote","pronumber","pro"],"trackingUrl":["trackingurl","carriertrackingurl","trackinglink","carriertrackinglink"],"vessel":["vessel","vesselname","shipname"],"service":["service","vesselservice","voyage","voyagenumber","voyageno","flightnumber","flight"],"exporter":["exporter","exportername","seller","shipper","shippername","supplier","suppliername"],"consignee":["consignee","consigneename","buyer","receiver","customer","customername"],"notifyParty":["notifyparty","notify","notifyname"],"invoiceNumber":["invoicenumber","invoiceno","invoice"],"invoiceDate":["invoicedate","dateofinvoice"],"goodsDescription":["goodsdescription","descriptionofgoods","productdescription","commodity","product","goods","description","itemdescription"],"hsCode":["hscode","hs","harmonizedcode","tariffcode","commoditycode"],"quantity":["quantity","qty","units"],"unit":["unit","uom","unitofmeasure"],"unitValue":["unitvalue","unitprice","priceperunit"],"currency":["currency","currencycode"],"totalValue":["totalvalue","invoiceamount","totalamount","amount"],"incoterms":["incoterms","incoterm","deliveryterms"],"packageCount":["packagecount","numberofpackages","noofpackages","numpackages","packages","packagesnos","pieces"],"grossWeight":["grossweight","grossweightkg","weight","weightkg","weightkgs","totalweight"],"netWeight":["netweight","netweightkg"],"freightTerms":["freightterms","freightpaymentterms"],"exporterAddress":["exporteraddress","selleraddress","shipperaddress","supplieraddress"],"consigneeAddress":["consigneeaddress","buyeraddress","receiveraddress","customeraddress"],"notifyAddress":["notifyaddress","notifypartyaddress"],"poReference":["poreference","ponumber","purchaseorder","purchaseordernumber","contractreference","orderreference"],"paymentTerms":["paymentterms","termsofpayment"],"countryOfOrigin":["countryoforigin","originofgoods","goodsoforigin"],"marksNumbers":["marksandnumbers","marksnumbers","marks","shippingmarks"],"sealNumber":["sealnumber","seal","containerseal"],"volume":["volume","volumecbm","cbm","cubicmetres","cubicmeters"],"dangerousGoods":["dangerousgoods","dgdeclaration","hazardousgoods","unclass"],"vgmWeight":["vgm","vgmweight","verifiedgrossmass"],"placeOfIssue":["placeofissue","issuedat","issueplace"],"signedBy":["signedby","signatory","authorisedsignatory","authorizedsignatory"]};
+let original=[],cleaned=[],currentTab="clean",registerId="",registerName="",dataEditing=false,dataQuery="",dataFilter="all",dataLimit=100;const aliases={"reference":["reference","shipmentid","shipment","shipmentreference","orderid","trackingnumber","awb","waybill","consignmentnumber"],"carrier":["carrier","shippingline","shippingcompany","provider","transportercode","freightforwarder","forwarder"],"origin":["origin","originport","pol","from","originlocation","pickup","portofloading","loadingport","portofdeparture","departureport","shipfrom"],"destination":["destination","destinationport","pod","to","destinationlocation","deliverylocation","portofdischarge","dischargeport","portofarrival","arrivalport","shipto"],"mode":["mode","transportmode","shipmentmode","transport"],"status":["status","shipmentstatus","deliverystatus"],"eta":["eta","etadate","estimatedarrival","estimatedarrivaldate","arrivaldate","expectedarrival","deliverydate","expecteddelivery","promiseddate"],"cost":["cost","freightcost","freightcharges","freightcharge","amount","charge"],"plannedDeparture":["planneddeparture","planneddeparturedate","scheduleddeparture","scheduleddeparturedate","etd","etddate","estimateddeparture","departuredate","plannedshipdate"],"actualDeparture":["actualdeparture","actualdeparturedate","actualdeparturetime","actualshipdate","actualpickupdate","actualdispatchdate","departureactual","atd"],"actualDelivery":["actualdelivery","actualdeliverydate","deliveryconfirmeddate","proofofdeliverydate","delivereddate","poddate","deliveryactual"],"tracking":["tracking","trackingnumber","trackingreference","trackingid","trackingcode","carriertrackingnumber"],"container":["containernumber","container","containerid"],"billOfLading":["billoflading","billofladingnumber","blnumber","bolnumber","bol","bl"],"bookingReference":["bookingreference","bookingnumber","bookingno","shippingbooking"],"awb":["airwaybill","airwaybillnumber","airwaybillno","awb"],"consignmentNumber":["consignmentnumber","consignmentnote","pronumber","pro"],"trackingUrl":["trackingurl","carriertrackingurl","trackinglink","carriertrackinglink"],"vessel":["vessel","vesselname","shipname"],"service":["service","vesselservice","voyage","voyagenumber","voyageno","flightnumber","flight"],"exporter":["exporter","exportername","seller","shipper","shippername","supplier","suppliername"],"consignee":["consignee","consigneename","buyer","receiver","customer","customername"],"notifyParty":["notifyparty","notify","notifyname"],"invoiceNumber":["invoicenumber","invoiceno","invoice"],"invoiceDate":["invoicedate","dateofinvoice"],"goodsDescription":["goodsdescription","descriptionofgoods","productdescription","commodity","product","goods","description","itemdescription"],"hsCode":["hscode","hs","harmonizedcode","tariffcode","commoditycode"],"quantity":["quantity","qty","units"],"unit":["unit","uom","unitofmeasure"],"unitValue":["unitvalue","unitprice","priceperunit"],"currency":["currency","currencycode"],"totalValue":["totalvalue","invoiceamount","totalamount","amount"],"incoterms":["incoterms","incoterm","deliveryterms"],"packageCount":["packagecount","numberofpackages","noofpackages","numpackages","packages","packagesnos","pieces"],"grossWeight":["grossweight","grossweightkg","weight","weightkg","weightkgs","totalweight"],"netWeight":["netweight","netweightkg"],"freightTerms":["freightterms","freightpaymentterms"],"exporterAddress":["exporteraddress","selleraddress","shipperaddress","supplieraddress"],"consigneeAddress":["consigneeaddress","buyeraddress","receiveraddress","customeraddress"],"notifyAddress":["notifyaddress","notifypartyaddress"],"poReference":["poreference","ponumber","purchaseorder","purchaseordernumber","contractreference","orderreference"],"paymentTerms":["paymentterms","termsofpayment"],"countryOfOrigin":["countryoforigin","originofgoods","goodsoforigin"],"marksNumbers":["marksandnumbers","marksnumbers","marks","shippingmarks"],"sealNumber":["sealnumber","seal","containerseal"],"volume":["volume","volumecbm","cbm","cubicmetres","cubicmeters"],"dangerousGoods":["dangerousgoods","dgdeclaration","hazardousgoods","unclass"],"vgmWeight":["vgm","vgmweight","verifiedgrossmass"],"placeOfIssue":["placeofissue","issuedat","issueplace"],"signedBy":["signedby","signatory","authorisedsignatory","authorizedsignatory"],"siCutoff":["sicutoff","sicutoffdate","shippinginstructioncutoff","sicutofftime"],"vgmCutoff":["vgmcutoff","vgmcutoffdate"],"cargoCutoff":["cargocutoff","cycutoff","gateincutoff","cargoclosing","closingdate"],"documentCutoff":["documentcutoff","doccutoff","documentationcutoff"],"lastFreeDay":["lastfreeday","lastfreedate","freedayexpiry","demurragefreeday"],"freeTimeDays":["freetimedays","freetime","demurragefreetime","detentionfreetime"],"exceptionOwner":["exceptionowner","owner","assignedto","followupowner"],"exceptionDue":["exceptiondue","followupdue","followupdate","duedate"],"nextAction":["nextaction","followupaction","actionrequired"]};
 const normal=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function pick(row,key){const keys=Object.keys(row);for(const a of aliases[key]){const found=keys.find(k=>normal(k)===normal(a));if(found!=null&&row[found]!==""&&row[found]!=null)return row[found]}return ""}
-const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
+const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate","siCutoff","vgmCutoff","cargoCutoff","documentCutoff","lastFreeDay","exceptionDue"];
 function isoDateValue(v){
  if(v==null||v==="")return "";
  if(v instanceof Date){if(isNaN(v.getTime()))return "";return v.getFullYear()+"-"+String(v.getMonth()+1).padStart(2,"0")+"-"+String(v.getDate()).padStart(2,"0")}
@@ -733,10 +725,69 @@ function canonicalStatus(raw){
  if(/booked|pending|awaiting pickup|planned|preparing|ready/.test(s))return {status:s==="booked"?"Booked":s==="pending"?"Pending":"Planned",stage:"planning"};
  return {status:s.replace(/\b\w/g,c=>c.toUpperCase()),stage:"unknown"};
 }
-function cleanData(rows){const seen=new Set();return rows.map((row,i)=>{const r={};for(const k of Object.keys(aliases))r[k]=pick(row,k);r.reference=String(r.reference||"").trim().replace(/\s+/g," ").replace(/^(SHP)[\s_#-]*/i,"$1");for(const k of Object.keys(aliases)){if(k==="reference"||k==="status"||k==="mode")continue;r[k]=DATE_FIELDS.includes(k)?(isoDateValue(r[k])||String(r[k]??"").trim()):String(r[k]??"").trim()}r.mode=String(r.mode||"").trim().toUpperCase();const canon=canonicalStatus(r.status);r.status=canon.status;r._stage=canon.stage;r.sourceRow=i+1;r.issues=[];if(!r.reference)r.issues.push("Missing reference");if(!r.origin)r.issues.push("Missing origin");if(!r.destination)r.issues.push("Missing destination");if(!r.carrier)r.issues.push("Missing carrier");if(!r.eta)r.issues.push("Missing ETA");if(!r.status||r.status==="Not supplied")r.issues.push("Missing status");for(const k of DATE_FIELDS){if(String(r[k]||"").trim()&&!isoDateValue(r[k]))r.issues.push("Invalid "+(k==="eta"?"arrival date":k.replace(/([A-Z])/g," $1").toLowerCase()))}if(r.status==="Customs hold")r.issues.push("Customs hold");const key=r.reference.toLowerCase();r.duplicate=!!key&&seen.has(key);if(r.duplicate)r.issues.push("Duplicate reference");if(key)seen.add(key);return r})}
+function cleanData(rows){const seen=new Set();return rows.map((row,i)=>{const r={};for(const k of Object.keys(aliases))r[k]=pick(row,k);r.reference=String(r.reference||"").trim().replace(/\s+/g," ").replace(/^(SHP)[\s_#-]*/i,"$1");for(const k of Object.keys(aliases)){if(k==="reference"||k==="status"||k==="mode")continue;r[k]=DATE_FIELDS.includes(k)?(isoDateValue(r[k])||String(r[k]??"").trim()):String(r[k]??"").trim()}r.mode=String(r.mode||"").trim().toUpperCase();const canon=canonicalStatus(r.status);r.status=canon.status;r._stage=canon.stage;r.sourceRow=i+1;r.issues=[];if(!r.reference)r.issues.push("Missing reference");if(!r.origin)r.issues.push("Missing origin");if(!r.destination)r.issues.push("Missing destination");if(!r.carrier)r.issues.push("Missing carrier");if(!r.eta)r.issues.push("Missing ETA");if(!r.status||r.status==="Not supplied")r.issues.push("Missing status");for(const k of DATE_FIELDS){if(String(r[k]||"").trim()&&!isoDateValue(r[k]))r.issues.push("Invalid "+(k==="eta"?"arrival date":k.replace(/([A-Z])/g," $1").toLowerCase()))}if(r.status==="Customs hold")r.issues.push("Customs hold");if(row.milestones)r.milestones=row.milestones;if(row.docStatus)r.docStatus=row.docStatus;if(row._events)r._events=row._events;if(row._handled)r._handled=row._handled;if(row.receivedBy)r.receivedBy=row.receivedBy;if(row.podNote)r.podNote=row.podNote;const key=r.reference.toLowerCase();r.duplicate=!!key&&seen.has(key);if(r.duplicate)r.issues.push("Duplicate reference");if(key)seen.add(key);return r})}
 async function processRows(rows){try{const res=await fetch("/api/process",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({rows})});const data=await res.json().catch(()=>null);if(res.status===400)throw new Error((data&&data.error)||"Those rows could not be processed.");if(!res.ok||!data||!Array.isArray(data.rows))throw new Error("fallback");return data}catch(err){if(err&&/rows could not|between 1 and/.test(err.message))throw err;return {rows:cleanData(rows),count:rows.length,local:true}}}function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3200)}
 function status(s){const cls=/delay|risk|late|breach/i.test(s)?"late":/deliver|complete/i.test(s)?"done":/pending|booked/i.test(s)?"risk":"";return "<span class='status "+cls+"'><i></i>"+esc(s||"Not supplied")+"</span>"}
 function parseDateValue(v){const iso=isoDateValue(v);if(!iso)return null;const p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+
+/* Operations: milestones, cutoffs, free time, document status, carrier links, exception ownership */
+function shiftOpsDay(v){var iso=(typeof isoDateValue==="function")?isoDateValue(v):"";if(!iso)return null;var p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+function shiftAddDays(d,n){if(!d)return null;var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function shiftIso(d){return d?d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"):""}
+function shiftMode(r){var m=String((r&&r.mode)||"").toLowerCase();return /air/.test(m)?"air":/road|rail|truck/.test(m)?"road":"ocean"}
+function shiftDeliveredOps(r){return /delivered/i.test(String(r.status||""))&&!/not delivered|undelivered|partially/i.test(String(r.status||""))||!!shiftOpsDay(r.actualDelivery)}
+function shiftCancelledOps(r){return /cancel/i.test(String(r.status||""))&&!/not cancel/i.test(String(r.status||""))}
+function shiftLastFree(r){var d=shiftOpsDay(r.lastFreeDay);if(d)return d;var eta=shiftOpsDay(r.eta),ft=parseInt(r.freeTimeDays,10);return eta&&ft>=0?shiftAddDays(eta,ft):null}
+function shiftMilestones(r){
+ var etd=shiftOpsDay(r.plannedDeparture),eta=shiftOpsDay(r.eta),atd=shiftOpsDay(r.actualDeparture),del=shiftOpsDay(r.actualDelivery),lf=shiftLastFree(r);
+ var stored=(r.milestones&&typeof r.milestones==="object")?r.milestones:{};
+ var mid=etd&&eta?shiftAddDays(etd,Math.max(1,Math.round((eta-etd)/86400000/2))):null;
+ var defs;
+ if(shiftMode(r)==="air")defs=[["booking","Booking confirmed",shiftAddDays(etd,-3)],["cargoCutoff","Cargo cutoff",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,-1)],["documentCutoff","Document cutoff",shiftOpsDay(r.documentCutoff)||shiftAddDays(etd,-1)],["tendered","Cargo tendered",shiftAddDays(etd,-1)],["atd","Flight departed",etd],["ata","Flight arrived",eta],["customs","Customs release",shiftAddDays(eta,1)],["lastFree","Last free day",lf],["collected","Collected",lf],["delivered","Delivered",shiftAddDays(eta,2)]];
+ else if(shiftMode(r)==="road")defs=[["booking","Booking confirmed",shiftAddDays(etd,-2)],["pickup","Pickup",etd],["atd","Departed",etd],["customs","Border and customs",mid],["ata","Arrived",eta],["delivered","Delivered",eta],["pod","Proof of delivery received",shiftAddDays(eta,1)]];
+ else defs=[["booking","Booking confirmed",shiftAddDays(etd,-7)],["si","SI cutoff",shiftOpsDay(r.siCutoff)||shiftAddDays(etd,-3)],["vgm","VGM cutoff",shiftOpsDay(r.vgmCutoff)||shiftAddDays(etd,-2)],["gateIn","Gate in",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,-2)],["loaded","Loaded",shiftAddDays(etd,-1)],["atd","ATD, vessel departed",etd],["transshipment","Transshipment",mid],["ata","ATA, vessel arrived",eta],["discharge","Discharge",shiftAddDays(eta,1)],["customs","Customs release",shiftAddDays(eta,2)],["lastFree","Last free day",lf],["gateOut","Gate out",lf],["delivered","Delivered",shiftAddDays(eta,3)],["emptyReturn","Empty return",shiftAddDays(lf,3)]];
+ var inferred={};
+ if(r.bookingReference)inferred.booking=shiftOpsDay(r.invoiceDate)||shiftAddDays(etd,-7);
+ if(atd){inferred.atd=atd;inferred.gateIn=shiftAddDays(atd,-2);inferred.loaded=shiftAddDays(atd,-1);inferred.pickup=atd;inferred.tendered=shiftAddDays(atd,-1)}
+ if(del){inferred.delivered=del;inferred.ata=eta||del;inferred.discharge=eta||del;inferred.customs=eta||del;inferred.gateOut=del;inferred.collected=del;inferred.pod=del}
+ if(/customs (cleared|released)/i.test(String(r.status||"")))inferred.customs=eta;
+ var today=new Date();today.setHours(0,0,0,0);
+ return defs.map(function(d){var actual=shiftOpsDay(stored[d[0]])||inferred[d[0]]||null;var planned=d[2]||null;
+  return {key:d[0],label:d[1],planned:planned,actual:actual,overdue:!!(!actual&&planned&&planned<today&&!shiftDeliveredOps(r)&&!shiftCancelledOps(r)),done:!!actual}});
+}
+function shiftCutoffList(r){
+ var etd=shiftOpsDay(r.plannedDeparture);
+ var list=[["siCutoff","SI cutoff",shiftOpsDay(r.siCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-3):null)],["vgmCutoff","VGM cutoff",shiftOpsDay(r.vgmCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-2):null)],["cargoCutoff","Cargo cutoff",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,shiftMode(r)==="ocean"?-2:-1)],["documentCutoff","Document cutoff",shiftOpsDay(r.documentCutoff)||shiftAddDays(etd,-1)]];
+ return list.filter(function(x){return x[2]});
+}
+function shiftWhenPhrase(d,today){var n=Math.round((d-today)/86400000);return n<0?Math.abs(n)+(Math.abs(n)===1?" day ago":" days ago"):n===0?"today":n===1?"tomorrow":"in "+n+" days"}
+function shiftOpsWarnings(r,today){
+ today=today?new Date(today):new Date();today.setHours(0,0,0,0);
+ if(shiftDeliveredOps(r)||shiftCancelledOps(r))return [];
+ var out=[],departed=!!shiftOpsDay(r.actualDeparture);
+ if(!departed)shiftCutoffList(r).forEach(function(c){var n=Math.round((c[2]-today)/86400000);
+  if(n<0)out.push({text:c[1]+" was "+shiftWhenPhrase(c[2],today)+" and departure is not recorded",field:c[0],priority:1});
+  else if(n<=2)out.push({text:c[1]+" "+shiftWhenPhrase(c[2],today),field:c[0],priority:2});});
+ var lf=shiftLastFree(r),gateOut=r.milestones&&shiftOpsDay(r.milestones.gateOut);
+ if(lf&&!gateOut){var n2=Math.round((lf-today)/86400000);
+  if(n2<0)out.push({text:"Last free day was "+shiftWhenPhrase(lf,today)+". Demurrage or detention may now apply",field:"lastFreeDay",priority:0});
+  else if(n2<=2)out.push({text:"Last free day "+shiftWhenPhrase(lf,today)+". Plan gate out before demurrage or detention applies",field:"lastFreeDay",priority:1});}
+ var due=shiftOpsDay(r.exceptionDue);
+ if(due&&due<=today)out.push({text:"Follow up due "+shiftWhenPhrase(due,today)+(r.exceptionOwner?" for "+r.exceptionOwner:""),field:"exceptionDue",priority:1});
+ return out.sort(function(a,b){return a.priority-b.priority});
+}
+var SHIFT_DOC_STATUS=["draft","sent","checked","approved","issued","released"];
+function shiftDocStatus(r,type){var v=r&&r.docStatus&&r.docStatus[type];return SHIFT_DOC_STATUS.indexOf(v)>=0?v:"draft"}
+function shiftCarrierLink(r){
+ var id=String(r.tracking||r.container||r.billOfLading||r.bookingReference||r.awb||r.consignmentNumber||"").trim();
+ if(r.trackingUrl&&/^https:\/\//i.test(r.trackingUrl))return {url:r.trackingUrl,label:"Open carrier tracking"};
+ if(!id)return null;
+ var c=String(r.carrier||"").toLowerCase(),e=encodeURIComponent(id.replace(/\s/g,""));
+ var map=[[/maersk/,"https://www.maersk.com/tracking/"+e],[/msc|mediterranean/,"https://www.msc.com/en/track-a-shipment?trackingNumber="+e],[/hapag/,"https://www.hapag-lloyd.com/en/online-business/track/track-by-container-solution.html?container="+e],[/cma/,"https://www.cma-cgm.com/ebusiness/tracking/search?SearchBy=Container&Reference="+e],[/cosco/,"https://elines.coscoshipping.com/ebusiness/cargoTracking?trackingType=CONTAINER&number="+e],[/evergreen/,"https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do?TYPE=CN&NO="+e],[/one|ocean network/,"https://ecomm.one-line.com/ecom/CUP_HOM_3301.do?trakNoParam="+e],[/lufthansa/,"https://www.lufthansa-cargo.com/en/eservices/tracking?awb="+e],[/emirates/,"https://www.skycargo.com/track-your-shipment/?awb="+e],[/qatar/,"https://www.qrcargo.com/trackshipment?awb="+e],[/dhl/,"https://www.dhl.com/global-en/home/tracking.html?tracking-id="+e],[/fedex/,"https://www.fedex.com/fedextrack/?trknbr="+e],[/ups/,"https://www.ups.com/track?tracknum="+e]];
+ for(var i=0;i<map.length;i++)if(map[i][0].test(c))return {url:map[i][1],label:"Open "+(r.carrier||"carrier")+" tracking"};
+ return null;
+}
+
 function stageOf(r){
  const canon=canonicalStatus(r.status);
  if(canon.stage==="delivered")return "delivered";
@@ -749,13 +800,13 @@ function stageOf(r){
 }
 function stageName(stage){return stage==="planning"?"Planning":stage==="active"?"In transit":stage==="delivered"?"Delivered":"Needs classification"}
 function isOverdue(r){const eta=parseDateValue(r.eta),today=new Date();today.setHours(0,0,0,0);return !!(eta&&eta<today&&stageOf(r)!=="delivered"&&canonicalStatus(r.status).status!=="Cancelled")}
-function isAttention(r){if(canonicalStatus(r.status).status==="Cancelled")return false;return !!(r.duplicate||(r.issues&&r.issues.length)||/delay|at risk|late|breach|customs hold/i.test(String(r.status||""))||isOverdue(r)||(String(r.eta||"").trim()&&!parseDateValue(r.eta)))}
+function isAttention(r){if(canonicalStatus(r.status).status==="Cancelled")return false;if(shiftOpsWarnings(r).length)return true;return !!(r.duplicate||(r.issues&&r.issues.length)||/delay|at risk|late|breach|customs hold/i.test(String(r.status||""))||isOverdue(r)||(String(r.eta||"").trim()&&!parseDateValue(r.eta)))}
 function isHandled(r){return !!(r._handled&&r._handled.signature===String(r.status||"")+"|"+String(r.eta||""))}
 function needsAttentionNow(r){
  if(canonicalStatus(r.status).status==="Cancelled")return false;
  if(!isAttention(r)&&stageOf(r)!=="unknown")return false;
  const onlyDelay=/delay|at risk|late|breach|customs hold/i.test(String(r.status||""))&&!r.duplicate&&!(r.issues||[]).some(i=>!/^(Customs hold|Cancelled)$/.test(i))&&stageOf(r)!=="unknown";
- if(onlyDelay&&isHandled(r))return false;
+ if(onlyDelay&&isHandled(r)&&!shiftOpsWarnings(r).length)return false;
  if(isOverdue(r)&&isHandled(r)&&!r.duplicate&&!(r.issues&&r.issues.length))return false;
  return true;
 }
@@ -769,7 +820,7 @@ function attentionReason(r){
  const missing=[];
  const labels={reference:"a reference",origin:"an origin",destination:"a destination",carrier:"a carrier",eta:"an arrival date",status:"a status"};
  (r.issues||[]).forEach(i=>{const m=/^Missing (.+)$/.exec(i);if(m&&labels[m[1].toLowerCase()])missing.push(labels[m[1].toLowerCase()])});
- const parts=[];
+ const parts=[];shiftOpsWarnings(r).slice(0,2).forEach(x=>parts.push(x.text.charAt(0).toLowerCase()+x.text.slice(1)));
  if(missing.length)parts.push("is missing "+joinList(missing));
  if(r.duplicate)parts.push("uses the same reference as another shipment");
  if(/delay|late|breach/i.test(String(r.status||"")))parts.push("is delayed");
@@ -782,6 +833,7 @@ function attentionReason(r){
  return parts.join(", and ")||"needs a closer look";
 }
 function firstFixField(r){
+ const ops=shiftOpsWarnings(r);if(ops.length)return ops[0].field;
  const map={"Missing reference":"reference","Missing origin":"origin","Missing destination":"destination","Missing carrier":"carrier","Missing ETA":"eta","Missing status":"status"};
  for(const i of (r.issues||[]))if(map[i])return map[i];
  if(/delay|late|breach|at risk/i.test(String(r.status||"")))return "eta";
@@ -810,6 +862,7 @@ function attentionPriority(r,today){
  const overdue=eta&&eta<today&&stageOf(r)!=="delivered";
  const st=String(r.status||"");
  if(canonicalStatus(st).status==="Cancelled")return 99;
+ const ops=shiftOpsWarnings(r,today);if(ops.length&&ops[0].priority===0)return 0;
  if(overdue&&/delay|late|breach/i.test(st))return 0;
  if(overdue)return 1;
  if(/delay|late|breach|customs hold/i.test(st))return 2;
@@ -938,7 +991,7 @@ function revealSummary(text){
 }
 function render(){
  const dataCols=Object.keys(aliases);
- const colLabel=k=>({reference:"Reference",eta:"ETA",plannedDeparture:"Planned departure",actualDeparture:"Actual departure",actualDelivery:"Actual delivery",billOfLading:"Bill of Lading",bookingReference:"Booking reference",awb:"Air Waybill",consignmentNumber:"Consignment number",trackingUrl:"Tracking URL",notifyParty:"Notify party",goodsDescription:"Goods description",hsCode:"HS code",packageCount:"Packages",grossWeight:"Gross weight",netWeight:"Net weight",unitValue:"Unit value",totalValue:"Total value",invoiceNumber:"Invoice number",invoiceDate:"Invoice date",exporterAddress:"Exporter address",consigneeAddress:"Consignee address",notifyAddress:"Notify address",poReference:"PO reference",paymentTerms:"Payment terms",countryOfOrigin:"Country of origin",marksNumbers:"Marks and numbers",sealNumber:"Seal number",dangerousGoods:"Dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"Place of issue",signedBy:"Signed by",freightTerms:"Freight terms"}[k]||(k[0].toUpperCase()+k.slice(1)));
+ const colLabel=k=>({reference:"Reference",eta:"ETA",plannedDeparture:"Planned departure",actualDeparture:"Actual departure",actualDelivery:"Actual delivery",billOfLading:"Bill of Lading",bookingReference:"Booking reference",awb:"Air Waybill",consignmentNumber:"Consignment number",trackingUrl:"Tracking URL",notifyParty:"Notify party",goodsDescription:"Goods description",hsCode:"HS code",packageCount:"Packages",grossWeight:"Gross weight",netWeight:"Net weight",unitValue:"Unit value",totalValue:"Total value",invoiceNumber:"Invoice number",invoiceDate:"Invoice date",exporterAddress:"Exporter address",consigneeAddress:"Consignee address",notifyAddress:"Notify address",poReference:"PO reference",paymentTerms:"Payment terms",countryOfOrigin:"Country of origin",marksNumbers:"Marks and numbers",sealNumber:"Seal number",dangerousGoods:"Dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"Place of issue",signedBy:"Signed by",freightTerms:"Freight terms",siCutoff:"SI cutoff",vgmCutoff:"VGM cutoff",cargoCutoff:"Cargo cutoff",documentCutoff:"Document cutoff",lastFreeDay:"Last free day",freeTimeDays:"Free time days",exceptionOwner:"Owner",exceptionDue:"Follow up due",nextAction:"Next action"}[k]||(k[0].toUpperCase()+k.slice(1)));
  const matchesData=r=>{
   if(dataFilter==="attention"&&!needsAttentionNow(r))return false;
   if(["planning","active","delivered","unknown"].includes(dataFilter)&&stageOf(r)!==dataFilter)return false;
@@ -985,8 +1038,7 @@ function render(){
  document.getElementById("overviewTracking").innerHTML=active.length?active.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No shipments in transit yet.</p>";
  document.getElementById("overviewDelivered").innerHTML=delivered.length?delivered.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No delivered shipments yet.</p>";
  document.getElementById("planningList").innerHTML=planning.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned date</span><span>Stage</span></div>"+planning.map(r=>rowButton(r,"planning")).join(""):"<p class='quiet'>No future shipments were identified. Booked, pending, preparing and planned statuses appear here.</p>";
- document.getElementById("trackingList").innerHTML=cleaned.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Supplied ETA</span><span>Tracking details</span></div>"+cleaned.map(r=>{const ids=[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].filter(Boolean);const ready=ids.length>0;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(r.eta?displayDate(r.eta):"Date not supplied")+"</span><span class='shipState "+(ready?"active":"unknown")+"'>"+(ready?esc(ids.length+" identifier"+(ids.length===1?"":"s")):"Add identifier")+"</span></button>"}).join(""):"<p class='quiet'>No shipment data loaded. Import a spreadsheet to start tracking readiness.</p>";
- if(window.shiftRenderEmailConnection)window.shiftRenderEmailConnection();
+ document.getElementById("trackingList").innerHTML=cleaned.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Supplied ETA</span><span>Tracking details</span></div>"+cleaned.map(r=>{const ids=[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].filter(Boolean);const ready=ids.length>0;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(r.eta?displayDate(r.eta):"Date not supplied")+"</span><span class='shipState "+(ready?"active":"unknown")+"'>"+(ready?esc(ids.length+" identifier"+(ids.length===1?"":"s")):"Add identifier")+"</span>"+(shiftCarrierLink(r)?"<a class='carrierLink' href='"+esc(shiftCarrierLink(r).url)+"' target='_blank' rel='noopener' onclick='event.stopPropagation()'>"+esc(shiftCarrierLink(r).label)+"</a>":"")+"</button>"}).join(""):"<p class='quiet'>No shipment data loaded. Import a spreadsheet to start tracking readiness.</p>";
 }
 function showShipment(ref,sourceRow,fix,rowId){window.location.href="/shipment.html?reg="+encodeURIComponent(registerId)+"&row="+encodeURIComponent(rowId||"")+"&ref="+encodeURIComponent(ref||"")+(sourceRow?"&sourceRow="+encodeURIComponent(sourceRow):"")+(fix?"&fix="+encodeURIComponent(fix):"");}
 document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".workspaceNavBtn").forEach(x=>{x.classList.toggle("active",x===btn);if(x===btn)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});document.querySelectorAll(".workspaceView").forEach(x=>x.classList.toggle("active",x.id==="view-"+btn.dataset.view));document.getElementById("shipmentDetail").hidden=true}));
@@ -1308,7 +1360,7 @@ function refreshPlanning(){
  schedule.innerHTML=dated.length?dated.map(r=>"<button type='button' class='scheduleItem' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='scheduleDate'>"+esc(displayDate(r.plannedDeparture))+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span></button>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";
  readiness.innerHTML=rows.length?rows.map(r=>{
   const check=shiftReadiness(r);
-  const lines=check.checks.map(c=>c.ok?"<span>"+esc(c.label)+", done.</span>":"<span>Missing "+esc(c.missing)+".<button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(c.fix)+"'>Fix</button></span>").join("");
+  const opsLines=shiftOpsWarnings(r).map(x=>"<span class='opsWarn'>"+esc(x.text)+".</span>").join("");const lines=opsLines+check.checks.map(c=>c.ok?"<span>"+esc(c.label)+", done.</span>":"<span>Missing "+esc(c.missing)+".<button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(c.fix)+"'>Fix</button></span>").join("");
   return "<div class='readinessItem'><strong>"+esc(r.reference||"No reference")+"</strong><div class='readinessText'>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"<span>"+(check.ready?"Ready to depart.":"Not ready to depart yet.")+"</span>"+lines+"</div></div>";
  }).join(""):"<p class='quiet'>No upcoming shipments to review.</p>";
 }
@@ -1318,7 +1370,9 @@ const DOC_TYPES={
  bill:{title:"BILL OF LADING",sub:"DRAFT, NOT CARRIER ISSUED",fields:[["exporter","Shipper"],["exporterAddress","Shipper address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["carrier","Carrier"],["vessel","Vessel"],["service","Voyage / service"],["billOfLading","Bill of Lading number"],["bookingReference","Booking reference"],["container","Container number"],["sealNumber","Seal number"],["origin","Port of loading"],["destination","Port of discharge"],["marksNumbers","Marks and numbers"],["goodsDescription","Description of goods"],["hsCode","HS code"],["packageCount","Packages"],["grossWeight","Gross weight"],["volume","Volume"],["freightTerms","Freight terms"],["placeOfIssue","Place of issue"],["plannedDeparture","Date of issue / sailing"],["signedBy","Signed for the carrier"]]},
  awb:{title:"AIR WAYBILL",sub:"DRAFT, NOT CARRIER ISSUED",fields:[["exporter","Shipper"],["exporterAddress","Shipper address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["carrier","Carrier"],["awb","Air Waybill number"],["bookingReference","Booking reference"],["service","Flight"],["origin","Airport of departure"],["destination","Airport of destination"],["goodsDescription","Nature and quantity of goods"],["hsCode","HS code"],["packageCount","Pieces"],["grossWeight","Gross weight"],["volume","Volume / dimensions"],["freightTerms","Freight terms"],["dangerousGoods","Dangerous goods"],["placeOfIssue","Place of issue"],["plannedDeparture","Date of issue"],["signedBy","Signed for the carrier"]]},
  consignment:{title:"CONSIGNMENT NOTE",sub:"DRAFT, NOT CARRIER ISSUED",fields:[["exporter","Sender"],["exporterAddress","Sender address"],["consignee","Receiver"],["consigneeAddress","Receiver address"],["carrier","Carrier"],["consignmentNumber","Consignment number"],["bookingReference","Booking reference"],["origin","Place of taking over"],["destination","Place of delivery"],["goodsDescription","Description of goods"],["hsCode","HS code"],["packageCount","Packages"],["marksNumbers","Marks and numbers"],["grossWeight","Gross weight"],["volume","Volume"],["freightTerms","Freight terms"],["dangerousGoods","Dangerous goods"],["placeOfIssue","Place of issue"],["plannedDeparture","Date of issue"],["signedBy","Signed by sender / carrier"]]},
- instructions:{title:"SHIPPING INSTRUCTIONS",sub:"INSTRUCTIONS TO CARRIER",fields:[["exporter","Shipper"],["exporterAddress","Shipper address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["carrier","Carrier"],["mode","Transport mode"],["bookingReference","Booking reference"],["container","Container number"],["sealNumber","Seal number"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["origin","Origin"],["destination","Destination"],["plannedDeparture","Planned departure"],["eta","Estimated arrival"],["goodsDescription","Goods description"],["hsCode","HS code"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["volume","Volume"],["vgmWeight","VGM weight"],["dangerousGoods","Dangerous goods declaration"],["incoterms","Incoterms and named place"],["freightTerms","Freight terms"]]}
+ instructions:{title:"SHIPPING INSTRUCTIONS",sub:"INSTRUCTIONS TO CARRIER",fields:[["exporter","Shipper"],["exporterAddress","Shipper address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["carrier","Carrier"],["mode","Transport mode"],["bookingReference","Booking reference"],["container","Container number"],["sealNumber","Seal number"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["origin","Origin"],["destination","Destination"],["plannedDeparture","Planned departure"],["eta","Estimated arrival"],["goodsDescription","Goods description"],["hsCode","HS code"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["volume","Volume"],["vgmWeight","VGM weight"],["dangerousGoods","Dangerous goods declaration"],["incoterms","Incoterms and named place"],["freightTerms","Freight terms"]]},
+ arrival:{title:"ARRIVAL NOTICE",sub:"ARRIVAL NOTICE",fields:[["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["carrier","Carrier"],["vessel","Vessel / service"],["billOfLading","Bill of Lading"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["container","Container number"],["sealNumber","Seal number"],["origin","Port of loading"],["destination","Port of discharge"],["eta","Estimated arrival"],["goodsDescription","Goods description"],["packageCount","Packages"],["grossWeight","Gross weight"],["freeTimeDays","Free time days"],["lastFreeDay","Last free day"],["cost","Charges due"],["incoterms","Incoterms"]]},
+ deliveryOrder:{title:"DELIVERY ORDER",sub:"DELIVERY ORDER",fields:[["consignee","Release to"],["consigneeAddress","Consignee address"],["carrier","Carrier"],["billOfLading","Bill of Lading"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["container","Container number"],["sealNumber","Seal number"],["destination","Place of delivery"],["eta","Arrival date"],["goodsDescription","Goods description"],["packageCount","Packages"],["grossWeight","Gross weight"],["lastFreeDay","Last free day"],["signedBy","Issued by"],["placeOfIssue","Place of issue"]]}
 };
 function docSpec(){
  const r=docRow();const mode=String((r&&r.mode)||"").toUpperCase();
@@ -1347,6 +1401,7 @@ function prepareDocument(){
  const billOpt=document.querySelector("#documentType option[value='bill']");
  if(billOpt&&r){const m=String(r.mode||"").toUpperCase();billOpt.textContent=m==="AIR"?"Air waybill":(m==="ROAD"||m==="RAIL")?"Consignment note":"Bill of lading"}
  if(!r){$("documentMissing").textContent="Choose a shipment to see its document.";$("exportPdf").disabled=true;$("exportDocx").disabled=true;$("printDocument").disabled=true;return}
+ const statusSel=$("documentStatus");if(statusSel){statusSel.value=shiftDocStatus(r,docType);statusSel.onchange=()=>{r.docStatus=r.docStatus||{};r.docStatus[docType]=statusSel.value;persistRegister();toast("Document status saved as "+statusSel.value+".")}}
  const fields=docSpec().fields;
  $("documentFields").innerHTML=fields.map(([k,label])=>"<label>"+esc(label)+"<input data-document-field='"+k+"' type='"+(DATE_FIELDS.includes(k)?"date":"text")+"' value='"+esc(DATE_FIELDS.includes(k)?isoDateValue(r[k]):(k==="mode"&&r[k]?titleCaseMode(r[k]):(r[k]||"")))+"' placeholder='Enter "+esc(label.toLowerCase())+"'></label>").join("")+"<button type='button' id='saveDocumentFields'>Save details to shipment</button>";
  $("documentFields").querySelectorAll("[data-document-field]").forEach(el=>el.addEventListener("input",()=>buildDraft(true)));
@@ -1608,201 +1663,7 @@ function setupRouteUpdates(){
  const intelParam=new URLSearchParams(location.search).get("intel");
  if(intelParam&&!query.dataset.intelDone){query.dataset.intelDone="1";query.value=intelParam;searchIntel()}
 }
-/* Email connection. Real OAuth, client side only.
-   The user pastes their own Google or Microsoft OAuth client ID.
-   It is stored in localStorage on this device only.
-   Access tokens stay in memory for this session and are never sent to a SHIFT server. */
-let emailConnection={provider:"",token:"",account:"",messages:[],matches:[],applied:{},busy:false,error:""};
-let msalInstance=null;
-function emailClientId(provider){try{return localStorage.getItem("shift-email-client-"+provider)||""}catch(e){return ""}}
-function saveEmailClientId(provider,value){try{if(value)localStorage.setItem("shift-email-client-"+provider,value);else localStorage.removeItem("shift-email-client-"+provider)}catch(e){}}
-function loadScriptOnce(src){return new Promise(function(resolve,reject){if(document.querySelector("script[src='"+src+"']")){resolve();return}const s=document.createElement("script");s.src=src;s.async=true;s.onload=function(){resolve()};s.onerror=function(){reject(new Error("Could not load the sign in library. Check your connection and try again."))};document.head.appendChild(s)})}
-function shiftEmailNorm(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
-function shiftEmailIdentifiers(r){return ["reference","tracking","container","awb","billOfLading","bookingReference","consignmentNumber"].map(function(k){return String((r&&r[k])||"").trim()}).filter(function(v){return shiftEmailNorm(v).length>=4})}
-function shiftEmailExtract(text){
- const body=String(text||"");const patch={};const notes=[];
- if(/\b(delivered|delivery confirmed|proof of delivery)\b/i.test(body)&&!/\b(not delivered|undelivered|delivery failed)\b/i.test(body)){patch.status="Delivered";notes.push("Set status to Delivered")}
- else if(/\bcustoms hold\b/i.test(body)){patch.status="Customs hold";notes.push("Set status to Customs hold")}
- else if(/\b(delayed|delay|revised arrival|new arrival date)\b/i.test(body)){patch.status="Delayed";notes.push("Set status to Delayed")}
- else if(/\bout for delivery\b/i.test(body)){patch.status="Out for delivery";notes.push("Set status to Out for delivery")}
- else if(/\b(departed|dispatched|in transit|on its way|shipped)\b/i.test(body)){patch.status="In transit";notes.push("Set status to In transit")}
- else if(/\b(booking confirmed|booked)\b/i.test(body)){patch.status="Booked";notes.push("Set status to Booked")}
- const lines=body.split(/\n|(?<=[.!?])\s+/);
- for(const line of lines){
-  if(!/\b(eta|estimated arrival|arrival date|arrive|arriving|delivery date|expected delivery)\b/i.test(line))continue;
-  const m=line.match(/\b(\d{4}-\d{2}-\d{2})\b/)||line.match(/\b(\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})\b/i)||line.match(/\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4})\b/i);
-  if(!m)continue;
-  const d=new Date(m[1]);if(isNaN(d.getTime()))continue;
-  const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  patch.eta=iso;notes.push("Set arrival date to "+displayDate(iso));break;
- }
- return {patch:patch,change:notes.join(". ")+(notes.length?".":"")};
-}
-function shiftEmailMatch(messages,rows){
- const out=[];
- (messages||[]).forEach(function(msg){
-  const hay=shiftEmailNorm((msg.subject||"")+" "+(msg.body||""));
-  (rows||[]).forEach(function(r){
-   const hit=shiftEmailIdentifiers(r).find(function(id){return hay.indexOf(shiftEmailNorm(id))>=0});
-   if(!hit)return;
-   const found=shiftEmailExtract((msg.subject||"")+"\n"+(msg.body||""));
-   out.push({id:String(msg.id||"")+"|"+(r._rowId||r.reference||""),messageId:msg.id,rowId:r._rowId,reference:r.reference||"",matchedOn:hit,subject:msg.subject||"(no subject)",from:msg.from||"",date:msg.date||"",patch:found.patch,change:found.change});
-  });
- });
- return out;
-}
-window.shiftEmailMatch=shiftEmailMatch;window.shiftEmailExtract=shiftEmailExtract;
-function gmailBodyText(payload){
- if(!payload)return "";
- let text="";
- const walk=function(part){
-  if(!part)return;
-  if(part.mimeType==="text/plain"&&part.body&&part.body.data){
-   try{text+=atob(part.body.data.replace(/-/g,"+").replace(/_/g,"/"))+"\n"}catch(e){}
-  }
-  (part.parts||[]).forEach(walk);
- };
- walk(payload);return text;
-}
-async function fetchGmailMessages(token){
- const headers={Authorization:"Bearer "+token};
- const listRes=await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=50&q="+encodeURIComponent("newer_than:90d"),{headers:headers});
- if(!listRes.ok)throw new Error("Gmail refused the request ("+listRes.status+"). Check the client ID and that Gmail API is enabled for it.");
- const list=await listRes.json();const ids=(list.messages||[]).map(function(m){return m.id});
- const messages=[];
- for(const id of ids){
-  const res=await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/"+encodeURIComponent(id)+"?format=full",{headers:headers});
-  if(!res.ok)continue;
-  const msg=await res.json();const heads={};
-  ((msg.payload&&msg.payload.headers)||[]).forEach(function(h){heads[String(h.name).toLowerCase()]=h.value});
-  messages.push({id:msg.id,subject:heads.subject||"",from:heads.from||"",date:heads.date||"",body:gmailBodyText(msg.payload)||msg.snippet||""});
- }
- return messages;
-}
-async function fetchOutlookMessages(token){
- const url="https://graph.microsoft.com/v1.0/me/messages?$top=50&$select=subject,from,receivedDateTime,bodyPreview,body&$orderby=receivedDateTime%20desc";
- const res=await fetch(url,{headers:{Authorization:"Bearer "+token}});
- if(!res.ok)throw new Error("Outlook refused the request ("+res.status+"). Check the client ID and the Mail.Read permission.");
- const data=await res.json();
- return (data.value||[]).map(function(m){
-  const raw=(m.body&&m.body.content)||m.bodyPreview||"";
-  const body=(m.body&&/html/i.test(m.body.contentType||""))?raw.replace(/<[^>]+>/g," "):raw;
-  return {id:m.id,subject:m.subject||"",from:(m.from&&m.from.emailAddress&&(m.from.emailAddress.name||m.from.emailAddress.address))||"",date:m.receivedDateTime||"",body:body};
- });
-}
-async function refreshEmailMatches(){
- if(!emailConnection.token)return;
- emailConnection.busy=true;emailConnection.error="";renderEmailConnection(true);
- try{
-  emailConnection.messages=emailConnection.provider==="gmail"?await fetchGmailMessages(emailConnection.token):await fetchOutlookMessages(emailConnection.token);
-  emailConnection.matches=shiftEmailMatch(emailConnection.messages,cleaned);
- }catch(e){emailConnection.error=e.message||"Could not read email."}
- emailConnection.busy=false;renderEmailConnection(true);
-}
-async function connectGmail(clientId){
- await loadScriptOnce("https://accounts.google.com/gsi/client");
- await new Promise(function(resolve,reject){
-  const client=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:"https://www.googleapis.com/auth/gmail.readonly",callback:function(resp){
-   if(resp&&resp.access_token){emailConnection={provider:"gmail",token:resp.access_token,account:"Gmail",messages:[],matches:[],applied:{},busy:false,error:""};resolve()}
-   else reject(new Error("Google sign in was cancelled or refused."));
-  },error_callback:function(){reject(new Error("Google sign in was cancelled or refused."))}});
-  client.requestAccessToken({prompt:""});
- });
- await refreshEmailMatches();
-}
-async function connectOutlook(clientId){
- await loadScriptOnce("https://alcdn.msauth.net/browser/2.38.3/js/msal-browser.min.js");
- msalInstance=new msal.PublicClientApplication({auth:{clientId:clientId,authority:"https://login.microsoftonline.com/common",redirectUri:location.origin+location.pathname},cache:{cacheLocation:"sessionStorage"}});
- if(msalInstance.initialize)await msalInstance.initialize();
- const login=await msalInstance.loginPopup({scopes:["Mail.Read"]});
- let token=login.accessToken;
- if(!token){const silent=await msalInstance.acquireTokenSilent({scopes:["Mail.Read"],account:login.account});token=silent.accessToken}
- emailConnection={provider:"outlook",token:token,account:(login.account&&(login.account.username||login.account.name))||"Outlook",messages:[],matches:[],applied:{},busy:false,error:""};
- await refreshEmailMatches();
-}
-function disconnectEmail(){
- if(emailConnection.provider==="gmail"&&emailConnection.token&&window.google&&google.accounts&&google.accounts.oauth2)try{google.accounts.oauth2.revoke(emailConnection.token,function(){})}catch(e){}
- if(msalInstance&&msalInstance.clearCache)try{msalInstance.clearCache()}catch(e){}
- emailConnection={provider:"",token:"",account:"",messages:[],matches:[],applied:{},busy:false,error:""};
- renderEmailConnection(true);toast("Email disconnected. The access token was cleared from this session.");
-}
-function renderEmailConnection(force){
- const root=$("emailRoot");if(!root)return;
- const origin=location.origin;
- if(!emailConnection.token){
-  root.innerHTML="<div class='emailHead'><div><h4>Email connection</h4>"
-  +"<p>Connect Gmail or Outlook and SHIFT matches carrier emails to your shipments by reference and tracking ID. Read only. Your token stays in this browser session and is never sent to a SHIFT server.</p></div></div>"
-  +(emailConnection.error?"<p class='emailError'>"+esc(emailConnection.error)+"</p>":"")
-  +"<div class='emailSetup'><label>Gmail client ID<input id='gmailClientId' type='text' autocomplete='off' placeholder='Paste your Google OAuth client ID' value='"+esc(emailClientId("gmail"))+"'></label>"
-  +"<button type='button' class='connectBtn' id='connectGmail'>Connect Gmail</button>"
-  +"<p class='quiet'>Create it in Google Cloud Console, APIs and Services, Credentials, OAuth client ID, Web application. Add "+esc(origin)+" as an authorised JavaScript origin and enable the Gmail API.</p></div>"
-  +"<div class='emailSetup'><label>Outlook client ID<input id='outlookClientId' type='text' autocomplete='off' placeholder='Paste your Microsoft app client ID' value='"+esc(emailClientId("outlook"))+"'></label>"
-  +"<button type='button' class='connectBtn' id='connectOutlook'>Connect Outlook</button>"
-  +"<p class='quiet'>Create it in Microsoft Entra, App registrations. Add "+esc(origin+location.pathname)+" as a single page application redirect URI and the Mail.Read delegated permission.</p></div>"
-  +"<p class='quiet'>The client ID is saved in this browser only, so you paste it once.</p>";
-  const wire=function(provider,btnId,inputId,fn){
-   $(btnId).onclick=async function(){
-    const value=$(inputId).value.trim();
-    if(!value){emailConnection.error="Paste your "+(provider==="gmail"?"Google":"Microsoft")+" client ID first. SHIFT cannot connect without it.";renderEmailConnection(true);return}
-    saveEmailClientId(provider,value);emailConnection.busy=true;emailConnection.error="";
-    try{await fn(value)}catch(e){emailConnection.error=e.message||"Sign in failed.";emailConnection.busy=false;renderEmailConnection(true)}
-   };
-  };
-  wire("gmail","connectGmail","gmailClientId",connectGmail);
-  wire("outlook","connectOutlook","outlookClientId",connectOutlook);
-  return;
- }
- const rows=emailConnection.matches.length?emailConnection.matches.map(function(m){
-  const r=cleaned.find(function(x){return x._rowId===m.rowId});
-  const done=emailConnection.applied[m.id];
-  const hasPatch=Object.keys(m.patch).length>0;
-  return "<div class='emailRow'><strong>"+esc(m.subject)+"</strong>"
-  +"<span class='emailMeta'>"+esc(m.from)+(m.date?", "+esc(displayDate(m.date)||m.date):"")+". Matched to "+esc(m.reference||"shipment")+" on "+esc(m.matchedOn)+".</span>"
-  +(hasPatch?"<span class='emailChange'>Suggested change: "+esc(m.change)+"</span>":"<span class='emailChange'>No status or arrival date found in this email. Nothing to apply.</span>")
-  +(done?"<span class='emailHandled'>Applied.</span>":hasPatch?"<span class='emailActions'><button type='button' data-apply-email='"+esc(m.id)+"'>Apply update</button></span>":"")
-  +"</div>";
- }).join(""):"<p class='quiet'>"+(emailConnection.busy?"Reading recent email.":"No carrier emails matched your shipments in the last 50 messages.")+"</p>";
- root.innerHTML="<div class='emailHead'><div><h4>Email connected</h4><p>"+esc(emailConnection.account)+". Read only. Token held in this session only.</p></div>"
- +"<span><button type='button' class='connectBtn' id='refreshEmail'>Check again</button> <button type='button' class='connectBtn' id='disconnectEmail'>Disconnect</button></span></div>"
- +(emailConnection.error?"<p class='emailError'>"+esc(emailConnection.error)+"</p>":"")+rows;
- $("disconnectEmail").onclick=disconnectEmail;
- $("refreshEmail").onclick=function(){refreshEmailMatches()};
- root.querySelectorAll("[data-apply-email]").forEach(function(btn){btn.onclick=function(){
-  const m=emailConnection.matches.find(function(x){return x.id===btn.dataset.applyEmail});if(!m)return;
-  const r=cleaned.find(function(x){return x._rowId===m.rowId});if(!r)return;
-  if(!window.confirm("Apply this email update to "+(r.reference||"this shipment")+"? "+m.change))return;
-  const events=(r._events||[]).concat([{title:"Email update applied",date:new Date().toISOString().slice(0,16),note:m.subject+". From "+m.from+". "+m.change,recordedAt:new Date().toISOString()}]);
-  if(saveShipment(m.rowId,Object.assign({},m.patch,{_events:events}))){
-   emailConnection.applied[m.id]=true;persistRegister();renderEmailConnection(true);
-   toast("Email update applied to "+(r.reference||"the shipment")+".");
-  }
- }});
-}
-window.shiftRenderEmailConnection=renderEmailConnection;
-function restoreRegister(){
- if(cleaned.length)return;
- try{
-  const saved=JSON.parse(localStorage.getItem(REGISTER_KEY)||"null");
-  if(saved&&Array.isArray(saved.rows)&&saved.rows.length){
-   loadRows(saved.rows,saved.name||"Shipment data",saved.rows,{registerId:saved.id,keepIds:true,quiet:true,keepView:true,originalRows:saved.original});
-   return;
-  }
- }catch(e){}
- // One-time legacy read: old snapshot keys, newest register wins by size then recency is unknown, take the last key.
- try{
-  let legacy=null;
-  for(let i=0;i<localStorage.length;i++){
-   const k=localStorage.key(i);
-   if(k&&k.startsWith("shift-workflow-v1:")){
-    try{const rows=JSON.parse(localStorage.getItem(k));if(Array.isArray(rows)&&rows.length)legacy=rows}catch(e){}
-   }
-  }
-  if(legacy)loadRows(legacy,"Shipment data",legacy,{quiet:true,keepView:true});
- }catch(e){}
-}
-restoreRegister();
-if(typeof render==="function")render();
-refreshPlanning();refreshDocumentOptions();setupRouteUpdates();renderEmailConnection(true);
+refreshPlanning();refreshDocumentOptions();setupRouteUpdates();
 $("makeDocument").onclick=prepareDocument;
 $("documentShipment").addEventListener("change",prepareDocument);
 $("documentType").addEventListener("change",prepareDocument);
@@ -1813,7 +1674,6 @@ document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener(
  if(btn.dataset.view==="intelligence")setupRouteUpdates();
  if(btn.dataset.view==="documents")refreshDocumentOptions();
  if(btn.dataset.view==="planning")refreshPlanning();
- if(btn.dataset.view==="tracking")renderEmailConnection(true);
 }));
 window.shiftSaveShipment=saveShipment;
 window.shiftRefreshPlanning=refreshPlanning;
@@ -1823,7 +1683,7 @@ window.addEventListener("storage",e=>{
  if(e.key!==REGISTER_KEY||!e.newValue)return;
  try{const saved=JSON.parse(e.newValue);if(saved&&saved.id===registerId&&Array.isArray(saved.rows)&&JSON.stringify(saved.rows)!==JSON.stringify(cleaned)){
   cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;
-  recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);renderEmailConnection(true);
+  recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);
   toast("This register was updated in another tab. Showing the latest saved version.");
  }}catch(err){}
 });
@@ -1834,7 +1694,7 @@ window.addEventListener("pageshow",()=>{
    const before=JSON.stringify(cleaned);
    if(JSON.stringify(saved.rows)!==before){
     cleaned=saved.rows;original=Array.isArray(saved.original)?saved.original:original;
-    recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);renderEmailConnection(true);
+    recomputeAllIssues();render();refreshPlanning();refreshDocumentOptions(false);
    }
   }
  }catch(e){}

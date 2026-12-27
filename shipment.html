@@ -78,6 +78,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 @media(max-width:430px){.fields,.fixFields{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.page{animation:none}}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #111;outline-offset:2px}.fixAction button,.fixAction a,.actions button,.handledNote button{min-height:40px;display:inline-flex;align-items:center}.fixAction,.event{transition:background-color .15s ease,padding-left .15s ease}.fixAction:hover,.event:hover{background:#efece3;padding-left:12px}@media(prefers-reduced-motion:reduce){.fixAction,.event{transition:none}}
+.milestone{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.milestone.overdue span:first-child{color:#b3541e;font-weight:650}.milestone.done span:first-child{color:#111}.msPlan{color:var(--muted);font-size:12px}.milestone input,.milestone select{background:transparent;border:0;border-bottom:1px solid var(--line);color:#111;padding:6px 2px;font-size:13px}@media(max-width:640px){.milestone{grid-template-columns:1fr auto}.msPlan{display:none}}
 </style>
 </head>
 <body><main class="page">
@@ -92,6 +93,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 </section>
 <section class="section riskSection" id="riskSection"><h2>Route risk</h2><div id="routeRisk"><p>Checking this route against weather and public reporting.</p></div></section>
 <section class="section" id="readinessSection" hidden><h2>Ready to depart?</h2><div id="readinessBody"></div></section>
+<section class="section" id="milestoneSection"><h2>Milestones</h2><div id="milestones"></div><button class="fixSave" id="saveMilestones" type="button">Save milestone dates</button> <span class="saved" id="milestoneSaved"></span></section>
+<section class="section" id="exceptionSection"><h2>Follow up</h2><div class="fixFields"><div class="field"><label for="exceptionOwner">Owner</label><input id="exceptionOwner" type="text" autocomplete="off"></div><div class="field"><label for="exceptionDue">Due date</label><input id="exceptionDue" type="date"></div><div class="field"><label for="nextAction">Next action</label><input id="nextAction" type="text" autocomplete="off"></div></div><button class="fixSave" id="saveException" type="button">Save follow up</button> <span class="saved" id="exceptionSaved"></span></section>
+<section class="section" id="docStatusSection"><h2>Documents</h2><div id="docStatusList"></div></section>
 <div class="columns"><div>
 <section class="section"><h2>Check the data</h2><p class="checkLine">Please check the data, make any changes needed, and fill in the missing details.</p><div class="fields" id="movement"></div></section>
 <section class="section"><h2>Parties and cargo</h2><div class="fields" id="cargo"></div><div class="saveRow"><button class="save" id="save">Save changes</button><span class="saved" id="saved"></span></div></section>
@@ -105,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 const params=new URLSearchParams(location.search),ref=params.get("ref"),sourceRow=params.get("sourceRow"),regId=params.get("reg"),rowId=params.get("row");const prefix="shift-workflow-v1:";let register=null;
 let key=null,rows=[],row=null;
 const $=id=>document.getElementById(id),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
+const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate","siCutoff","vgmCutoff","cargoCutoff","documentCutoff","lastFreeDay","exceptionDue"];
 function isoDateValue(v){
  if(v==null||v==="")return "";
  if(v instanceof Date){if(isNaN(v.getTime()))return "";return v.getFullYear()+"-"+String(v.getMonth()+1).padStart(2,"0")+"-"+String(v.getDate()).padStart(2,"0")}
@@ -186,6 +190,65 @@ function shiftStatus(r){return String((r&&r.status)||"").trim()}
 function shiftIsDelivered(r){return /delivered/i.test(shiftStatus(r))&&!/not delivered|undelivered|partially/i.test(shiftStatus(r))||!!shiftDay(r&&r.actualDelivery)}
 function shiftIsCancelled(r){return /cancelled|canceled/i.test(shiftStatus(r))&&!/not cancelled|not canceled/i.test(shiftStatus(r))}
 function shiftTrackingId(r){return String((r&&(r.tracking||r.container||r.awb||r.consignmentNumber||r.billOfLading||r.bookingReference))||"").trim()}
+
+/* Operations: milestones, cutoffs, free time, document status, carrier links, exception ownership */
+function shiftOpsDay(v){var iso=(typeof isoDateValue==="function")?isoDateValue(v):"";if(!iso)return null;var p=iso.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+function shiftAddDays(d,n){if(!d)return null;var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function shiftIso(d){return d?d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"):""}
+function shiftMode(r){var m=String((r&&r.mode)||"").toLowerCase();return /air/.test(m)?"air":/road|rail|truck/.test(m)?"road":"ocean"}
+function shiftDeliveredOps(r){return /delivered/i.test(String(r.status||""))&&!/not delivered|undelivered|partially/i.test(String(r.status||""))||!!shiftOpsDay(r.actualDelivery)}
+function shiftCancelledOps(r){return /cancel/i.test(String(r.status||""))&&!/not cancel/i.test(String(r.status||""))}
+function shiftLastFree(r){var d=shiftOpsDay(r.lastFreeDay);if(d)return d;var eta=shiftOpsDay(r.eta),ft=parseInt(r.freeTimeDays,10);return eta&&ft>=0?shiftAddDays(eta,ft):null}
+function shiftMilestones(r){
+ var etd=shiftOpsDay(r.plannedDeparture),eta=shiftOpsDay(r.eta),atd=shiftOpsDay(r.actualDeparture),del=shiftOpsDay(r.actualDelivery),lf=shiftLastFree(r);
+ var stored=(r.milestones&&typeof r.milestones==="object")?r.milestones:{};
+ var mid=etd&&eta?shiftAddDays(etd,Math.max(1,Math.round((eta-etd)/86400000/2))):null;
+ var defs;
+ if(shiftMode(r)==="air")defs=[["booking","Booking confirmed",shiftAddDays(etd,-3)],["cargoCutoff","Cargo cutoff",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,-1)],["documentCutoff","Document cutoff",shiftOpsDay(r.documentCutoff)||shiftAddDays(etd,-1)],["tendered","Cargo tendered",shiftAddDays(etd,-1)],["atd","Flight departed",etd],["ata","Flight arrived",eta],["customs","Customs release",shiftAddDays(eta,1)],["lastFree","Last free day",lf],["collected","Collected",lf],["delivered","Delivered",shiftAddDays(eta,2)]];
+ else if(shiftMode(r)==="road")defs=[["booking","Booking confirmed",shiftAddDays(etd,-2)],["pickup","Pickup",etd],["atd","Departed",etd],["customs","Border and customs",mid],["ata","Arrived",eta],["delivered","Delivered",eta],["pod","Proof of delivery received",shiftAddDays(eta,1)]];
+ else defs=[["booking","Booking confirmed",shiftAddDays(etd,-7)],["si","SI cutoff",shiftOpsDay(r.siCutoff)||shiftAddDays(etd,-3)],["vgm","VGM cutoff",shiftOpsDay(r.vgmCutoff)||shiftAddDays(etd,-2)],["gateIn","Gate in",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,-2)],["loaded","Loaded",shiftAddDays(etd,-1)],["atd","ATD, vessel departed",etd],["transshipment","Transshipment",mid],["ata","ATA, vessel arrived",eta],["discharge","Discharge",shiftAddDays(eta,1)],["customs","Customs release",shiftAddDays(eta,2)],["lastFree","Last free day",lf],["gateOut","Gate out",lf],["delivered","Delivered",shiftAddDays(eta,3)],["emptyReturn","Empty return",shiftAddDays(lf,3)]];
+ var inferred={};
+ if(r.bookingReference)inferred.booking=shiftOpsDay(r.invoiceDate)||shiftAddDays(etd,-7);
+ if(atd){inferred.atd=atd;inferred.gateIn=shiftAddDays(atd,-2);inferred.loaded=shiftAddDays(atd,-1);inferred.pickup=atd;inferred.tendered=shiftAddDays(atd,-1)}
+ if(del){inferred.delivered=del;inferred.ata=eta||del;inferred.discharge=eta||del;inferred.customs=eta||del;inferred.gateOut=del;inferred.collected=del;inferred.pod=del}
+ if(/customs (cleared|released)/i.test(String(r.status||"")))inferred.customs=eta;
+ var today=new Date();today.setHours(0,0,0,0);
+ return defs.map(function(d){var actual=shiftOpsDay(stored[d[0]])||inferred[d[0]]||null;var planned=d[2]||null;
+  return {key:d[0],label:d[1],planned:planned,actual:actual,overdue:!!(!actual&&planned&&planned<today&&!shiftDeliveredOps(r)&&!shiftCancelledOps(r)),done:!!actual}});
+}
+function shiftCutoffList(r){
+ var etd=shiftOpsDay(r.plannedDeparture);
+ var list=[["siCutoff","SI cutoff",shiftOpsDay(r.siCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-3):null)],["vgmCutoff","VGM cutoff",shiftOpsDay(r.vgmCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-2):null)],["cargoCutoff","Cargo cutoff",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,shiftMode(r)==="ocean"?-2:-1)],["documentCutoff","Document cutoff",shiftOpsDay(r.documentCutoff)||shiftAddDays(etd,-1)]];
+ return list.filter(function(x){return x[2]});
+}
+function shiftWhenPhrase(d,today){var n=Math.round((d-today)/86400000);return n<0?Math.abs(n)+(Math.abs(n)===1?" day ago":" days ago"):n===0?"today":n===1?"tomorrow":"in "+n+" days"}
+function shiftOpsWarnings(r,today){
+ today=today?new Date(today):new Date();today.setHours(0,0,0,0);
+ if(shiftDeliveredOps(r)||shiftCancelledOps(r))return [];
+ var out=[],departed=!!shiftOpsDay(r.actualDeparture);
+ if(!departed)shiftCutoffList(r).forEach(function(c){var n=Math.round((c[2]-today)/86400000);
+  if(n<0)out.push({text:c[1]+" was "+shiftWhenPhrase(c[2],today)+" and departure is not recorded",field:c[0],priority:1});
+  else if(n<=2)out.push({text:c[1]+" "+shiftWhenPhrase(c[2],today),field:c[0],priority:2});});
+ var lf=shiftLastFree(r),gateOut=r.milestones&&shiftOpsDay(r.milestones.gateOut);
+ if(lf&&!gateOut){var n2=Math.round((lf-today)/86400000);
+  if(n2<0)out.push({text:"Last free day was "+shiftWhenPhrase(lf,today)+". Demurrage or detention may now apply",field:"lastFreeDay",priority:0});
+  else if(n2<=2)out.push({text:"Last free day "+shiftWhenPhrase(lf,today)+". Plan gate out before demurrage or detention applies",field:"lastFreeDay",priority:1});}
+ var due=shiftOpsDay(r.exceptionDue);
+ if(due&&due<=today)out.push({text:"Follow up due "+shiftWhenPhrase(due,today)+(r.exceptionOwner?" for "+r.exceptionOwner:""),field:"exceptionDue",priority:1});
+ return out.sort(function(a,b){return a.priority-b.priority});
+}
+var SHIFT_DOC_STATUS=["draft","sent","checked","approved","issued","released"];
+function shiftDocStatus(r,type){var v=r&&r.docStatus&&r.docStatus[type];return SHIFT_DOC_STATUS.indexOf(v)>=0?v:"draft"}
+function shiftCarrierLink(r){
+ var id=String(r.tracking||r.container||r.billOfLading||r.bookingReference||r.awb||r.consignmentNumber||"").trim();
+ if(r.trackingUrl&&/^https:\/\//i.test(r.trackingUrl))return {url:r.trackingUrl,label:"Open carrier tracking"};
+ if(!id)return null;
+ var c=String(r.carrier||"").toLowerCase(),e=encodeURIComponent(id.replace(/\s/g,""));
+ var map=[[/maersk/,"https://www.maersk.com/tracking/"+e],[/msc|mediterranean/,"https://www.msc.com/en/track-a-shipment?trackingNumber="+e],[/hapag/,"https://www.hapag-lloyd.com/en/online-business/track/track-by-container-solution.html?container="+e],[/cma/,"https://www.cma-cgm.com/ebusiness/tracking/search?SearchBy=Container&Reference="+e],[/cosco/,"https://elines.coscoshipping.com/ebusiness/cargoTracking?trackingType=CONTAINER&number="+e],[/evergreen/,"https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do?TYPE=CN&NO="+e],[/one|ocean network/,"https://ecomm.one-line.com/ecom/CUP_HOM_3301.do?trakNoParam="+e],[/lufthansa/,"https://www.lufthansa-cargo.com/en/eservices/tracking?awb="+e],[/emirates/,"https://www.skycargo.com/track-your-shipment/?awb="+e],[/qatar/,"https://www.qrcargo.com/trackshipment?awb="+e],[/dhl/,"https://www.dhl.com/global-en/home/tracking.html?tracking-id="+e],[/fedex/,"https://www.fedex.com/fedextrack/?trknbr="+e],[/ups/,"https://www.ups.com/track?tracknum="+e]];
+ for(var i=0;i<map.length;i++)if(map[i][0].test(c))return {url:map[i][1],label:"Open "+(r.carrier||"carrier")+" tracking"};
+ return null;
+}
+
 function shiftDaysLate(r,today){
  if(!r||shiftIsDelivered(r)||shiftIsCancelled(r))return null;
  var eta=shiftDay(r.eta);if(!eta)return null;
@@ -327,8 +390,18 @@ function renderReadiness(){
   check.checks.map(c=>c.ok?"<p class='readinessLine'>"+esc(c.label)+", done.</p>":"<p class='readinessLine'>Missing "+esc(c.missing)+".<button type='button' class='fixLink' data-fix-focus='"+esc(c.fix)+"'>Fix</button></p>").join("");
  body.querySelectorAll("[data-fix-focus]").forEach(btn=>btn.onclick=()=>{const input=document.getElementById("f-"+btn.dataset.fixFocus)||document.getElementById("trackingId");if(input){input.scrollIntoView({behavior:"smooth",block:"center"});input.focus()}});
 }
+function renderOps(){
+ const ms=shiftMilestones(row);
+ $("milestones").innerHTML=ms.map(m=>"<div class='milestone"+(m.overdue?" overdue":"")+(m.done?" done":"")+"'><span>"+esc(m.label)+"</span><span class='msPlan'>"+(m.planned?"Planned "+esc(fmtFull(shiftIso(m.planned))):"")+(m.overdue?", overdue":"")+"</span><input type='date' data-milestone='"+m.key+"' value='"+esc(m.actual?shiftIso(m.actual):"")+"' aria-label='Actual date for "+esc(m.label)+"'></div>").join("");
+ $("exceptionOwner").value=row.exceptionOwner||"";$("exceptionDue").value=isoDateValue(row.exceptionDue);$("nextAction").value=row.nextAction||"";
+ const types=[["invoice","Commercial invoice"],["packing","Packing list"],["bill","Transport document"],["instructions","Shipping instructions"],["arrival","Arrival notice"],["deliveryOrder","Delivery order"]];
+ $("docStatusList").innerHTML=types.map(([k,label])=>"<div class='milestone'><span>"+label+"</span><span class='msPlan'>"+esc(shiftDocStatus(row,k))+"</span><select data-doc-status='"+k+"' aria-label='Status for "+label+"'>"+SHIFT_DOC_STATUS.map(v=>"<option value='"+v+"'"+(shiftDocStatus(row,k)===v?" selected":"")+">"+v[0].toUpperCase()+v.slice(1)+"</option>").join("")+"</select></div>").join("");
+ document.querySelectorAll("[data-doc-status]").forEach(sel=>sel.onchange=()=>{row.docStatus=row.docStatus||{};row.docStatus[sel.dataset.docStatus]=sel.value;persistRow();renderOps()});
+ const link=shiftCarrierLink(row);
+ if(link&&stage(row)!=="Delivered")$("trackingNote").innerHTML="Carrier updates are not connected yet. <a href='"+esc(link.url)+"' target='_blank' rel='noopener'>"+esc(link.label)+"</a>";
+}
 function paintHeader(){
- $("statusSentence").textContent=statusSentence(row);$("daysLine").textContent=shiftDayPhrase(row);renderRouteRisk();renderReadiness();
+ $("statusSentence").textContent=statusSentence(row);$("daysLine").textContent=shiftDayPhrase(row);renderRouteRisk();renderReadiness();renderOps();
  $("routeFrom").textContent=row.origin||"Origin not supplied";
  $("routeTo").textContent=row.destination||"Destination not supplied";
  $("routeFromDate").textContent=row.actualDeparture?("Departed "+fmtFull(row.actualDeparture)):row.plannedDeparture?("Planned departure "+fmtFull(row.plannedDeparture)):"";
@@ -354,11 +427,11 @@ function findData(){
  }
  return false;
 }
-const movement=[["reference","Reference","text"],["plannedDeparture","Planned departure","date"],["actualDeparture","Actual departure","date"],["eta","Estimated arrival","date"],["actualDelivery","Actual delivery","date"],["carrier","Carrier","text"],["mode","Transport mode","text"],["origin","Origin","text"],["destination","Destination","text"],["cost","Freight cost","text"],["vessel","Vessel / service","text"],["container","Container reference","text"],["billOfLading","Bill of Lading","text"],["bookingReference","Booking reference","text"],["awb","Air Waybill (AWB)","text"],["consignmentNumber","Consignment number","text"],["trackingUrl","Carrier tracking URL","text"],["status","Supplied status","text"]];
+const movement=[["reference","Reference","text"],["plannedDeparture","Planned departure","date"],["actualDeparture","Actual departure","date"],["eta","Estimated arrival","date"],["actualDelivery","Actual delivery","date"],["carrier","Carrier","text"],["mode","Transport mode","text"],["origin","Origin","text"],["destination","Destination","text"],["cost","Freight cost","text"],["vessel","Vessel / service","text"],["container","Container reference","text"],["billOfLading","Bill of Lading","text"],["bookingReference","Booking reference","text"],["awb","Air Waybill (AWB)","text"],["consignmentNumber","Consignment number","text"],["trackingUrl","Carrier tracking URL","text"],["status","Supplied status","text"],["siCutoff","SI cutoff","date"],["vgmCutoff","VGM cutoff","date"],["cargoCutoff","Cargo cutoff","date"],["documentCutoff","Document cutoff","date"],["lastFreeDay","Last free day","date"],["freeTimeDays","Free time days","text"]];
 const cargo=[["exporter","Exporter / seller"],["exporterAddress","Exporter address"],["consignee","Consignee / buyer"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["poReference","PO / contract reference"],["paymentTerms","Payment terms"],["countryOfOrigin","Country of origin"],["marksNumbers","Marks and numbers"],["sealNumber","Seal number"],["volume","Volume"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["freightTerms","Freight terms"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"]];
 function dateHint(v){const d=parseDay(v);return d?d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):""}
 function fieldValue(k,type){if(type==="date")return isoDateValue(row[k]);if(k==="mode")return titleMode(row.mode);if(k==="vessel")return [row.vessel,row.service].filter((x,i,a)=>x&&a.indexOf(x)===i).join(" · ");return row[k]||""}
-function visibleMovement(){const mode=String(row.mode||"").toLowerCase();const hide=/air/.test(mode)?["container","billOfLading","consignmentNumber"]:/road|rail|truck/.test(mode)?["container","billOfLading","awb"]:/ocean|sea|ship/.test(mode)?["awb","consignmentNumber"]:[];return movement.filter(([k])=>!hide.includes(k))}
+function visibleMovement(){const mode=String(row.mode||"").toLowerCase();const hide=/air/.test(mode)?["container","billOfLading","consignmentNumber"]:/road|rail|truck/.test(mode)?["container","billOfLading","awb"]:/ocean|sea|ship/.test(mode)?["awb","consignmentNumber"]:["siCutoff","vgmCutoff"];return movement.filter(([k])=>!hide.includes(k))}
 function fields(target,items){$(target).innerHTML=items.map(([k,label,type])=>"<div class='field'><label for='f-"+k+"'>"+esc(label)+"</label><input id='f-"+k+"' data-field='"+k+"' type='"+(type||"text")+"' value='"+esc(fieldValue(k,type))+"'>"+(type==="date"&&row[k]?"<small class='dateHint'>"+esc(dateHint(row[k]))+"</small>":"")+"</div>").join("")}
 function persistRow(){
  const i=rows.findIndex(x=>(row._rowId&&x._rowId===row._rowId)||x===row);
@@ -384,7 +457,7 @@ function fixProblems(){
  if(row.duplicate){problems.push("It uses the same reference as another shipment.");if(!fields.some(f=>f[0]==="reference"))fields.push(["reference","reference","text"])}
  if(stage(row)==="Needs classification"&&!missing.some(([k])=>k==="status")&&!delayState(row)){problems.push("This shipment needs a status update.");if(!fields.some(f=>f[0]==="status"))fields.push(["status","status","text"])}
  if(String(row.eta||"").trim()&&!parseDay(row.eta)){problems.push("The arrival date is not a valid date.");if(!fields.some(f=>f[0]==="eta"))fields.push(["eta","arrival date","date"])}
- const delay=delayState(row);
+ const delay=delayState(row);shiftOpsWarnings(row).forEach(x=>problems.push(x.text+"."));
  return {problems,fields,delay,handled:!!delay&&isHandled(row)};
 }
 function renderFix(){
@@ -447,6 +520,8 @@ const fix=params.get("fix");if(fix||params.has("fix")){const el=document.getElem
 $("saveDelivery").onclick=()=>{row.actualDelivery=$("actualDeliveryInput").value;row.receivedBy=$("receivedBy").value.trim();row.podNote=$("podNote").value.trim();if(row.actualDelivery)row.status="Delivered";refreshIssues();const ok=persistRow();paintHeader();fields("movement",visibleMovement());renderEvents();renderFix();$("deliverySaved").textContent=ok?"Saved":"Not saved";setTimeout(()=>$("deliverySaved").textContent="",2400)};
 $("save").onclick=save;
 $("addEvent").onclick=()=>{const title=$("eventTitle").value.trim(),date=$("eventDate").value,note=$("eventNote").value.trim();if(!title||!date){alert("Enter an event and its date/time.");return}row._events=row._events||[];row._events.push({title,date,note,recordedAt:new Date().toISOString()});persistRow();$("eventTitle").value="";$("eventDate").value="";$("eventNote").value="";renderEvents()};
+$("saveMilestones").onclick=()=>{row.milestones=row.milestones||{};row._events=row._events||[];document.querySelectorAll("[data-milestone]").forEach(el=>{const v=el.value.trim();const prev=row.milestones[el.dataset.milestone]||"";if(v&&v!==prev){const label=shiftMilestones(row).find(m=>m.key===el.dataset.milestone);row._events.push({title:(label?label.label:el.dataset.milestone)+" recorded",date:v,note:"",recordedAt:new Date().toISOString()})}if(v)row.milestones[el.dataset.milestone]=v;else delete row.milestones[el.dataset.milestone]});const ok=persistRow();paintHeader();renderEvents();renderFix();$("milestoneSaved").textContent=ok?"Saved":"Not saved"};
+$("saveException").onclick=()=>{row.exceptionOwner=$("exceptionOwner").value.trim();row.exceptionDue=$("exceptionDue").value;row.nextAction=$("nextAction").value.trim();const ok=persistRow();renderFix();$("exceptionSaved").textContent=ok?"Saved":"Not saved"};
 $("documents").onclick=()=>{location.href="/workspace.html#documents"};$("planning").onclick=()=>{location.href="/workspace.html#planning"};
 })();
 </script></body></html>

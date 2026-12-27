@@ -294,9 +294,10 @@ export default async function handler(req, res) {
           "dangerousGoods": ["dangerousgoods","dgdeclaration","hazardousgoods","unclass"],
           "vgmWeight": ["vgm","vgmweight","verifiedgrossmass"],
           "placeOfIssue": ["placeofissue","issuedat","issueplace"],
-          "signedBy": ["signedby","signatory","authorisedsignatory","authorizedsignatory"]
+          "signedBy": ["signedby","signatory","authorisedsignatory","authorizedsignatory"],
+          "siCutoff":["sicutoff","shippinginstructioncutoff"],"vgmCutoff":["vgmcutoff"],"cargoCutoff":["cargocutoff","cycutoff","gateincutoff","closingdate"],"documentCutoff":["documentcutoff","doccutoff"],"lastFreeDay":["lastfreeday","lastfreedate"],"freeTimeDays":["freetimedays","freetime"],"exceptionOwner":["exceptionowner","owner","assignedto"],"exceptionDue":["exceptiondue","followupdue","duedate"],"nextAction":["nextaction","followupaction"]
     };
-    const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate"];
+    const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate","siCutoff","vgmCutoff","cargoCutoff","documentCutoff","lastFreeDay","exceptionDue"];
     function isoDateValue(v){
      if(v==null||v==="")return "";
      if(v instanceof Date){if(isNaN(v.getTime()))return "";return v.getFullYear()+"-"+String(v.getMonth()+1).padStart(2,"0")+"-"+String(v.getDate()).padStart(2,"0")}
