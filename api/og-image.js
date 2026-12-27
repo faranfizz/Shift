@@ -344,6 +344,6 @@ const DATA =
   "/wPFOvyd3OkOSAAAAABJRU5ErkJggg==";
 export default function handler(req, res) {
   res.setHeader("Content-Type", "image/png");
-  res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+  res.setHeader("Cache-Control", "no-cache, must-revalidate");
   return res.status(200).send(Buffer.from(DATA, "base64"));
 }
