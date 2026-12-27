@@ -1172,26 +1172,87 @@ function buildDraft(fromInputs){
 function docLines(){return $("documentPreview").value.split("\n")}
 function docFileName(ext){const r=docRow();return (((r&&r.reference)||"shipment")+"-"+docType+"."+ext).replace(/[^a-z0-9.\-]+/gi,"-")}
 function saveBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function pdfEscape(t){return String(t).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)").replace(/[^\x20-\x7E]/g,"?")}
+function docData(){
+ const r=docRow();if(!r)return null;
+ const spec=DOC_TYPES[docType];const values={...r};
+ const inputs=$("documentFields")?$("documentFields").querySelectorAll("[data-document-field]"):[];
+ inputs.forEach(el=>{values[el.dataset.documentField]=el.value.trim()});
+ const missing=[];const fieldValues={};
+ spec.fields.forEach(([k,label])=>{const value=String(values[k]||"").trim();if(!value){missing.push(label);fieldValues[k]="[MISSING]"}else fieldValues[k]=DATE_FIELDS.includes(k)?displayDate(value):(k==="mode"?titleCaseMode(value):value)});
+ let totalNote="";
+ if(docType==="invoice"){const q=num(values.quantity),u=num(values.unitValue),t=num(values.totalValue);
+  if(q!=null&&u!=null&&t!=null){const expected=q*u;totalNote=Math.abs(expected-t)<0.51?"Quantity times unit value matches the total value.":"Check the total. Quantity times unit value is "+expected.toLocaleString("en-GB",{maximumFractionDigits:2})+", but total value says "+values.totalValue+"."}}
+ return {spec,values,fieldValues,missing,totalNote,reference:values.reference||"[MISSING]",origin:values.origin||"[MISSING]",destination:values.destination||"[MISSING]"};
+}
+function pdfEscape(t){return String(t).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\\\)").replace(/[^\x20-\x7E]/g,"?")}
 function wrapLine(t,max){const words=String(t).split(/\s+/);const out=[];let cur="";for(const w of words){if((cur+" "+w).trim().length>max&&cur){out.push(cur);cur=w}else cur=(cur+" "+w).trim()}out.push(cur);return out}
-function buildPdf(lines){
- const wrapped=[];lines.forEach((l,i)=>{wrapLine(l,i===0?52:92).forEach(x=>wrapped.push({text:x,title:i===0&&wrapped.length===0}))});
- const perPage=46,pages=[];
- for(let i=0;i<wrapped.length;i+=perPage)pages.push(wrapped.slice(i,i+perPage));
- if(!pages.length)pages.push([]);
+function buildPdf(d){
+ const W=595,H=842,M=48,CW=W-M*2;
+ const INK="0.145 0.161 0.137",MUT="0.447 0.475 0.435",LINE="0.784 0.796 0.761",PAPER="0.973 0.969 0.949",SHADE="0.914 0.906 0.875",RED="0.757 0.153 0.106",DARK="0.161 0.176 0.153";
+ const pages=[];let ops=[],y=0;
+ const op=t=>ops.push(t);
+ const text=(x,yy,font,size,color,str)=>op("BT /"+font+" "+size+" Tf "+color+" rg "+x.toFixed(1)+" "+yy.toFixed(1)+" Td ("+pdfEscape(str)+") Tj ET");
+ const rect=(x,yy,w,h,color)=>op(color+" rg "+x.toFixed(1)+" "+yy.toFixed(1)+" "+w.toFixed(1)+" "+h.toFixed(1)+" re f");
+ const line=(x1,y1,x2,y2,color,width)=>op(color+" RG "+(width||0.7)+" w "+x1.toFixed(1)+" "+y1.toFixed(1)+" m "+x2.toFixed(1)+" "+y2.toFixed(1)+" l S");
+ const wrapW=(str,size,width)=>wrapLine(str,Math.max(8,Math.floor(width/(size*0.48))));
+ function footer(){line(M,64,W-M,64,LINE,0.7);text(M,50,"F1",7,MUT,"SHIPMENT "+d.reference+"    WORKING DRAFT");const f="SHIFT can make mistakes. Please double check before export.";text(W-M-f.length*3.4,50,"F1",7,MUT,f)}
+ function newPage(first){
+  if(ops.length){footer();pages.push(ops.join("\n"))}
+  ops=[];rect(0,0,W,H,PAPER);y=H-M;
+  if(!first){text(M,y-10,"F2",9,INK,"SHIFT");text(M+52,y-10,"F1",8,MUT,d.spec.title+"  ·  "+d.reference);line(M,y-20,W-M,y-20,LINE,0.7);y-=44}
+ }
+ function ensure(h){if(y-h<84)newPage(false)}
+ newPage(true);
+ // Masthead
+ text(M,y-20,"F4",20,INK,d.spec.title);
+ text(M,y-36,"F1",7.5,MUT,d.spec.sub.split("").join(" "));
+ const logo="SHIFT";text(W-M-logo.length*11,y-20,"F2",18,INK,logo);
+ line(M,y-50,W-M,y-50,DARK,2);y-=50;
+ // Meta grid, first four fields, two columns
+ const meta=d.spec.fields.slice(0,4),rest=d.spec.fields.slice(4);
+ const colW=(CW-28)/2;
+ for(let i=0;i<meta.length;i+=2){
+  const cells=meta.slice(i,i+2).map(([k,label])=>({label,value:d.fieldValues[k],lines:wrapW(d.fieldValues[k],11.5,colW)}));
+  const h=16+Math.max(...cells.map(c=>c.lines.length))*15+12;ensure(h);
+  cells.forEach((c,j)=>{const x=M+j*(colW+28);text(x,y-16,"F1",7.5,MUT,c.label.toUpperCase());
+   c.lines.forEach((ln,n)=>text(x,y-32-n*15,"F5",11.5,c.value==="[MISSING]"?RED:INK,ln))});
+  y-=h;line(M,y,W-M,y,LINE,0.7);
+ }
+ // Route
+ ensure(74);y-=18;
+ const rW=(CW-36)/2;
+ [["FROM",d.origin,M],["TO",d.destination,M+rW+36]].forEach(([label,value,x])=>{
+  rect(x,y-44,rW,52,SHADE);text(x+12,y-4,"F1",7.5,MUT,label);
+  wrapW(value,14,rW-24).slice(0,2).forEach((ln,n)=>text(x+12,y-24-n*16,"F4",14,value==="[MISSING]"?RED:INK,ln));
+ });
+ line(M+rW+6,y-18,M+rW+30,y-18,MUT,1);line(M+rW+24,y-23,M+rW+30,y-18,MUT,1);line(M+rW+24,y-13,M+rW+30,y-18,MUT,1);
+ y-=62;line(M,y,W-M,y,LINE,0.7);
+ // Detail table
+ ensure(30);y-=14;rect(M,y-18,CW,22,SHADE);
+ text(M+10,y-11,"F1",7.5,MUT,"DETAIL");text(M+230,y-11,"F1",7.5,MUT,"VALUE");
+ line(M,y+4,W-M,y+4,LINE,0.7);y-=18;
+ rest.forEach(([k,label],idx)=>{
+  const value=d.fieldValues[k];const vLines=wrapW(value,11.5,CW-250);const lLines=wrapW(label,11.5,205);
+  const h=Math.max(vLines.length,lLines.length)*15+11;ensure(h+6);
+  if(idx%2===1)rect(M,y-h,CW,h,"0.945 0.941 0.918");
+  lLines.forEach((ln,n)=>text(M+10,y-16-n*15,"F3",11.5,INK,ln));
+  const bold=(k==="totalValue");
+  vLines.forEach((ln,n)=>text(M+230,y-16-n*15,bold?"F4":"F3",bold?12.5:11.5,value==="[MISSING]"?RED:INK,ln));
+  y-=h;line(M,y,W-M,y,LINE,0.5);
+ });
+ if(d.missing.length){ensure(34);y-=22;text(M,y,"F2",9.5,RED,"Still missing: "+d.missing.join(", "));y-=8}
+ if(d.totalNote){const lines=wrapW(d.totalNote,10.5,CW-20);ensure(lines.length*14+24);y-=16;rect(M,y-lines.length*14-10,CW,lines.length*14+16,SHADE);lines.forEach((ln,n)=>text(M+10,y-12-n*14,"F5",10.5,INK,ln));y-=lines.length*14+18}
+ footer();pages.push(ops.join("\n"));
  const objects=[];const add=body=>{objects.push(body);return objects.length};
- const fontId=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
- const boldId=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+ const f1=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+ const f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+ const f3=add("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>");
+ const f4=add("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>");
+ const f5=add("<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic >>");
  const pageIds=[];
- pages.forEach(page=>{
-  let stream="";let y=792;
-  page.forEach(line=>{
-   if(line.title){stream+="BT /F2 17 Tf 48 "+y+" Td ("+pdfEscape(line.text)+") Tj ET\n";y-=30}
-   else if(!line.text){y-=12}
-   else{stream+="BT /F1 10.5 Tf 48 "+y+" Td ("+pdfEscape(line.text)+") Tj ET\n";y-=16}
-  });
-  const contentId=add("<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream");
-  pageIds.push(add("<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 "+fontId+" 0 R /F2 "+boldId+" 0 R >> >> /Contents "+contentId+" 0 R >>"));
+ pages.forEach(stream=>{
+  const contentId=add("<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream");
+  pageIds.push(add("<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 "+f1+" 0 R /F2 "+f2+" 0 R /F3 "+f3+" 0 R /F4 "+f4+" 0 R /F5 "+f5+" 0 R >> >> /Contents "+contentId+" 0 R >>"));
  });
  const pagesId=add("<< /Type /Pages /Kids ["+pageIds.map(id=>id+" 0 R").join(" ")+"] /Count "+pageIds.length+" >>");
  pageIds.forEach(id=>{objects[id-1]=objects[id-1].replace("PAGES_ID",pagesId)});
@@ -1220,19 +1281,34 @@ function zipStore(files){
  return new Blob(chunks.concat(central,[end]),{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
 }
 function xmlEscape(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
-function buildDocx(lines){
- const paras=lines.map((l,i)=>{
-  if(!l)return "<w:p/>";
-  const bold=i===0;const size=bold?34:21;
-  return "<w:p><w:r><w:rPr>"+(bold?"<w:b/>":"")+"<w:sz w:val=\""+size+"\"/></w:rPr><w:t xml:space=\"preserve\">"+xmlEscape(l)+"</w:t></w:r></w:p>";
- }).join("");
- const documentXml="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>"+paras+"<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\"/></w:sectPr></w:body></w:document>";
+function buildDocx(d){
+ const run=(t,size,bold,italic,color)=>"<w:r><w:rPr><w:rFonts w:ascii=\"Georgia\" w:hAnsi=\"Georgia\"/>"+(bold?"<w:b/>":"")+(italic?"<w:i/>":"")+(color?"<w:color w:val=\""+color+"\"/>":"")+"<w:sz w:val=\""+size+"\"/></w:rPr><w:t xml:space=\"preserve\">"+xmlEscape(t)+"</w:t></w:r>";
+ const para=(inner,after)=>"<w:p><w:pPr><w:spacing w:after=\""+(after==null?80:after)+"\"/></w:pPr>"+inner+"</w:p>";
+ const cell=(inner,width,shade)=>"<w:tc><w:tcPr><w:tcW w:w=\""+width+"\" w:type=\"dxa\"/>"+(shade?"<w:shd w:fill=\""+shade+"\"/>":"")+"<w:tcMar><w:top w:w=\"70\" w:type=\"dxa\"/><w:bottom w:w=\"70\" w:type=\"dxa\"/><w:left w:w=\"110\" w:type=\"dxa\"/><w:right w:w=\"110\" w:type=\"dxa\"/></w:tcMar></w:tcPr>"+inner+"</w:tc>";
+ const borders="<w:tblBorders>"+["top","left","bottom","right","insideH","insideV"].map(e=>"<w:"+e+" w:val=\"single\" w:sz=\"4\" w:color=\"C8CBC2\"/>").join("")+"</w:tblBorders>";
+ const table=rows=>"<w:tbl><w:tblPr><w:tblW w:w=\"0\" w:type=\"auto\"/>"+borders+"</w:tblPr>"+rows+"</w:tbl>";
+ const meta=d.spec.fields.slice(0,4),rest=d.spec.fields.slice(4);
+ let metaRows="";
+ for(let i=0;i<meta.length;i+=2){metaRows+="<w:tr>"+meta.slice(i,i+2).map(([k,label])=>cell(para(run(label.toUpperCase(),15,false,false,"72796F"),30)+para(run(d.fieldValues[k],23,false,true,d.fieldValues[k]==="[MISSING]"?"C1271B":null),0),4600)).join("")+"</w:tr>"}
+ const detailRows="<w:tr>"+cell(para(run("DETAIL",15,true,false,"72796F"),0),3400,"E9E7DF")+cell(para(run("VALUE",15,true,false,"72796F"),0),5800,"E9E7DF")+"</w:tr>"
+  +rest.map(([k,label])=>"<w:tr>"+cell(para(run(label,23),0),3400)+cell(para(run(d.fieldValues[k],k==="totalValue"?25:23,k==="totalValue",false,d.fieldValues[k]==="[MISSING]"?"C1271B":null),0),5800)+"</w:tr>").join("");
+ const body=
+  para(run(d.spec.title,40,true)+run("        SHIFT",36,true),40)
+  +para(run(d.spec.sub,15,false,false,"72796F"),200)
+  +table(metaRows)+para("",80)
+  +table("<w:tr>"+cell(para(run("FROM",15,false,false,"72796F"),30)+para(run(d.origin,28,true,false,d.origin==="[MISSING]"?"C1271B":null),0),4600,"E9E7DF")+cell(para(run("TO",15,false,false,"72796F"),30)+para(run(d.destination,28,true,false,d.destination==="[MISSING]"?"C1271B":null),0),4600,"E9E7DF")+"</w:tr>")
+  +para("",80)+table(detailRows)
+  +(d.missing.length?para(run("Still missing: "+d.missing.join(", "),19,true,false,"C1271B"),80):"")
+  +(d.totalNote?para(run(d.totalNote,21,false,true),80):"")
+  +para(run("SHIPMENT "+d.reference+"    WORKING DRAFT",15,false,false,"72796F"),40)
+  +para(run("SHIFT can make mistakes. Please double check before export.",15,false,false,"72796F"),0);
+ const documentXml="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>"+body+"<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\"/></w:sectPr></w:body></w:document>";
  const contentTypes="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/></Types>";
  const rels="<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/></Relationships>";
  return zipStore([{name:"[Content_Types].xml",data:contentTypes},{name:"_rels/.rels",data:rels},{name:"word/document.xml",data:documentXml}]);
 }
-function exportPdf(){if(!docRow())return;saveBlob(buildPdf(docLines()),docFileName("pdf"));toast("PDF exported. Please double check it before use.")}
-function exportDocx(){if(!docRow())return;saveBlob(buildDocx(docLines()),docFileName("docx"));toast("DOCX exported. Please double check it before use.")}
+function exportPdf(){const d=docData();if(!d)return;saveBlob(buildPdf(d),docFileName("pdf"));toast("PDF exported. Please double check it before use.")}
+function exportDocx(){const d=docData();if(!d)return;saveBlob(buildDocx(d),docFileName("docx"));toast("DOCX exported. Please double check it before use.")}
 function setupRouteUpdates(){
  const query=$("intelQuery"),results=$("intelResults"),topics=$("intelTopics"),suggestions=$("intelSuggestions");
  if(!query||!results||!topics||query.dataset.ready)return;
