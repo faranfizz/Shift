@@ -31,6 +31,11 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .handledNote button{background:none;border:0;border-bottom:1px solid #111;color:#111;padding:2px 0;font-size:13px}
 .trackingHead{font-size:16px;font-weight:700;color:#111;margin:52px 0 0}
 .trackingNote{font-size:14px;color:#55524a;margin:20px 0 0}
+.daysLine{font-size:16px;color:#c1271b;font-weight:600;margin:10px 0 0}
+.riskSection p{font-size:15px;line-height:1.65;color:#20251f;margin:0 0 8px}
+.riskLevel strong{color:#c1271b}
+.readinessLine{font-size:15px;line-height:1.65;margin:0 0 8px}
+.readinessLine .fixLink{background:none;border:0;border-bottom:1px solid #c1271b;color:#c1271b;font-weight:600;cursor:pointer;padding:2px 0;margin-left:8px}
 .trackingForm{display:flex;gap:14px;align-items:end;max-width:520px;margin-top:6px}
 .trackingForm .field{flex:1}
 .trackingForm button{background:transparent;border:1px solid #111;color:#111;padding:9px 16px;font-size:13px;border-radius:999px;flex:none}
@@ -77,7 +82,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 </head>
 <body><main class="page">
 <div class="top"><a href="/" aria-label="SHIFT home"><img class="brandLogo" src="/shift-logo.svg" alt="SHIFT"></a><button class="back" onclick="location.href='/workspace.html'">Back to operations</button></div>
-<header class="hero"><h1 class="statusSentence" id="statusSentence">Shipment</h1></header>
+<header class="hero"><h1 class="statusSentence" id="statusSentence">Shipment</h1><p class="daysLine" id="daysLine"></p></header>
 <section class="fixSection" id="fixSection" hidden><h2 id="fixHeading">This shipment needs your attention.</h2><p id="fixText"></p><div class="fixFields" id="fixFields"></div><button class="fixSave" id="fixSave" type="button">Save fix</button> <span class="saved" id="fixSaved"></span><div class="fixActions" id="fixActions"></div></section>
 <section class="fixSection" id="deliverySection" hidden><h2>Delivery confirmation</h2><p id="deliveryText"></p><div class="fixFields"><div class="field"><label for="actualDeliveryInput">Actual delivery</label><input id="actualDeliveryInput" type="date"></div><div class="field"><label for="receivedBy">Received by</label><input id="receivedBy" type="text" autocomplete="off"></div><div class="field"><label for="podNote">Proof of delivery note</label><input id="podNote" type="text" autocomplete="off" placeholder="e.g. Signed POD received"></div></div><button class="fixSave" id="saveDelivery" type="button">Save delivery details</button> <span class="saved" id="deliverySaved"></span></section>
 <section class="trackingSection"><h2 class="trackingHead">Tracking</h2>
@@ -85,6 +90,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 <p class="trackingNote" id="trackingNote"></p>
 <div class="trackingForm" id="trackingForm"><div class="field"><label for="trackingId">Tracking ID</label><input id="trackingId" type="text" autocomplete="off"></div><button id="saveTracking" type="button">Save</button><span class="saved" id="trackingSaved"></span></div>
 </section>
+<section class="section riskSection" id="riskSection"><h2>Route risk</h2><div id="routeRisk"><p>Checking this route against weather and public reporting.</p></div></section>
+<section class="section" id="readinessSection" hidden><h2>Ready to depart?</h2><div id="readinessBody"></div></section>
 <div class="columns"><div>
 <section class="section"><h2>Check the data</h2><p class="checkLine">Please check the data, make any changes needed, and fill in the missing details.</p><div class="fields" id="movement"></div></section>
 <section class="section"><h2>Parties and cargo</h2><div class="fields" id="cargo"></div><div class="saveRow"><button class="save" id="save">Save changes</button><span class="saved" id="saved"></span></div></section>
@@ -161,8 +168,180 @@ function statusSentence(r){
  if(stage(r)==="Planned")return ref+" is planned"+(r.origin&&dest?" from "+r.origin+" to "+dest:dest?" to "+dest:"")+(r.plannedDeparture?", departing "+fmtFull(r.plannedDeparture):"")+".";
  return ref+" needs a status update.";
 }
+/* SHIFT route risk, readiness, waiting time and data quality.
+   Plain rules from shipment data, weather and public reporting.
+   No AI claim. Shared by workspace and shipment pages. */
+function shiftEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shiftDay(v){
+ if(v==null||v==="")return null;
+ var x=String(v).trim(),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(x);
+ if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ var d=new Date(x);if(isNaN(d.getTime()))return null;
+ return new Date(d.getFullYear(),d.getMonth(),d.getDate());
+}
+function shiftToday(today){var t=today?new Date(today):new Date();t.setHours(0,0,0,0);return t}
+function shiftDiffDays(a,b){return Math.round((a-b)/86400000)}
+function shiftFilled(r,k){return String((r&&r[k])||"").trim()!==""}
+function shiftStatus(r){return String((r&&r.status)||"").trim()}
+function shiftIsDelivered(r){return /delivered/i.test(shiftStatus(r))&&!/not delivered|undelivered|partially/i.test(shiftStatus(r))||!!shiftDay(r&&r.actualDelivery)}
+function shiftIsCancelled(r){return /cancelled|canceled/i.test(shiftStatus(r))&&!/not cancelled|not canceled/i.test(shiftStatus(r))}
+function shiftTrackingId(r){return String((r&&(r.tracking||r.container||r.awb||r.consignmentNumber||r.billOfLading||r.bookingReference))||"").trim()}
+function shiftDaysLate(r,today){
+ if(!r||shiftIsDelivered(r)||shiftIsCancelled(r))return null;
+ var eta=shiftDay(r.eta);if(!eta)return null;
+ var d=shiftDiffDays(shiftToday(today),eta);
+ return d>0?d:null;
+}
+function shiftWaitingDays(r,today){
+ if(!r||shiftIsDelivered(r)||shiftIsCancelled(r))return null;
+ var st=shiftStatus(r);
+ if(st&&!/not supplied|unknown/i.test(st))return null;
+ var base=shiftDay(r.plannedDeparture)||shiftDay(r.actualDeparture)||shiftDay(r.eta);
+ if(!base)return null;
+ var d=shiftDiffDays(shiftToday(today),base);
+ return d>0?d:null;
+}
+function shiftDayPhrase(r,today){
+ var late=shiftDaysLate(r,today);
+ if(late)return late+(late===1?" day late":" days late");
+ var wait=shiftWaitingDays(r,today);
+ if(wait)return "Waiting "+wait+(wait===1?" day":" days")+" for status";
+ return "";
+}
+var SHIFT_DOC_FIELDS=[["exporter","exporter"],["consignee","consignee"],["invoiceNumber","invoice number"],["goodsDescription","goods description"],["hsCode","HS code"],["quantity","quantity"],["totalValue","total value"],["packageCount","package count"],["grossWeight","gross weight"]];
+var SHIFT_CUSTOMS_FIELDS=[["exporter","exporter"],["consignee","consignee"],["hsCode","HS code"],["countryOfOrigin","country of origin"],["incoterms","Incoterms"]];
+function shiftReadiness(r){
+ r=r||{};
+ var docMissing=SHIFT_DOC_FIELDS.filter(function(f){return !shiftFilled(r,f[0])});
+ var customsMissing=SHIFT_CUSTOMS_FIELDS.filter(function(f){return !shiftFilled(r,f[0])});
+ var checks=[
+  {key:"bookingReference",label:"Booking reference",ok:shiftFilled(r,"bookingReference")||shiftFilled(r,"awb")||shiftFilled(r,"consignmentNumber"),fix:"bookingReference",missing:"booking reference"},
+  {key:"carrier",label:"Carrier",ok:shiftFilled(r,"carrier"),fix:"carrier",missing:"carrier"},
+  {key:"documents",label:"Documents ready",ok:docMissing.length===0,fix:docMissing.length?docMissing[0][0]:"invoiceNumber",missing:docMissing.length?"document fields: "+docMissing.map(function(f){return f[1]}).join(", "):""},
+  {key:"customs",label:"Customs fields",ok:customsMissing.length===0,fix:customsMissing.length?customsMissing[0][0]:"hsCode",missing:customsMissing.length?"customs fields: "+customsMissing.map(function(f){return f[1]}).join(", "):""},
+  {key:"tracking",label:"Tracking ID",ok:!!shiftTrackingId(r),fix:"tracking",missing:"tracking ID"}
+ ];
+ var missing=checks.filter(function(c){return !c.ok});
+ return {checks:checks,missing:missing,ready:missing.length===0};
+}
+function shiftDataQuality(rows,fields){
+ rows=rows||[];fields=fields||[];
+ if(!rows.length||!fields.length)return {percent:0,filled:0,total:0,missingByField:[],sentence:"No shipments loaded yet."};
+ var filled=0,total=rows.length*fields.length,counts={};
+ fields.forEach(function(k){counts[k]=0});
+ rows.forEach(function(r){fields.forEach(function(k){if(shiftFilled(r,k))filled++;else counts[k]++})});
+ var percent=Math.round(filled/total*100);
+ var missingByField=fields.filter(function(k){return counts[k]>0}).map(function(k){return {field:k,count:counts[k]}}).sort(function(a,b){return b.count-a.count||a.field.localeCompare(b.field)});
+ var labels={reference:"reference",carrier:"carrier",origin:"origin",destination:"destination",mode:"transport mode",status:"status",eta:"arrival date",plannedDeparture:"planned departure",actualDeparture:"actual departure",actualDelivery:"actual delivery",tracking:"tracking ID",container:"container number",billOfLading:"Bill of Lading",bookingReference:"booking reference",awb:"Air Waybill",consignmentNumber:"consignment number",trackingUrl:"tracking URL",vessel:"vessel",service:"service",exporter:"exporter",consignee:"consignee",notifyParty:"notify party",invoiceNumber:"invoice number",invoiceDate:"invoice date",goodsDescription:"goods description",hsCode:"HS code",quantity:"quantity",unit:"unit",unitValue:"unit value",currency:"currency",totalValue:"total value",incoterms:"Incoterms",packageCount:"package count",grossWeight:"gross weight",netWeight:"net weight",freightTerms:"freight terms",exporterAddress:"exporter address",consigneeAddress:"consignee address",notifyAddress:"notify address",poReference:"PO reference",paymentTerms:"payment terms",countryOfOrigin:"country of origin",marksNumbers:"marks and numbers",sealNumber:"seal number",volume:"volume",dangerousGoods:"dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"place of issue",signedBy:"signed by",cost:"freight cost"};
+ var top=missingByField.slice(0,3).map(function(m){return (labels[m.field]||m.field)+" missing on "+m.count+(m.count===1?" shipment":" shipments")});
+ var sentence="Data is "+percent+" percent complete across "+fields.length+" fields."+(top.length?" Missing most often: "+top.join(", ")+".":" Every field is filled.");
+ return {percent:percent,filled:filled,total:total,missingByField:missingByField,sentence:sentence};
+}
+function shiftCity(v){return String(v||"").split(",")[0].trim()}
+function shiftRouteRisk(r,signals,today){
+ r=r||{};signals=signals||{};
+ var ref=r.reference||"This shipment",dest=shiftCity(r.destination),origin=shiftCity(r.origin);
+ if(shiftIsDelivered(r))return {level:"Low",score:0,reasons:[ref+" has been delivered"+(dest?" in "+dest:"")+"."],next:"No route action needed. Keep the proof of delivery with the record.",offline:!!signals.offline};
+ if(shiftIsCancelled(r))return {level:"Low",score:0,reasons:[ref+" was cancelled."],next:"No route action needed.",offline:!!signals.offline};
+ var score=0,reasons=[],st=shiftStatus(r),eta=shiftDay(r.eta),now=shiftToday(today);
+ var late=shiftDaysLate(r,today);
+ if(/customs hold/i.test(st)){score+=3;reasons.push(ref+" is on customs hold"+(dest?" on its way to "+dest:"")+".")}
+ else if(/delay|late|breach/i.test(st)){score+=3;reasons.push(ref+" is marked delayed by the carrier status.")}
+ else if(/at risk/i.test(st)){score+=2;reasons.push(ref+" is marked at risk.")}
+ if(late){score+=late>=3?3:2;reasons.push("It is "+late+(late===1?" day":" days")+" late against the arrival date.")}
+ else if(eta){
+  var inDays=shiftDiffDays(eta,now);
+  if(inDays>=0&&inDays<=2)reasons.push("Arrival is due "+(inDays===0?"today":inDays===1?"tomorrow":"in "+inDays+" days")+(dest?" in "+dest:"")+".");
+  else if(inDays>2)reasons.push("Arrival is planned in "+inDays+" days"+(dest?" in "+dest:"")+".");
+ }else{score+=1;reasons.push("No arrival date is recorded, so the plan cannot be checked.")}
+ var wait=shiftWaitingDays(r,today);
+ if(wait){score+=2;reasons.push("It has been waiting "+wait+(wait===1?" day":" days")+" for a status update.")}
+ var core=[["reference","reference"],["origin","origin"],["destination","destination"],["carrier","carrier"]].filter(function(f){return !shiftFilled(r,f[0])});
+ if(core.length){score+=Math.min(2,core.length);reasons.push("Missing "+core.map(function(f){return f[1]}).join(", ")+" makes this shipment harder to chase.")}
+ if(!shiftTrackingId(r)){score+=1;reasons.push("No tracking ID is saved, so carrier updates cannot be matched yet.")}
+ var w=signals.weather;
+ if(w&&!w.missing){
+  var gust=Number(w.peakGust)||0,rain=Number(w.peakRain)||0,wind=Number(w.current&&w.current.wind_speed_10m)||0;
+  if(gust>=60){score+=2;reasons.push("Strong gusts near "+(dest||"the destination")+" are forecast in the next 24 hours, peak "+Math.round(gust)+" km/h.")}
+  else if(gust>=40||wind>=40){score+=1;reasons.push("Wind near "+(dest||"the destination")+" may slow handling, peak gust "+Math.round(Math.max(gust,wind))+" km/h.")}
+  if(rain>=80){score+=1;reasons.push("Heavy rain is likely near "+(dest||"the destination")+", highest chance "+Math.round(rain)+" percent.")}
+ }
+ var articles=Array.isArray(signals.articles)?signals.articles:[];
+ var places=[origin,dest].filter(Boolean).map(function(p){return p.toLowerCase()});
+ var hits=[];
+ articles.forEach(function(a){
+  var title=String((a&&a.title)||""),low=title.toLowerCase();
+  var placeHit=!places.length||places.some(function(p){return low.indexOf(p)>=0});
+  if(!placeHit&&!signals.placeSearched)return;
+  var strong=/strike|closure|closed|blockade|grounded/.test(low);
+  var weak=/congestion|delay|disruption|backlog|slowdown|queue/.test(low);
+  if(strong||weak)hits.push({title:title,strong:strong});
+ });
+ if(hits.length){
+  score+=Math.min(3,hits.reduce(function(n,h){return n+(h.strong?2:1)},0));
+  reasons.push("Public reporting mentions "+(hits[0].strong?"serious disruption":"congestion or delay")+" around this route: "+hits[0].title.replace(/\s+-\s+[^-]+$/,"")+".");
+ }
+ var level=score>=4?"High":score>=2?"Watch":"Low";
+ var next=level==="High"?"Ask the carrier for a revised arrival date today, and warn the receiving team to plan around a change.":
+  level==="Watch"?"Check the next carrier update and keep the receiving team aware the date could move.":
+  "Nothing on this route needs action right now. Check again when the carrier updates the status.";
+ if(signals.offline)reasons.push("Weather and reporting could not be loaded, so this check uses shipment data only.");
+ return {level:level,score:score,reasons:reasons,next:next,offline:!!signals.offline};
+}
+function shiftRiskHtml(r,assessment){
+ return "<p class='riskLevel'>Route risk: <strong>"+shiftEsc(assessment.level)+"</strong></p>"+
+  assessment.reasons.map(function(x){return "<p>"+shiftEsc(x)+"</p>"}).join("")+
+  "<p>"+shiftEsc(assessment.next)+"</p>";
+}
+async function shiftFetchJsonCached(url,cacheKey){
+ try{
+  var hit=sessionStorage.getItem(cacheKey);
+  if(hit)return JSON.parse(hit);
+ }catch(e){}
+ var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},12000):null;
+ try{
+  var res=await fetch(url,ctrl?{signal:ctrl.signal}:undefined);
+  var data=await res.json().catch(function(){return null});
+  if(!res.ok)throw new Error("unavailable");
+  try{sessionStorage.setItem(cacheKey,JSON.stringify(data))}catch(e){}
+  return data;
+ }finally{if(timer)clearTimeout(timer)}
+}
+async function shiftAssessRoute(r){
+ var dest=shiftCity(r&&r.destination),origin=shiftCity(r&&r.origin);
+ var signals={},offline=false;
+ var jobs=[];
+ if(dest)jobs.push(shiftFetchJsonCached("/api/intelligence?type=weather&place="+encodeURIComponent(dest),"shift-risk-weather-"+dest.toLowerCase()).then(function(d){signals.weather=(d.locations||[])[0]||null}).catch(function(){offline=true}));
+ var places=[origin,dest].filter(Boolean).join(" ");
+ if(places)jobs.push(shiftFetchJsonCached("/api/intelligence?type=news&q="+encodeURIComponent(places+" port congestion strike closure delay disruption shipping"),"shift-risk-news-"+places.toLowerCase()).then(function(d){signals.articles=d.articles||[]}).catch(function(){offline=true}));
+ await Promise.all(jobs);
+ signals.offline=offline&&!signals.weather&&!signals.articles;
+ if(offline&&!signals.offline)signals.offline=false;
+ return shiftRouteRisk(r,signals);
+}
+
+let riskKey="";
+async function renderRouteRisk(){
+ const el=$("routeRisk");if(!el||!row)return;
+ const key=String(row._rowId||row.reference||"")+"|"+String(row.status||"")+"|"+String(row.eta||"");
+ if(key===riskKey)return;riskKey=key;
+ if(shiftIsDelivered(row)||shiftIsCancelled(row)){el.innerHTML=shiftRiskHtml(row,shiftRouteRisk(row,{}));return}
+ el.innerHTML="<p>Checking this route against weather and public reporting.</p>";
+ try{const assessment=await shiftAssessRoute(row);if(key===riskKey)el.innerHTML=shiftRiskHtml(row,assessment)}
+ catch(e){el.innerHTML=shiftRiskHtml(row,shiftRouteRisk(row,{offline:true}))}
+}
+function renderReadiness(){
+ const sec=$("readinessSection"),body=$("readinessBody");if(!sec||!body||!row)return;
+ if(stage(row)!=="Planned"){sec.hidden=true;return}
+ sec.hidden=false;
+ const check=shiftReadiness(row);
+ body.innerHTML="<p class='readinessLine'>"+(check.ready?"Ready to depart. Booking reference, carrier, documents, customs fields and tracking ID are complete.":"Not ready to depart yet.")+"</p>"+
+  check.checks.map(c=>c.ok?"<p class='readinessLine'>"+esc(c.label)+", done.</p>":"<p class='readinessLine'>Missing "+esc(c.missing)+".<button type='button' class='fixLink' data-fix-focus='"+esc(c.fix)+"'>Fix</button></p>").join("");
+ body.querySelectorAll("[data-fix-focus]").forEach(btn=>btn.onclick=()=>{const input=document.getElementById("f-"+btn.dataset.fixFocus)||document.getElementById("trackingId");if(input){input.scrollIntoView({behavior:"smooth",block:"center"});input.focus()}});
+}
 function paintHeader(){
- $("statusSentence").textContent=statusSentence(row);
+ $("statusSentence").textContent=statusSentence(row);$("daysLine").textContent=shiftDayPhrase(row);renderRouteRisk();renderReadiness();
  $("routeFrom").textContent=row.origin||"Origin not supplied";
  $("routeTo").textContent=row.destination||"Destination not supplied";
  $("routeFromDate").textContent=row.actualDeparture?("Departed "+fmtFull(row.actualDeparture)):row.plannedDeparture?("Planned departure "+fmtFull(row.plannedDeparture)):"";

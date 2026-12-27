@@ -560,6 +560,13 @@ body.workspace-page .viewIntro p,body.workspace-page .quiet,body.workspace-page 
 @media(prefers-reduced-motion:reduce){.emailRow{transition:none}}
 .comingLater{color:#7b8378;font-size:13px;margin-left:10px}
 .dataSentence{font-size:16px;color:#20251f;margin:20px 0 4px}
+.qualityLine{font-size:15px;color:#41483f;margin:18px 0 0}
+.riskBlock{padding:14px 0;border-bottom:1px solid #e4e0d6}
+.riskBlock h4{margin:0 0 8px;font-size:15px}
+.riskBlock p{font-size:15px;line-height:1.6;color:#20251f;margin:0 0 8px}
+.riskLevel strong{color:#c1271b}
+.readinessText span{display:block;margin-top:6px}
+.readinessText .fixLink{margin-left:8px}
 .sourceActions{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
 .sourceAction{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:6px 0;font-size:14px;font-weight:600;cursor:pointer}
 .tableScroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -628,7 +635,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div class="workspaceView active" id="view-overview">
 <div class="calmTop"><h1 class="greeting" id="greeting">Good afternoon</h1><p class="calmDate" id="calmDate"></p>
 <p class="calmSummary" id="overviewStatement">Upload your shipment spreadsheet, or try the sample data. SHIFT will put what is planned, moving and needing attention on this page.</p>
-<div class="calmActions" id="drop"><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="Upload a shipment spreadsheet" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database.</p></div>
+<div class="calmActions" id="drop"><button type="button" class="calmBtn" id="choose">Upload a spreadsheet</button><button type="button" class="calmBtn quietBtn" id="sample">Try sample data</button><input id="file" type="file" accept=".csv,.tsv,.txt,.xlsx,.xls" aria-label="Upload a shipment spreadsheet" hidden></div><p class="privacyLine">Extracted shipment data is processed temporarily and is not saved to a database.</p><p class="qualityLine" id="dataQualityLine"></p></div>
 <section class="arrivalsWrap" id="arrivalsWrap" aria-label="Arrivals by week"><div class="arrivalsHead"><h3 class="arrivalsTitle">Arrivals by week</h3><div class="arrivalsLegend"><span><span class="legendDot ok"></span>On track</span><span><span class="legendDot risk"></span>Needs attention</span></div></div><div class="chartScroll"><div class="chartInner"><div class="arrivalBars" id="arrivalBars"></div><div class="arrivalLabels" id="arrivalLabels"></div></div></div><p class="arrivalsNote" id="arrivalsNote"></p></section>
 <section class="calmSection"><h3>Needs your attention</h3><div id="attentionList"><p class="quiet">Nothing needs your attention right now.</p></div></section>
 <section class="calmSection"><div class="calmHead"><h3>Upcoming</h3><button type="button" class="inlineLink" data-open-view="planning">Planning</button></div><div id="overviewPlanning"><p class="quiet">No upcoming shipments yet.</p></div></section>
@@ -966,7 +973,7 @@ function render(){
  const attention=sortedAttention(cleaned);
  const attentionCount=cleaned.filter(needsAttentionNow).length;
  const sentence=document.getElementById("dataSentence");
- if(sentence)sentence.textContent=cleaned.length?cleaned.length+" shipment"+(cleaned.length===1?"":"s")+". "+(attentionCount?attentionCount+" need"+(attentionCount===1?"s":"")+" attention.":"Nothing needs attention."):"No shipments loaded yet.";
+ const quality=shiftDataQuality(cleaned,Object.keys(aliases));if(sentence)sentence.textContent=cleaned.length?cleaned.length+" shipment"+(cleaned.length===1?"":"s")+". "+(attentionCount?attentionCount+" need"+(attentionCount===1?"s":"")+" attention.":"Nothing needs attention.")+" "+quality.sentence:"No shipments loaded yet.";const qualityLine=document.getElementById("dataQualityLine");if(qualityLine)qualityLine.textContent=cleaned.length?quality.sentence:"";
  document.getElementById("rowCount").textContent=cleaned.length+" shipment"+(cleaned.length===1?"":"s");
  document.getElementById("tableNote").textContent=currentTab==="issues"?"Shipments that need attention, in the same order as the overview.":currentTab==="original"?"Original values from the uploaded spreadsheet.":dataEditing?"Edit any field. Changes save in this browser as you leave each field.":"Your spreadsheet, cleaned into standard fields. Choose Edit data to change any field.";
  const showMore=document.getElementById("dataShowMore");
@@ -978,7 +985,7 @@ function render(){
  document.getElementById("drop").hidden=cleaned.length>0;
  renderArrivals(planning,active,delivered);
  const attentionSorted=sortedAttention(cleaned);
- const attentionHtml=attentionSorted.length?attentionSorted.slice(0,8).map(r=>{const eta=parseDateValue(r.eta);return "<div class='attentionRow'><p><strong>"+esc(r.reference||"One shipment")+"</strong> "+esc(attentionReason(r))+". <span class='attentionMeta'>"+esc((r.origin||"Origin not supplied")+" to "+(r.destination||"Destination not supplied")+(eta?", due "+fmtDay(eta):""))+"</span></p><button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(firstFixField(r))+"'>Fix</button></div>"}).join("")+(attentionSorted.length>8?"<p class='quiet'>And "+(attentionSorted.length-8)+" more in Data.</p>":""):"<p class='quiet'>Nothing needs your attention right now.</p>";
+ const attentionHtml=attentionSorted.length?attentionSorted.slice(0,8).map(r=>{const eta=parseDateValue(r.eta);const phrase=shiftDayPhrase(r);return "<div class='attentionRow'><p><strong>"+esc(r.reference||"One shipment")+"</strong> "+esc(attentionReason(r))+". <span class='attentionMeta'>"+esc((r.origin||"Origin not supplied")+" to "+(r.destination||"Destination not supplied")+(eta?", due "+fmtDay(eta):"")+(phrase?", "+phrase.charAt(0).toLowerCase()+phrase.slice(1):""))+"</span></p><button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(firstFixField(r))+"'>Fix</button></div>"}).join("")+(attentionSorted.length>8?"<p class='quiet'>And "+(attentionSorted.length-8)+" more in Data.</p>":""):"<p class='quiet'>Nothing needs your attention right now.</p>";
  document.getElementById("attentionList").innerHTML=attentionHtml;
  const planningAttention=document.getElementById("planningAttention");if(planningAttention)planningAttention.innerHTML=attentionHtml;
  document.getElementById("overviewPlanning").innerHTML=planning.length?planning.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No upcoming shipments yet.</p>";
@@ -1130,17 +1137,182 @@ function saveShipment(rowId,patch){
  cleaned[i]={...cleaned[i],...patch,_edited:true};
  recomputeIssues(cleaned[i]);const ok=persistRegister();render();refreshPlanning();refreshDocumentOptions(false);return ok;
 }
+/* SHIFT route risk, readiness, waiting time and data quality.
+   Plain rules from shipment data, weather and public reporting.
+   No AI claim. Shared by workspace and shipment pages. */
+function shiftEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shiftDay(v){
+ if(v==null||v==="")return null;
+ var x=String(v).trim(),m=/^(\d{4})-(\d{2})-(\d{2})/.exec(x);
+ if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ var d=new Date(x);if(isNaN(d.getTime()))return null;
+ return new Date(d.getFullYear(),d.getMonth(),d.getDate());
+}
+function shiftToday(today){var t=today?new Date(today):new Date();t.setHours(0,0,0,0);return t}
+function shiftDiffDays(a,b){return Math.round((a-b)/86400000)}
+function shiftFilled(r,k){return String((r&&r[k])||"").trim()!==""}
+function shiftStatus(r){return String((r&&r.status)||"").trim()}
+function shiftIsDelivered(r){return /delivered/i.test(shiftStatus(r))&&!/not delivered|undelivered|partially/i.test(shiftStatus(r))||!!shiftDay(r&&r.actualDelivery)}
+function shiftIsCancelled(r){return /cancelled|canceled/i.test(shiftStatus(r))&&!/not cancelled|not canceled/i.test(shiftStatus(r))}
+function shiftTrackingId(r){return String((r&&(r.tracking||r.container||r.awb||r.consignmentNumber||r.billOfLading||r.bookingReference))||"").trim()}
+function shiftDaysLate(r,today){
+ if(!r||shiftIsDelivered(r)||shiftIsCancelled(r))return null;
+ var eta=shiftDay(r.eta);if(!eta)return null;
+ var d=shiftDiffDays(shiftToday(today),eta);
+ return d>0?d:null;
+}
+function shiftWaitingDays(r,today){
+ if(!r||shiftIsDelivered(r)||shiftIsCancelled(r))return null;
+ var st=shiftStatus(r);
+ if(st&&!/not supplied|unknown/i.test(st))return null;
+ var base=shiftDay(r.plannedDeparture)||shiftDay(r.actualDeparture)||shiftDay(r.eta);
+ if(!base)return null;
+ var d=shiftDiffDays(shiftToday(today),base);
+ return d>0?d:null;
+}
+function shiftDayPhrase(r,today){
+ var late=shiftDaysLate(r,today);
+ if(late)return late+(late===1?" day late":" days late");
+ var wait=shiftWaitingDays(r,today);
+ if(wait)return "Waiting "+wait+(wait===1?" day":" days")+" for status";
+ return "";
+}
+var SHIFT_DOC_FIELDS=[["exporter","exporter"],["consignee","consignee"],["invoiceNumber","invoice number"],["goodsDescription","goods description"],["hsCode","HS code"],["quantity","quantity"],["totalValue","total value"],["packageCount","package count"],["grossWeight","gross weight"]];
+var SHIFT_CUSTOMS_FIELDS=[["exporter","exporter"],["consignee","consignee"],["hsCode","HS code"],["countryOfOrigin","country of origin"],["incoterms","Incoterms"]];
+function shiftReadiness(r){
+ r=r||{};
+ var docMissing=SHIFT_DOC_FIELDS.filter(function(f){return !shiftFilled(r,f[0])});
+ var customsMissing=SHIFT_CUSTOMS_FIELDS.filter(function(f){return !shiftFilled(r,f[0])});
+ var checks=[
+  {key:"bookingReference",label:"Booking reference",ok:shiftFilled(r,"bookingReference")||shiftFilled(r,"awb")||shiftFilled(r,"consignmentNumber"),fix:"bookingReference",missing:"booking reference"},
+  {key:"carrier",label:"Carrier",ok:shiftFilled(r,"carrier"),fix:"carrier",missing:"carrier"},
+  {key:"documents",label:"Documents ready",ok:docMissing.length===0,fix:docMissing.length?docMissing[0][0]:"invoiceNumber",missing:docMissing.length?"document fields: "+docMissing.map(function(f){return f[1]}).join(", "):""},
+  {key:"customs",label:"Customs fields",ok:customsMissing.length===0,fix:customsMissing.length?customsMissing[0][0]:"hsCode",missing:customsMissing.length?"customs fields: "+customsMissing.map(function(f){return f[1]}).join(", "):""},
+  {key:"tracking",label:"Tracking ID",ok:!!shiftTrackingId(r),fix:"tracking",missing:"tracking ID"}
+ ];
+ var missing=checks.filter(function(c){return !c.ok});
+ return {checks:checks,missing:missing,ready:missing.length===0};
+}
+function shiftDataQuality(rows,fields){
+ rows=rows||[];fields=fields||[];
+ if(!rows.length||!fields.length)return {percent:0,filled:0,total:0,missingByField:[],sentence:"No shipments loaded yet."};
+ var filled=0,total=rows.length*fields.length,counts={};
+ fields.forEach(function(k){counts[k]=0});
+ rows.forEach(function(r){fields.forEach(function(k){if(shiftFilled(r,k))filled++;else counts[k]++})});
+ var percent=Math.round(filled/total*100);
+ var missingByField=fields.filter(function(k){return counts[k]>0}).map(function(k){return {field:k,count:counts[k]}}).sort(function(a,b){return b.count-a.count||a.field.localeCompare(b.field)});
+ var labels={reference:"reference",carrier:"carrier",origin:"origin",destination:"destination",mode:"transport mode",status:"status",eta:"arrival date",plannedDeparture:"planned departure",actualDeparture:"actual departure",actualDelivery:"actual delivery",tracking:"tracking ID",container:"container number",billOfLading:"Bill of Lading",bookingReference:"booking reference",awb:"Air Waybill",consignmentNumber:"consignment number",trackingUrl:"tracking URL",vessel:"vessel",service:"service",exporter:"exporter",consignee:"consignee",notifyParty:"notify party",invoiceNumber:"invoice number",invoiceDate:"invoice date",goodsDescription:"goods description",hsCode:"HS code",quantity:"quantity",unit:"unit",unitValue:"unit value",currency:"currency",totalValue:"total value",incoterms:"Incoterms",packageCount:"package count",grossWeight:"gross weight",netWeight:"net weight",freightTerms:"freight terms",exporterAddress:"exporter address",consigneeAddress:"consignee address",notifyAddress:"notify address",poReference:"PO reference",paymentTerms:"payment terms",countryOfOrigin:"country of origin",marksNumbers:"marks and numbers",sealNumber:"seal number",volume:"volume",dangerousGoods:"dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"place of issue",signedBy:"signed by",cost:"freight cost"};
+ var top=missingByField.slice(0,3).map(function(m){return (labels[m.field]||m.field)+" missing on "+m.count+(m.count===1?" shipment":" shipments")});
+ var sentence="Data is "+percent+" percent complete across "+fields.length+" fields."+(top.length?" Missing most often: "+top.join(", ")+".":" Every field is filled.");
+ return {percent:percent,filled:filled,total:total,missingByField:missingByField,sentence:sentence};
+}
+function shiftCity(v){return String(v||"").split(",")[0].trim()}
+function shiftRouteRisk(r,signals,today){
+ r=r||{};signals=signals||{};
+ var ref=r.reference||"This shipment",dest=shiftCity(r.destination),origin=shiftCity(r.origin);
+ if(shiftIsDelivered(r))return {level:"Low",score:0,reasons:[ref+" has been delivered"+(dest?" in "+dest:"")+"."],next:"No route action needed. Keep the proof of delivery with the record.",offline:!!signals.offline};
+ if(shiftIsCancelled(r))return {level:"Low",score:0,reasons:[ref+" was cancelled."],next:"No route action needed.",offline:!!signals.offline};
+ var score=0,reasons=[],st=shiftStatus(r),eta=shiftDay(r.eta),now=shiftToday(today);
+ var late=shiftDaysLate(r,today);
+ if(/customs hold/i.test(st)){score+=3;reasons.push(ref+" is on customs hold"+(dest?" on its way to "+dest:"")+".")}
+ else if(/delay|late|breach/i.test(st)){score+=3;reasons.push(ref+" is marked delayed by the carrier status.")}
+ else if(/at risk/i.test(st)){score+=2;reasons.push(ref+" is marked at risk.")}
+ if(late){score+=late>=3?3:2;reasons.push("It is "+late+(late===1?" day":" days")+" late against the arrival date.")}
+ else if(eta){
+  var inDays=shiftDiffDays(eta,now);
+  if(inDays>=0&&inDays<=2)reasons.push("Arrival is due "+(inDays===0?"today":inDays===1?"tomorrow":"in "+inDays+" days")+(dest?" in "+dest:"")+".");
+  else if(inDays>2)reasons.push("Arrival is planned in "+inDays+" days"+(dest?" in "+dest:"")+".");
+ }else{score+=1;reasons.push("No arrival date is recorded, so the plan cannot be checked.")}
+ var wait=shiftWaitingDays(r,today);
+ if(wait){score+=2;reasons.push("It has been waiting "+wait+(wait===1?" day":" days")+" for a status update.")}
+ var core=[["reference","reference"],["origin","origin"],["destination","destination"],["carrier","carrier"]].filter(function(f){return !shiftFilled(r,f[0])});
+ if(core.length){score+=Math.min(2,core.length);reasons.push("Missing "+core.map(function(f){return f[1]}).join(", ")+" makes this shipment harder to chase.")}
+ if(!shiftTrackingId(r)){score+=1;reasons.push("No tracking ID is saved, so carrier updates cannot be matched yet.")}
+ var w=signals.weather;
+ if(w&&!w.missing){
+  var gust=Number(w.peakGust)||0,rain=Number(w.peakRain)||0,wind=Number(w.current&&w.current.wind_speed_10m)||0;
+  if(gust>=60){score+=2;reasons.push("Strong gusts near "+(dest||"the destination")+" are forecast in the next 24 hours, peak "+Math.round(gust)+" km/h.")}
+  else if(gust>=40||wind>=40){score+=1;reasons.push("Wind near "+(dest||"the destination")+" may slow handling, peak gust "+Math.round(Math.max(gust,wind))+" km/h.")}
+  if(rain>=80){score+=1;reasons.push("Heavy rain is likely near "+(dest||"the destination")+", highest chance "+Math.round(rain)+" percent.")}
+ }
+ var articles=Array.isArray(signals.articles)?signals.articles:[];
+ var places=[origin,dest].filter(Boolean).map(function(p){return p.toLowerCase()});
+ var hits=[];
+ articles.forEach(function(a){
+  var title=String((a&&a.title)||""),low=title.toLowerCase();
+  var placeHit=!places.length||places.some(function(p){return low.indexOf(p)>=0});
+  if(!placeHit&&!signals.placeSearched)return;
+  var strong=/strike|closure|closed|blockade|grounded/.test(low);
+  var weak=/congestion|delay|disruption|backlog|slowdown|queue/.test(low);
+  if(strong||weak)hits.push({title:title,strong:strong});
+ });
+ if(hits.length){
+  score+=Math.min(3,hits.reduce(function(n,h){return n+(h.strong?2:1)},0));
+  reasons.push("Public reporting mentions "+(hits[0].strong?"serious disruption":"congestion or delay")+" around this route: "+hits[0].title.replace(/\s+-\s+[^-]+$/,"")+".");
+ }
+ var level=score>=4?"High":score>=2?"Watch":"Low";
+ var next=level==="High"?"Ask the carrier for a revised arrival date today, and warn the receiving team to plan around a change.":
+  level==="Watch"?"Check the next carrier update and keep the receiving team aware the date could move.":
+  "Nothing on this route needs action right now. Check again when the carrier updates the status.";
+ if(signals.offline)reasons.push("Weather and reporting could not be loaded, so this check uses shipment data only.");
+ return {level:level,score:score,reasons:reasons,next:next,offline:!!signals.offline};
+}
+function shiftRiskHtml(r,assessment){
+ return "<p class='riskLevel'>Route risk: <strong>"+shiftEsc(assessment.level)+"</strong></p>"+
+  assessment.reasons.map(function(x){return "<p>"+shiftEsc(x)+"</p>"}).join("")+
+  "<p>"+shiftEsc(assessment.next)+"</p>";
+}
+async function shiftFetchJsonCached(url,cacheKey){
+ try{
+  var hit=sessionStorage.getItem(cacheKey);
+  if(hit)return JSON.parse(hit);
+ }catch(e){}
+ var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+ var timer=ctrl?setTimeout(function(){ctrl.abort()},12000):null;
+ try{
+  var res=await fetch(url,ctrl?{signal:ctrl.signal}:undefined);
+  var data=await res.json().catch(function(){return null});
+  if(!res.ok)throw new Error("unavailable");
+  try{sessionStorage.setItem(cacheKey,JSON.stringify(data))}catch(e){}
+  return data;
+ }finally{if(timer)clearTimeout(timer)}
+}
+async function shiftAssessRoute(r){
+ var dest=shiftCity(r&&r.destination),origin=shiftCity(r&&r.origin);
+ var signals={},offline=false;
+ var jobs=[];
+ if(dest)jobs.push(shiftFetchJsonCached("/api/intelligence?type=weather&place="+encodeURIComponent(dest),"shift-risk-weather-"+dest.toLowerCase()).then(function(d){signals.weather=(d.locations||[])[0]||null}).catch(function(){offline=true}));
+ var places=[origin,dest].filter(Boolean).join(" ");
+ if(places)jobs.push(shiftFetchJsonCached("/api/intelligence?type=news&q="+encodeURIComponent(places+" port congestion strike closure delay disruption shipping"),"shift-risk-news-"+places.toLowerCase()).then(function(d){signals.articles=d.articles||[]}).catch(function(){offline=true}));
+ await Promise.all(jobs);
+ signals.offline=offline&&!signals.weather&&!signals.articles;
+ if(offline&&!signals.offline)signals.offline=false;
+ return shiftRouteRisk(r,signals);
+}
+
+async function fillRouteRisk(rows,articles){
+ for(const r of rows){
+  const el=document.querySelector("[data-risk-row='"+CSS.escape(String(r._rowId||r.reference||""))+"']");
+  if(!el)continue;
+  const dest=shiftCity(r.destination);let weather=null,offline=false;
+  if(dest){try{const d=await shiftFetchJsonCached("/api/intelligence?type=weather&place="+encodeURIComponent(dest),"shift-risk-weather-"+dest.toLowerCase());weather=(d.locations||[])[0]||null}catch(e){offline=true}}
+  const assessment=shiftRouteRisk(r,{weather:weather,articles:articles||[],placeSearched:true,offline:offline&&!(articles||[]).length});
+  el.innerHTML="<h4>Route risk, "+esc(r.reference||"shipment")+"</h4>"+shiftRiskHtml(r,assessment);
+ }
+}
 function refreshPlanning(){
  const list=$("planningList"),schedule=$("planningSchedule"),readiness=$("readinessList");if(!list)return;
  const rows=cleaned.filter(r=>stageOf(r)==="planning").sort((a,b)=>(parseShiftDate(a.plannedDeparture)?.getTime()||Infinity)-(parseShiftDate(b.plannedDeparture)?.getTime()||Infinity));
- const row=r=>"<button class='shipmentRow' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' type='button'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Not assigned")+"</span><span class='shipDate'>"+esc(r.plannedDeparture?displayDate(r.plannedDeparture):"Not scheduled")+"</span><span class='shipState'>"+(r.plannedDeparture?"Scheduled":"Needs date")+"</span></button>";
+ const row=r=>{const ready=shiftReadiness(r).ready;return "<button class='shipmentRow' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' type='button'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Not assigned")+"</span><span class='shipDate'>"+esc(r.plannedDeparture?displayDate(r.plannedDeparture):"Not scheduled")+"</span><span class='shipState'>"+(ready?"Ready to depart":"Not ready")+"</span></button>"};
  list.innerHTML=rows.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned departure</span><span>Readiness</span></div>"+rows.map(row).join(""):"<p class='quiet'>No upcoming shipments.</p>";
  if($("planningViewCount"))$("planningViewCount").textContent=rows.length+" shipment"+(rows.length===1?"":"s");
  const dated=rows.filter(r=>r.plannedDeparture);
- schedule.innerHTML=dated.length?dated.map(r=>"<button type='button' class='scheduleItem' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='scheduleDate'>"+esc(displayDate(r.plannedDeparture))+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span></button>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";
- const checks=[["plannedDeparture","planned departure"],["origin","origin"],["destination","destination"],["carrier","carrier"]];
- const incomplete=rows.map(r=>({r,missing:checks.filter(([k])=>!String(r[k]||"").trim()).map(x=>x[1])})).filter(x=>x.missing.length);
- readiness.innerHTML=incomplete.length?incomplete.map(x=>"<div class='readinessItem'><strong>"+esc(x.r.reference||"No reference")+"</strong><div class='readinessText'>"+esc((x.r.origin||"?")+" → "+(x.r.destination||"?"))+"<span>Missing: "+esc(x.missing.join(", "))+"</span><button type='button' data-shipment-ref='"+esc(x.r.reference)+"' data-source-row='"+esc(x.r.sourceRow||"")+"' data-row-id='"+esc(x.r._rowId||"")+"'>Complete shipment details</button></div></div>").join(""):"<p class='quiet'>All listed planning fields are complete.</p>";
+ schedule.innerHTML=dated.length?dated.map(r=>"<button type='button' class='scheduleItem' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='scheduleDate'>"+esc(displayDate(r.plannedDeparture))+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span></button>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";
+ readiness.innerHTML=rows.length?rows.map(r=>{
+  const check=shiftReadiness(r);
+  const lines=check.checks.map(c=>c.ok?"<span>"+esc(c.label)+", done.</span>":"<span>Missing "+esc(c.missing)+".<button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(c.fix)+"'>Fix</button></span>").join("");
+  return "<div class='readinessItem'><strong>"+esc(r.reference||"No reference")+"</strong><div class='readinessText'>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"<span>"+(check.ready?"Ready to depart.":"Not ready to depart yet.")+"</span>"+lines+"</div></div>";
+ }).join(""):"<p class='quiet'>No upcoming shipments to review.</p>";
 }
 const DOC_TYPES={
  invoice:{title:"COMMERCIAL INVOICE",sub:"INVOICE",fields:[["exporter","Seller"],["exporterAddress","Seller address"],["consignee","Buyer"],["consigneeAddress","Buyer address"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["poReference","PO / contract reference"],["goodsDescription","Goods description"],["hsCode","HS code"],["countryOfOrigin","Country of origin"],["quantity","Quantity"],["unit","Unit"],["unitValue","Unit price"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms and named place"],["origin","Port of loading"],["destination","Port of discharge"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["paymentTerms","Payment terms"],["signedBy","Signed by"]]},
@@ -1428,8 +1600,8 @@ function setupRouteUpdates(){
    }).join("");
    const terms=userTerm.toLowerCase().split(/\s+/).filter(x=>x.length>2);
    const related=cleaned.filter(r=>{const hay=[r.origin,r.destination,r.carrier,r.vessel,r.service].join(" ").toLowerCase();return terms.length&&terms.some(t=>hay.includes(t))});
-   const relatedMarkup=related.length?"<section class='intelRelated'><h4>Your shipments on this route</h4>"+related.slice(0,8).map(r=>"<button type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><strong>"+esc(r.reference||"Shipment")+"</strong><span>"+esc((r.origin||"?")+" → "+(r.destination||"?"))+"</span></button>").join("")+"<p>These match the place you searched. That does not confirm a report affects them.</p></section>":"";
-   results.innerHTML=articleMarkup+relatedMarkup;
+   const relatedMarkup=related.length?"<section class='intelRelated'><h4>Your shipments on this route</h4>"+related.slice(0,8).map((r,i)=>"<button type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><strong>"+esc(r.reference||"Shipment")+"</strong><span>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span></button>"+(i<3?"<div class='riskBlock' data-risk-row='"+esc(r._rowId||r.reference||"")+"'><p class='quiet'>Checking route risk for "+esc(r.reference||"this shipment")+".</p></div>":"")).join("")+"<p>These match the place you searched. That does not confirm a report affects them.</p></section>":"";
+   results.innerHTML=articleMarkup+relatedMarkup;fillRouteRisk(related.slice(0,3),articles);
   }catch(e){results.innerHTML="<p class='quiet'>Reporting could not be loaded right now. Check the connection and try again.</p>"}
  }
  $("intelSearchButton").onclick=()=>searchIntel();
