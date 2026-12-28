@@ -456,7 +456,7 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .docSwitch button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 18px 10px 0;margin-right:26px;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f;cursor:pointer}
 .docSwitch button.active{color:#293128;border-bottom-color:#354a35}
 #view-documents [hidden]{display:none!important}
-.tplWorkspace{display:grid;grid-template-columns:1.2fr .8fr;gap:42px;align-items:start}
+.tplWorkspace{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}.tplPreviewWrap{position:sticky;top:18px}.tplZoom{display:flex;gap:8px;align-items:center;margin:0 0 10px}.tplZoom button{border:1px solid #cfd5cb;background:#fff;padding:7px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;color:#293128}.tplPreview{max-height:82vh}.tplLive{width:100%}.tplOverlay span{font-size:12px}
 .tplDownloadRow{margin:22px 0 6px}
 .tplChangeRow{margin:0 0 14px}
 .tplChangeRow button{background:none;border:0;padding:0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline;margin-right:22px}
@@ -573,7 +573,7 @@ body.workspace-page .viewIntro p,body.workspace-page .quiet,body.workspace-page 
 .readinessText .fixLink{margin-left:8px}
 .sourceActions{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
 .sourceAction{background:none;border:0;border-bottom:1px solid #20251f;color:#20251f;padding:6px 0;font-size:14px;font-weight:600;cursor:pointer}
-.tableScroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tableScroll{overflow:auto;-webkit-overflow-scrolling:touch;max-height:72vh;border:1px solid #e2e6df}.tableScroll thead th{position:sticky;top:0;background:#f4f2ea;z-index:2}.tableScroll td:first-child,.tableScroll th:first-child{position:sticky;left:0;background:#fbfaf6;z-index:1}.tableScroll thead th:first-child{z-index:3}.dataInput{width:130px}
 .dataInput{width:150px;background:transparent;border:0;border-bottom:1px solid #d9ded5;color:#20251f;padding:6px 2px;font-size:13px}
 .dataInput:focus{outline:0;border-bottom-color:#20251f;background:#fff}
 .docSheet{aspect-ratio:auto;min-height:520px}
@@ -691,7 +691,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <button type="button" id="toggleMatched" class="tplToggle" aria-expanded="false" hidden>Show matched fields</button>
 <div id="templateMatched" class="templateMapping" hidden></div>
 </div>
-<div id="templatePreview" class="tplPreview"></div>
+<div class="tplPreviewWrap"><div class="tplZoom"><button type="button" id="tplZoomOut">Zoom out</button><button type="button" id="tplZoomIn">Zoom in</button></div><div id="templatePreview" class="tplPreview"></div></div>
 </div>
 <div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download</button></div>
 </div>
@@ -1065,7 +1065,7 @@ function render(){
   var dataVisibleTotal=rows.length;document.getElementById("tbody").innerHTML=rows.length?rows.slice(0,dataLimit).map(r=>"<tr><td>"+esc(r.reference||"Not supplied")+"</td><td>"+esc((r.origin||"?")+" to "+(r.destination||"?"))+"</td><td>"+esc(r.status||"Not supplied")+"</td><td class='issue'>"+esc(attentionReason(r))+"</td><td><button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(firstFixField(r))+"'>Fix</button></td></tr>").join(""):"<tr><td colspan='5'>Nothing needs attention right now.</td></tr>";
  }else{
   document.getElementById("thead").innerHTML="<tr>"+dataCols.map(k=>"<th>"+esc(colLabel(k))+"</th>").join("")+"</tr>";
-  var dataVisibleTotal=visibleCleaned.length;document.getElementById("tbody").innerHTML=visibleCleaned.slice(0,dataLimit).map(r=>"<tr data-row-id='"+esc(r._rowId||"")+"'>"+dataCols.map(k=>{
+  var dataVisibleTotal=visibleCleaned.length;document.getElementById("tbody").innerHTML=!visibleCleaned.length?"<tr><td colspan='8'>No shipments match. Clear the search or load sample data from Overview.</td></tr>":visibleCleaned.slice(0,dataLimit).map(r=>"<tr data-row-id='"+esc(r._rowId||"")+"'>"+dataCols.map(k=>{
    const v=k==="mode"&&r[k]?titleCaseMode(r[k]):(r[k]||"");
    if(dataEditing)return "<td><input class='dataInput' data-edit-field='"+k+"' data-row-id='"+esc(r._rowId||"")+"' type='"+(DATE_FIELDS.includes(k)?"date":"text")+"' value='"+esc(DATE_FIELDS.includes(k)?isoDateValue(r[k]):v)+"' aria-label='"+esc(colLabel(k)+" for "+(r.reference||"shipment"))+"'></td>";
    return "<td>"+esc(DATE_FIELDS.includes(k)&&r[k]?displayDate(r[k]):(v||""))+"</td>";
@@ -2095,7 +2095,7 @@ function refillValues(){
  tpl.placeholders.forEach(p=>{tpl.values[p]=row?fmtVal(row,tpl.mapping[p]):""});
 }
 function matchedCount(){return tpl?tpl.placeholders.filter(p=>!isCheck(p)).length:0}
-let tplPaintToken=0;
+let tplPaintToken=0,tplZoom=100;function applyTplZoom(){const live=document.querySelector(".tplLive");if(live)live.style.width=tplZoom+"%";const t=document.querySelector(".tplTextPreview");if(t)t.style.fontSize=(14*tplZoom/100)+"px"}
 function overlayHtml(){
  const pg=tpl.pdfPage;if(!pg)return "";
  const items=[];
@@ -2125,7 +2125,7 @@ async function paintPdfPreview(){
   const pdfjs=await ensurePdfJs();
   const doc=await pdfjs.getDocument({data:new Uint8Array(mine.buffer.slice(0))}).promise;
   const page=await doc.getPage(1);
-  const vp=page.getViewport({scale:1.6});
+  const baseVp=page.getViewport({scale:1});const cw=Math.max(pre.clientWidth||700,700);const vp=page.getViewport({scale:(cw/baseVp.width)*2});
   if(token!==tplPaintToken||tpl!==mine)return;
   const canvas=pre.querySelector("canvas");if(!canvas)return;
   canvas.width=vp.width;canvas.height=vp.height;
@@ -2133,7 +2133,7 @@ async function paintPdfPreview(){
   if(ctx)await page.render({canvasContext:ctx,viewport:vp}).promise;
   if(tpl!==mine)return;
   mine.previewPainted=true;mine.previewPainting=false;
-  const ov=pre.querySelector(".tplOverlay");if(ov)ov.innerHTML=overlayHtml();
+  const ov=pre.querySelector(".tplOverlay");if(ov)ov.innerHTML=overlayHtml();applyTplZoom();
  }catch(e){
   mine.previewPainting=false;if(tpl===mine)pre.innerHTML="<div class='tplPreviewEmpty'>Preview could not load.</div>";
  }
@@ -2150,7 +2150,7 @@ function renderPreview(){
  }else{
   pre.innerHTML="<div class='tplPreviewEmpty'>No blanks found in this template.</div>";
  }
- const fill=$id("fillTemplate");if(fill)fill.disabled=!(tpl.placeholders.length&&row);
+ const fill=$id("fillTemplate");if(fill)fill.disabled=!(tpl.placeholders.length&&row);const zi=$id("tplZoomIn"),zo=$id("tplZoomOut");if(zi&&!zi.onclick)zi.onclick=()=>{tplZoom=Math.min(300,tplZoom+25);applyTplZoom()};if(zo&&!zo.onclick)zo.onclick=()=>{tplZoom=Math.max(50,tplZoom-25);applyTplZoom()};
  const meta=$id("templateMeta");
  if(meta&&tpl.placeholders.length)meta.textContent=tpl.placeholders.length+" blank"+(tpl.placeholders.length===1?"":"s")+" found. "+matchedCount()+" matched.";
 }
