@@ -456,7 +456,7 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .docSwitch button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 18px 10px 0;margin-right:26px;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f;cursor:pointer}
 .docSwitch button.active{color:#293128;border-bottom-color:#354a35}
 #view-documents [hidden]{display:none!important}
-.tplWorkspace{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}.tplPreviewWrap{position:sticky;top:18px}.tplZoom{display:flex;gap:8px;align-items:center;margin:0 0 10px}.tplZoom button{border:1px solid #cfd5cb;background:#fff;padding:7px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;color:#293128}.tplPreview{max-height:82vh}.tplLive{width:100%}
+.tplWorkspace{display:grid;grid-template-columns:.65fr 1.35fr;gap:28px;align-items:start}.tplPreviewWrap{position:sticky;top:18px}.tplZoom{display:flex;gap:8px;align-items:center;margin:0 0 10px}.tplZoom button{border:1px solid #cfd5cb;background:#fff;padding:7px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;color:#293128}.tplPreview{max-height:82vh}.tplLive{width:100%}
 .tplDownloadRow{margin:22px 0 6px}
 .tplChangeRow{margin:0 0 14px}
 .tplChangeRow button{background:none;border:0;padding:0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline;margin-right:22px}
@@ -1765,7 +1765,7 @@ function labelTokens(s){
  const raw=String(s||"").replace(/([a-z])([A-Z])/g,"$1 $2").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
  return raw.map(w=>ABBR[w]||w).filter(w=>!STOP.has(w));
 }
-const TPL_BLOCK=new Set(["scac","codamt","codamount","cod","thirdpartyfreightchargesbillto","thirdparty","billto","sid","cid","locationno","palletslip","nmfc","class","type","hmx"]);
+const TPL_BLOCK=new Set(["scac","codamt","codamount","cod","thirdpartyfreightchargesbillto","thirdparty","billto","feeterms","carriersignature","driversignature","sid","cid","locationno","palletslip","nmfc","class","type","hmx"]);
 function autoMapInfo(ph){
  const n=norm(ph);
  if(TPL_BLOCK.has(n))return{key:"",conf:"none"};
@@ -2006,7 +2006,7 @@ function detectPdfLabels(pages){
     const nextItem=line.items.find(it=>it.x>endX+8);
     const rightLimit=nextItem?nextItem.x-8:pg.width-36;
     const blocky=/address|description|instructions|ship from|ship to|consignee|shipper|notify|goods|commodity/i.test(name);
-    add(name,pg,x,line.y,endX,rightLimit-endX-10,blocky||(rightLimit-endX)<110,/commodity|description/i.test(name)?30:13);
+    add(name,pg,x,line.y,endX,rightLimit-endX-10,blocky||(rightLimit-endX)<110,/commodity|description/i.test(name)?36:13);
    }
    // 2. Label with an underscore or dotted blank after it.
    const blankRe=/([A-Z#][A-Za-z0-9 /()#&_-]{1,46}?)\s+(?:_{2,}|\.{3,})/g;
@@ -2029,14 +2029,20 @@ function detectPdfLabels(pages){
     const shortLabel=name.split(/\s+/).length<=5&&name.length<=40&&/^[A-Z#]/.test(name)&&!/^\d/.test(name);
     if(!shortLabel)continue;
     if(known&&(rightSpace>40||gapBelow>=15)){
-     add(name,pg,it.x,line.y,endX,rightSpace-10,rightSpace<110||/description|commodity|ship from|ship to/i.test(name),/commodity|description/i.test(name)?30:13);
+     add(name,pg,it.x,line.y,endX,rightSpace-10,(isHeaderRow&&!/date|signature/i.test(name))||rightSpace<110||/description|commodity|ship from|ship to/i.test(name),/commodity|description/i.test(name)?36:(isHeaderRow?20:13));
     }else if(isHeaderRow&&rightSpace>4){
-     add(name,pg,it.x,line.y,endX,Math.max(56,it.w+rightSpace-6),true,14);
+     add(name,pg,it.x,line.y,endX,Math.max(56,it.w+rightSpace-6),true,20);
     }else if(gapBelow>=20&&rightSpace>110&&(autoMap(name)||name.split(/\s+/).length<=3)){
      add(name,pg,it.x,line.y,endX,rightSpace-10,false,13);
     }
    }
   }
+ }
+ const placed=found.filter(l=>l.below).sort((a,b)=>(b.y-b.dy)-(a.y-a.dy));
+ for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++){
+  const a=placed[i],b=placed[j];
+  const ax2=a.x+Math.min(a.width,240),bx2=b.x+Math.min(b.width,240);
+  if(a.page===b.page&&Math.abs(a.x-b.x)<24&&Math.abs((a.y-a.dy)-(b.y-b.dy))<13)b.dy+=13;
  }
  return found.slice(0,60);
 }
@@ -2096,7 +2102,7 @@ function refillValues(){
  tpl.placeholders.forEach(p=>{tpl.values[p]=row?fmtVal(row,tpl.mapping[p]):""});
 }
 function matchedCount(){return tpl?tpl.placeholders.filter(p=>!isCheck(p)).length:0}
-let tplPaintToken=0,tplZoom=100;function applyTplZoom(){const live=document.querySelector(".tplLive");if(live)live.style.width=tplZoom+"%";const t=document.querySelector(".tplTextPreview");if(t)t.style.fontSize=(14*tplZoom/100)+"px"}
+let tplPaintToken=0,tplZoom=125;function applyTplZoom(){const live=document.querySelector(".tplLive");if(live)live.style.width=tplZoom+"%";const t=document.querySelector(".tplTextPreview");if(t)t.style.fontSize=(14*tplZoom/100)+"px"}
 function overlayHtml(){
  const pg=tpl.pdfPage;if(!pg)return "";
  const items=[];
@@ -2117,7 +2123,7 @@ function overlayHtml(){
  }
  return items.map(it=>{
   const fit=it.w/4.7*(it.lines||1);
-  const pt=Math.max(6,Math.min(8.5,8.5*fit/Math.max(it.v.length,1)));
+  const pt=Math.max(6.5,Math.min(9.5,9.5*fit/Math.max(it.v.length,1)));
   const fs=(pt/pg.width*100).toFixed(3);
   return "<span style='left:"+(it.x/pg.width*100)+"%;top:"+((1-it.y/pg.height)*100)+"%;width:"+(it.w/pg.width*100)+"%;font-size:"+fs+"cqw'>"+esc(it.v)+"</span>";
  }).join("");
