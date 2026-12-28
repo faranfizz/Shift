@@ -1732,7 +1732,7 @@ window.addEventListener("pageshow",()=>{
 <div class="toast" id="toast" role="status"></div><script>
 (function(){
 const TPL_FIELDS=[["reference","Reference"],["carrier","Carrier"],["origin","Origin"],["destination","Destination"],["mode","Mode"],["status","Status"],["eta","ETA"],["plannedDeparture","Planned departure (ETD)"],["actualDeparture","Actual departure"],["actualDelivery","Actual delivery"],["tracking","Tracking ID"],["container","Container"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["vessel","Vessel"],["service","Voyage / service / flight"],["exporter","Exporter / shipper"],["exporterAddress","Exporter address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["volume","Volume"],["sealNumber","Seal number"],["marksNumbers","Marks and numbers"],["countryOfOrigin","Country of origin"],["poReference","PO reference"],["paymentTerms","Payment terms"],["freightTerms","Freight terms"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["cost","Cost"],["siCutoff","SI cutoff"],["vgmCutoff","VGM cutoff"],["cargoCutoff","Cargo cutoff"],["documentCutoff","Document cutoff"],["lastFreeDay","Last free day"],["freeTimeDays","Free time days"],["exceptionOwner","Owner"],["nextAction","Next action"],["__today","Today date"],["","Leave blank"]];
-const SYN={shipper:"exporter",seller:"exporter",supplier:"exporter",buyer:"consignee",receiver:"consignee",customer:"consignee",bol:"billOfLading",bl:"billOfLading",billoflading:"billOfLading",airwaybill:"awb",etd:"plannedDeparture",departure:"plannedDeparture",arrival:"eta",voyage:"service",flight:"service",goods:"goodsDescription",description:"goodsDescription",commodity:"goodsDescription",hs:"hsCode",weight:"grossWeight",value:"totalValue",amount:"totalValue",packages:"packageCount",pieces:"packageCount",seal:"sealNumber",incoterm:"incoterms",date:"__today",today:"__today",pol:"origin",pod:"destination",portofloading:"origin",portofdischarge:"destination",booking:"bookingReference",trackingid:"tracking",containernumber:"container",lfd:"lastFreeDay",lastfreeday:"lastFreeDay",consigneeaddress:"consigneeAddress",shipperaddress:"exporterAddress",notify:"notifyParty",invoiceno:"invoiceNumber",invoicenumber:"invoiceNumber",grosswt:"grossWeight",netwt:"netWeight",cbm:"volume",qty:"quantity"};
+const SYN={shipper:"exporter",seller:"exporter",supplier:"exporter",buyer:"consignee",receiver:"consignee",customer:"consignee",bol:"billOfLading",bl:"billOfLading",billoflading:"billOfLading",airwaybill:"awb",etd:"plannedDeparture",departure:"plannedDeparture",arrival:"eta",voyage:"service",flight:"service",goods:"goodsDescription",description:"goodsDescription",commodity:"goodsDescription",hs:"hsCode",weight:"grossWeight",value:"totalValue",amount:"totalValue",packages:"packageCount",pieces:"packageCount",seal:"sealNumber",incoterm:"incoterms",date:"__today",today:"__today",pol:"origin",pod:"destination",portofloading:"origin",portofdischarge:"destination",booking:"bookingReference",trackingid:"tracking",containernumber:"container",lfd:"lastFreeDay",lastfreeday:"lastFreeDay",consigneeaddress:"consigneeAddress",shipperaddress:"exporterAddress",notify:"notifyParty",invoiceno:"invoiceNumber",invoicenumber:"invoiceNumber",grosswt:"grossWeight",netwt:"netWeight",cbm:"volume",qty:"quantity",shipfrom:"exporter",shipto:"consignee",billofladingno:"billOfLading",bolno:"billOfLading",carriername:"carrier",sealnumber:"sealNumber",sealnumbers:"sealNumber",customerorderno:"poReference",customerordernumber:"poReference",pkgs:"packageCount",numberofpackages:"packageCount",commoditydescription:"goodsDescription",descriptionofgoods:"goodsDescription",specialinstructions:"nextAction",thirdpartyfreightchargesbillto:"notifyParty",additionalshipperinfo:"exporterAddress",placeofreceipt:"origin",placeofdelivery:"destination",markandnumbers:"marksNumbers",marksnumbers:"marksNumbers",measurement:"volume",freight:"freightTerms",freightchargeterms:"freightTerms",prono:"tracking",trailerno:"consignmentNumber",pickupdate:"plannedDeparture",shippersignature:"signedBy",codamt:"totalValue",declaredvalue:"totalValue",scac:"carrier"};
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 function autoMap(ph){
  const n=norm(ph);
@@ -1836,8 +1836,94 @@ function xmlToText(x){
  return x.replace(/<\/w:p>/g,"\n").replace(/<\/si>/g,"\n").replace(/<\/row>/g,"\n").replace(/<w:tab[^>]*\/>/g," ").replace(/<[^>]+>/g,"")
   .replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,"&");
 }
+async function ensurePdfJs(){
+ if(!window.pdfjsLib){await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"}
+ return window.pdfjsLib;
+}
+const PDF_LABELS=[
+ ["Third Party Freight Charges - Bill To","notifyParty"],["Additional Shipper Info","exporterAddress"],
+ ["Bill of Lading No","billOfLading"],["Bill of Lading Number","billOfLading"],["BOL Number","billOfLading"],["B/L No","billOfLading"],
+ ["Port of Loading","origin"],["Port of Discharge","destination"],["Place of Receipt","origin"],["Place of Delivery","destination"],
+ ["Marks and Numbers","marksNumbers"],["Marks & Numbers","marksNumbers"],["Number of Packages","packageCount"],
+ ["Description of Goods","goodsDescription"],["Commodity Description","goodsDescription"],["Customer Order No","poReference"],
+ ["Customer Order Number","poReference"],["Special Instructions","nextAction"],["Freight Charge Terms","freightTerms"],
+ ["Seal Number(s)","sealNumber"],["Seal Number","sealNumber"],["Carrier Name","carrier"],["Ship From","exporter"],["Ship To","consignee"],
+ ["Notify Party","notifyParty"],["Gross Weight","grossWeight"],["Net Weight","netWeight"],["Trailer No","consignmentNumber"],
+ ["Pro No","tracking"],["SCAC","carrier"],["Pickup Date","plannedDeparture"],["Shipper Signature","signedBy"],["COD Amt","totalValue"],["# Pkgs","packageCount"],
+ ["Shipper","exporter"],["Consignee","consignee"],["Notify","notifyParty"],["Vessel","vessel"],["Voyage","service"],
+ ["Container","container"],["Seal","sealNumber"],["Booking","bookingReference"],["Carrier","carrier"],["Freight","freightTerms"],
+ ["Measurement","volume"],["Packages","packageCount"],["Weight","grossWeight"],["Goods","goodsDescription"],["Date","__today"]
+];
+function detectPdfLabels(pages){
+ const found=[],seen=new Set();
+ for(const pg of pages){
+  const items=pg.items.filter(i=>i.str&&i.str.trim()).map(i=>({str:i.str.trim(),x:i.transform[4],y:i.transform[5],w:i.width||0,h:i.height||10}));
+  const lines=[];
+  for(const it of items.sort((a,b)=>b.y-a.y||a.x-b.x)){
+   let line=lines.find(l=>Math.abs(l.y-it.y)<=3);
+   if(!line){line={y:it.y,items:[]};lines.push(line)}
+   line.items.push(it);
+  }
+  for(const line of lines){
+   line.items.sort((a,b)=>a.x-b.x);
+   let text="",spans=[];
+   for(const it of line.items){
+    if(text&&!text.endsWith(" "))text+=" ";
+    spans.push({it,start:text.length,end:text.length+it.str.length});
+    text+=it.str;
+   }
+   const lower=text.toLowerCase();const claimed=[];
+   for(const [label,key] of PDF_LABELS){
+    let idx=lower.indexOf(label.toLowerCase());
+    while(idx>=0){
+     const before=idx===0?" ":lower[idx-1],after=lower[idx+label.length]||" ";
+     if(!/[a-z0-9]/.test(before)&&!/[a-z0-9]/.test(after)&&!claimed.some(c=>idx<c[1]&&idx+label.length>c[0])){
+      const name=label.replace(/\s+/g," ");
+      const id=norm(name);
+      if(!seen.has(id)){
+       const span=spans.find(sp=>idx>=sp.start&&idx<sp.end)||spans[0];
+       const span2=spans.find(sp=>idx+label.length>sp.start&&idx+label.length<=sp.end)||span;
+       const frac=span.it.str.length?Math.max(0,(idx-span.start)/span.it.str.length):0;
+       const x=span.it.x+span.it.w*frac;
+       const frac2=span2.it.str.length?Math.min(1,(idx+label.length-span2.start)/span2.it.str.length):1;
+       const endX=span2.it.x+span2.it.w*frac2;
+       let rest=text.slice(idx+label.length).replace(/^[\s:\-]+/,"").trim();
+       for(const [other] of PDF_LABELS)rest=rest.replace(new RegExp(other.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi")," ");
+       rest=rest.replace(/\b(FOB|Prepaid|Collect|3rd Party|BARCODE SPACE|Location No|SID#|CID#|SCAC|Pro No|Master BOL|w\/attached underlying BOLs|Customer Order Information|Carrier Information|LTL Only|NMFC|Class|No\.|H\.M\.|\(X\)|\(Y\/N\)|Pallet\/Slip|Handling Unit|Package|QTY|TYPE|Totals)\b/gi," ").replace(/[^A-Za-z0-9]/g," ").trim();
+       const next=line.items.find(it=>it.x>endX+8);
+       const rightLimit=next?next.x-8:pg.width-36;
+       if(!rest||rest.length<4){
+        claimed.push([idx,idx+label.length]);seen.add(id);
+        found.push({name,key,page:pg.page,x,y:line.y,endX,width:Math.max(90,rightLimit-endX-10),below:(rightLimit-endX)<110||["Ship From","Ship To","Consignee","Shipper","Notify Party","Third Party Freight Charges - Bill To","Special Instructions","Commodity Description","Description of Goods","Additional Shipper Info","Customer Order No","# Pkgs","Weight","Commodity Description"].includes(name),dy:name==="Commodity Description"?58:13});
+       }
+      }
+     }
+     idx=lower.indexOf(label.toLowerCase(),idx+label.length);
+    }
+   }
+  }
+ }
+ return found;
+}
+async function extractPdfTemplate(buffer){
+ const {PDFDocument}=await ensurePdf();
+ const pdf=await PDFDocument.load(buffer);
+ const fields=pdf.getForm().getFields().map(f=>f.getName()).filter(Boolean);
+ if(fields.length)return{placeholders:fields,previewText:fields.map(f=>f+": ____").join("\n"),pdfMode:"form"};
+ const pdfjs=await ensurePdfJs();
+ const doc=await pdfjs.getDocument({data:new Uint8Array(buffer.slice(0))}).promise;
+ const pages=[];
+ for(let n=1;n<=doc.numPages;n++){
+  const page=await doc.getPage(n);
+  const vp=page.getViewport({scale:1});
+  const tc=await page.getTextContent();
+  pages.push({page:n-1,width:vp.width,height:vp.height,items:tc.items});
+ }
+ const labels=detectPdfLabels(pages);
+ return{placeholders:labels.map(l=>l.name),previewText:labels.map(l=>l.name+": ____").join("\n"),pdfLabels:labels,pdfMode:"printable"};
+}
 async function extractTemplate(ext,buffer,text){
- if(ext==="pdf"){const {PDFDocument}=await ensurePdf();const pdf=await PDFDocument.load(buffer);const fields=pdf.getForm().getFields().map(f=>f.getName());return{placeholders:fields,previewText:fields.length?fields.map(f=>f+": ____").join("\n"):""}}
+ if(ext==="pdf")return extractPdfTemplate(buffer);
  if(ext==="docx"||ext==="xlsx"){
   const JSZip=await ensureZip();const zip=await JSZip.loadAsync(buffer);let all="";
   const names=Object.keys(zip.files).filter(n=>/^(word|xl)\/.*\.xml$/.test(n)&&!/styles|theme|fontTable|settings/.test(n));
@@ -1878,7 +1964,7 @@ async function setTemplate(name,buffer,savedMapping){
  try{found=await extractTemplate(ext,buffer,text)}catch(e){status("Could not read "+name+". "+e.message);if(detail)detail.hidden=true;return false}
  const placeholders=found.placeholders;
  const mapping={};placeholders.forEach(p=>mapping[p]=(savedMapping&&savedMapping[p]!==undefined)?savedMapping[p]:autoMap(p));
- tpl={name,ext,buffer,text,placeholders,mapping,previewText:found.previewText};
+ tpl={name,ext,buffer,text,placeholders,mapping,previewText:found.previewText,pdfLabels:found.pdfLabels||null,pdfMode:found.pdfMode||null};
  if(detail)detail.hidden=false;
  const nameEl=$id("templateName");if(nameEl)nameEl.textContent=name;
  const meta=$id("templateMeta");
@@ -1889,7 +1975,7 @@ async function setTemplate(name,buffer,savedMapping){
  if(placeholders.length){
   status("Template ready. Check the matching, pick a shipment, then Fill template.");
  }else{
-  status("No blanks found in "+name+". Add blanks like [Consignee], {Consignee} or a line that says Consignee: ____ and upload again.");
+  status(ext==="pdf"?("No labels or blanks found in "+name+". SHIFT could not read fields to fill in this PDF."):("No blanks found in "+name+". Add blanks like [Consignee], {Consignee} or a line that says Consignee: ____ and upload again."));
  }
  return placeholders.length>0;
 }
@@ -1911,8 +1997,25 @@ async function fillTemplate(){
  status("Filling "+outName+"...");
  try{
   if(tpl.ext==="pdf"){
-   const {PDFDocument}=await ensurePdf();const pdf=await PDFDocument.load(tpl.buffer);const form=pdf.getForm();
-   for(const p of tpl.placeholders){try{form.getTextField(p).setText(fmtVal(row,tpl.mapping[p]))}catch(e){}}
+   const {PDFDocument,StandardFonts,rgb}=await ensurePdf();const pdf=await PDFDocument.load(tpl.buffer);
+   if(tpl.pdfMode==="printable"&&tpl.pdfLabels){
+    const font=await pdf.embedFont(StandardFonts.Helvetica);
+    for(const lab of tpl.pdfLabels){
+     const value=fmtVal(row,tpl.mapping[lab.name]);if(!value)continue;
+     const page=pdf.getPages()[lab.page];if(!page)continue;
+     const maxW=lab.below?Math.min(240,page.getWidth()-lab.x-36):lab.width;
+     const size=value.length>70?8:9;
+     const words=String(value).split(/\s+/),lines=[];let cur="";
+     for(const w of words){const t=cur?cur+" "+w:w;if(font.widthOfTextAtSize(t,size)>maxW&&cur){lines.push(cur);cur=w}else cur=t}
+     if(cur)lines.push(cur);
+     lines.slice(0,4).forEach((ln,i)=>{
+      page.drawText(ln.replace(/[^\x20-\x7E]/g,""),{x:lab.below?lab.x:lab.endX+8,y:lab.below?lab.y-(lab.dy||13)-(i*11):lab.y-(i*11),size,font,color:rgb(0.05,0.1,0.35)});
+     });
+    }
+   }else{
+    const form=pdf.getForm();
+    for(const p of tpl.placeholders){try{form.getTextField(p).setText(fmtVal(row,tpl.mapping[p]))}catch(e){}}
+   }
    download(new Blob([await pdf.save()],{type:"application/pdf"}),outName);
   }else if(tpl.ext==="docx"||tpl.ext==="xlsx"){
    const JSZip=await ensureZip();const zip=await JSZip.loadAsync(tpl.buffer);
@@ -1954,7 +2057,7 @@ function init(){
  };
  renderSaved();
 }
-window.__shiftTemplate={detectPlaceholders,autoMap,replaceText,fillXml,fmtVal,setTemplate};
+window.__shiftTemplate={detectPlaceholders,autoMap,replaceText,fillXml,fmtVal,setTemplate,detectPdfLabels,extractPdfTemplate};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script></body></html>
