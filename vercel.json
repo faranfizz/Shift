@@ -1,13 +1,40 @@
 {
   "rewrites": [
-    { "source": "/og-image.png", "destination": "/api/og-image" },
-    { "source": "/favicon.ico", "destination": "/api/favicon" }
+    {
+      "source": "/og-image.png",
+      "destination": "/api/og-image"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/favicon"
+    }
   ],
   "headers": [
     {
       "source": "/og-image.png",
       "headers": [
-        { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
       ]
     }
   ]
