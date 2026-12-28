@@ -470,16 +470,16 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .tplZoom button{border:1px solid #cfd5cb;background:#fff;width:36px;height:36px;padding:0;font:600 18px/1 system-ui,sans-serif;cursor:pointer;color:#293128;display:grid;place-items:center}
 .docPreviewHead{display:flex;justify-content:flex-end;margin-bottom:12px}
 .tplDownloadRow{display:flex;gap:8px;flex-wrap:wrap}
-#printTemplate{height:44px;padding:0 26px;border:1px solid #354a35;background:#fff;color:#354a35;font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
-#printTemplate:disabled{opacity:.4;cursor:default}
+#printTemplate,#fillTemplateDocx{height:44px;padding:0 26px;border:1px solid #354a35;background:#fff;color:#354a35;font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#printTemplate:disabled,#fillTemplateDocx:disabled{opacity:.4;cursor:default}
 .tplPreview{width:100%;max-height:none}
 .tplLive{width:100%}
 @media(max-width:900px){.templateMapping{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.templateMapping{grid-template-columns:1fr}.tplChangeRow{margin:0 0 14px}
+@media(max-width:680px){.templateMapping{grid-template-columns:1fr}.tplChangeRow{margin:0 0 14px}}
 .tplChangeRow button{background:none;border:0;padding:0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline;margin-right:22px}
 
-#fillTemplate{height:44px;padding:0 26px;border:1px solid #354a35;background:#354a35;color:#fff;font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
-#fillTemplate:disabled{opacity:.4;cursor:default}
+#fillTemplatePdf{height:44px;padding:0 26px;border:1px solid #354a35;background:#354a35;color:#fff;font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#fillTemplatePdf:disabled{opacity:.4;cursor:default}
 .tplMap select{height:36px;padding:0 8px;border:1px solid #cfd5cb;background:#fff;color:#293128;font:13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-width:190px}
 .tplRow small{color:#626b5f;margin-left:10px}
 </style>
@@ -717,7 +717,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div class="tplPreviewSection">
 <div class="tplPreviewHead"><div class="tplZoom" id="tplZoom"><button type="button" id="tplZoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="tplZoomIn" aria-label="Zoom in" title="Zoom in">+</button></div></div>
 <div id="templatePreview" class="tplPreview"></div>
-<div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download</button><button type="button" id="printTemplate" disabled>Print</button></div>
+<div class="tplDownloadRow"><button type="button" id="fillTemplatePdf" disabled>Download PDF</button><button type="button" id="fillTemplateDocx" disabled>Download DOCX</button><button type="button" id="printTemplate" disabled>Print</button></div>
 </div>
 </div>
 </div>
@@ -761,7 +761,7 @@ const sampleRows=buildSampleRows().map(r=>Object.assign({
  docStatus:{invoice:"checked",packing:"draft",bill:r.billOfLading?"sent":"draft",instructions:"approved",arrival:"draft",deliveryOrder:"draft"}
 },r));
 let original=[],cleaned=[],currentTab="clean",registerId="",registerName="",dataEditing=false,dataQuery="",dataFilter="all",dataLimit=100;const aliases={"reference":["reference","shipmentid","shipment","shipmentreference","orderid","trackingnumber","awb","waybill","consignmentnumber"],"carrier":["carrier","shippingline","shippingcompany","provider","transportercode","freightforwarder","forwarder"],"origin":["origin","originport","pol","from","originlocation","pickup","portofloading","loadingport","portofdeparture","departureport","shipfrom"],"destination":["destination","destinationport","pod","to","destinationlocation","deliverylocation","portofdischarge","dischargeport","portofarrival","arrivalport","shipto"],"mode":["mode","transportmode","shipmentmode","transport"],"status":["status","shipmentstatus","deliverystatus"],"eta":["eta","etadate","estimatedarrival","estimatedarrivaldate","arrivaldate","expectedarrival","deliverydate","expecteddelivery","promiseddate"],"cost":["cost","freightcost","freightcharges","freightcharge","amount","charge"],"plannedDeparture":["planneddeparture","planneddeparturedate","scheduleddeparture","scheduleddeparturedate","etd","etddate","estimateddeparture","departuredate","plannedshipdate"],"actualDeparture":["actualdeparture","actualdeparturedate","actualdeparturetime","actualshipdate","actualpickupdate","actualdispatchdate","departureactual","atd"],"actualDelivery":["actualdelivery","actualdeliverydate","deliveryconfirmeddate","proofofdeliverydate","delivereddate","poddate","deliveryactual"],"tracking":["tracking","trackingnumber","trackingreference","trackingid","trackingcode","carriertrackingnumber"],"container":["containernumber","container","containerid"],"billOfLading":["billoflading","billofladingnumber","blnumber","bolnumber","bol","bl"],"bookingReference":["bookingreference","bookingnumber","bookingno","shippingbooking"],"awb":["airwaybill","airwaybillnumber","airwaybillno","awb"],"consignmentNumber":["consignmentnumber","consignmentnote"],"trackingUrl":["trackingurl","carriertrackingurl","trackinglink","carriertrackinglink"],"vessel":["vessel","vesselname","shipname"],"service":["service","vesselservice","voyage","voyagenumber","voyageno","flightnumber","flight"],"exporter":["exporter","exportername","seller","shipper","shippername","supplier","suppliername"],"consignee":["consignee","consigneename","buyer","receiver","customer","customername"],"notifyParty":["notifyparty","notify","notifyname"],"invoiceNumber":["invoicenumber","invoiceno","invoice"],"invoiceDate":["invoicedate","dateofinvoice"],"goodsDescription":["goodsdescription","descriptionofgoods","productdescription","commodity","product","goods","description","itemdescription"],"hsCode":["hscode","hs","harmonizedcode","tariffcode","commoditycode"],"quantity":["quantity","qty","units"],"unit":["unit","uom","unitofmeasure"],"unitValue":["unitvalue","unitprice","priceperunit"],"currency":["currency","currencycode"],"totalValue":["totalvalue","invoiceamount","totalamount","amount"],"incoterms":["incoterms","incoterm","deliveryterms"],"packageCount":["packagecount","numberofpackages","noofpackages","numpackages","packages","packagesnos","pieces"],"grossWeight":["grossweight","grossweightkg","weight","weightkg","weightkgs","totalweight"],"netWeight":["netweight","netweightkg"],"freightTerms":["freightterms","freightpaymentterms"],"exporterAddress":["exporteraddress","selleraddress","shipperaddress","supplieraddress"],"consigneeAddress":["consigneeaddress","buyeraddress","receiveraddress","customeraddress"],"notifyAddress":["notifyaddress","notifypartyaddress"],"poReference":["poreference","ponumber","purchaseorder","purchaseordernumber","contractreference","orderreference"],"paymentTerms":["paymentterms","termsofpayment"],"countryOfOrigin":["countryoforigin","originofgoods","goodsoforigin"],"marksNumbers":["marksandnumbers","marksnumbers","marks","shippingmarks"],"sealNumber":["sealnumber","seal","containerseal"],"volume":["volume","volumecbm","cbm","cubicmetres","cubicmeters"],"dangerousGoods":["dangerousgoods","dgdeclaration","hazardousgoods","unclass"],"vgmWeight":["vgm","vgmweight","verifiedgrossmass"],"placeOfIssue":["placeofissue","issuedat","issueplace"],"signedBy":["signedby","signatory","authorisedsignatory","authorizedsignatory"],"siCutoff":["sicutoff","sicutoffdate","shippinginstructioncutoff","sicutofftime"],"vgmCutoff":["vgmcutoff","vgmcutoffdate"],"cargoCutoff":["cargocutoff","cycutoff","gateincutoff","cargoclosing","closingdate"],"documentCutoff":["documentcutoff","doccutoff","documentationcutoff"],"lastFreeDay":["lastfreeday","lastfreedate","freedayexpiry","demurragefreeday"],"freeTimeDays":["freetimedays","freetime","demurragefreetime","detentionfreetime"],"exceptionOwner":["exceptionowner","owner","assignedto","followupowner"],"exceptionDue":["exceptiondue","followupdue","followupdate","duedate"],"nextAction":["nextaction","followupaction","actionrequired"],"trailerNumber":["trailernumber","trailerno","trailer","trailerid"],"proNumber":["pronumber","prono","pro","proreference"],"specialInstructions":["specialinstructions","handlinginstructions","handlingnotes","deliveryinstructions","instructions"]};
-const normal=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}function pick(row,key){const keys=Object.keys(row);for(const a of aliases[key]){const found=keys.find(k=>normal(k)===normal(a));if(found!=null&&row[found]!==""&&row[found]!=null)return row[found]}return ""}
+const normal=s=>String(s??"").toLowerCase().replace(/[^a-z0-9]/g,"");function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}const pickCache=new WeakMap();function pick(row,key){let map=pickCache.get(row);if(!map){map=new Map();for(const k of Object.keys(row))if(!map.has(normal(k)))map.set(normal(k),k);pickCache.set(row,map)}for(const a of aliases[key]){const found=map.get(normal(a));if(found!=null&&row[found]!==""&&row[found]!=null)return row[found]}return ""}
 const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate","siCutoff","vgmCutoff","cargoCutoff","documentCutoff","lastFreeDay","exceptionDue"];
 function isoDateValue(v){
  if(v==null||v==="")return "";
@@ -823,7 +823,7 @@ function shiftMilestones(r){
  var defs;
  if(shiftMode(r)==="air")defs=[["booking","Booking confirmed",shiftAddDays(etd,-3)],["cargoCutoff","Cargo cutoff",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,-1)],["documentCutoff","Document cutoff",shiftOpsDay(r.documentCutoff)||shiftAddDays(etd,-1)],["tendered","Cargo tendered",shiftAddDays(etd,-1)],["atd","Flight departed",etd],["ata","Flight arrived",eta],["customs","Customs release",shiftAddDays(eta,1)],["lastFree","Last free day",lf],["collected","Collected",lf],["delivered","Delivered",shiftAddDays(eta,2)]];
  else if(shiftMode(r)==="road")defs=[["booking","Booking confirmed",shiftAddDays(etd,-2)],["pickup","Pickup",etd],["atd","Departed",etd],["customs","Border and customs",mid],["ata","Arrived",eta],["delivered","Delivered",eta],["pod","Proof of delivery received",shiftAddDays(eta,1)]];
- else defs=[["booking","Booking confirmed",shiftAddDays(etd,-7)],["si","SI cutoff",shiftOpsDay(r.siCutoff)||shiftAddDays(etd,-3)],["vgm","VGM cutoff",shiftOpsDay(r.vgmCutoff)||shiftAddDays(etd,-2)],["gateIn","Gate in",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,-2)],["loaded","Loaded",shiftAddDays(etd,-1)],["atd","ATD, vessel departed",etd],["transshipment","Transshipment",mid],["ata","ATA, vessel arrived",eta],["discharge","Discharge",shiftAddDays(eta,1)],["customs","Customs release",shiftAddDays(eta,2)],["lastFree","Last free day",lf],["gateOut","Gate out",lf],["delivered","Delivered",shiftAddDays(eta,3)],["emptyReturn","Empty return",shiftAddDays(lf,3)]];
+ else defs=[["booking","Booking confirmed",shiftAddDays(etd,-7)],["si","SI cutoff (shipping instructions)",shiftOpsDay(r.siCutoff)||shiftAddDays(etd,-3)],["vgm","VGM cutoff",shiftOpsDay(r.vgmCutoff)||shiftAddDays(etd,-2)],["gateIn","Gate in",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,-2)],["loaded","Loaded",shiftAddDays(etd,-1)],["atd","ATD, vessel departed",etd],["transshipment","Transshipment",mid],["ata","ATA, vessel arrived",eta],["discharge","Discharge",shiftAddDays(eta,1)],["customs","Customs release",shiftAddDays(eta,2)],["lastFree","Last free day",lf],["gateOut","Gate out",lf],["delivered","Delivered",shiftAddDays(eta,3)],["emptyReturn","Empty return",shiftAddDays(lf,3)]];
  var inferred={};
  if(r.bookingReference)inferred.booking=shiftOpsDay(r.invoiceDate)||shiftAddDays(etd,-7);
  if(atd){inferred.atd=atd;inferred.gateIn=shiftAddDays(atd,-2);inferred.loaded=shiftAddDays(atd,-1);inferred.pickup=atd;inferred.tendered=shiftAddDays(atd,-1)}
@@ -835,7 +835,7 @@ function shiftMilestones(r){
 }
 function shiftCutoffList(r){
  var etd=shiftOpsDay(r.plannedDeparture);
- var list=[["siCutoff","SI cutoff",shiftOpsDay(r.siCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-3):null)],["vgmCutoff","VGM cutoff",shiftOpsDay(r.vgmCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-2):null)],["cargoCutoff","Cargo cutoff",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,shiftMode(r)==="ocean"?-2:-1)],["documentCutoff","Document cutoff",shiftOpsDay(r.documentCutoff)||shiftAddDays(etd,-1)]];
+ var list=[["siCutoff","SI cutoff (shipping instructions)",shiftOpsDay(r.siCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-3):null)],["vgmCutoff","VGM cutoff",shiftOpsDay(r.vgmCutoff)||(shiftMode(r)==="ocean"?shiftAddDays(etd,-2):null)],["cargoCutoff","Cargo cutoff",shiftOpsDay(r.cargoCutoff)||shiftAddDays(etd,shiftMode(r)==="ocean"?-2:-1)],["documentCutoff","Document cutoff",shiftOpsDay(r.documentCutoff)||shiftAddDays(etd,-1)]];
  return list.filter(function(x){return x[2]});
 }
 function shiftWhenPhrase(d,today){var n=Math.round((d-today)/86400000);return n<0?Math.abs(n)+(Math.abs(n)===1?" day ago":" days ago"):n===0?"today":n===1?"tomorrow":"in "+n+" days"}
@@ -844,14 +844,16 @@ function shiftOpsWarnings(r,today){
  if(shiftDeliveredOps(r)||shiftCancelledOps(r))return [];
  var out=[],departed=!!shiftOpsDay(r.actualDeparture);
  if(!departed)shiftCutoffList(r).forEach(function(c){var n=Math.round((c[2]-today)/86400000);
-  if(n<0)out.push({text:c[1]+" was "+shiftWhenPhrase(c[2],today)+" and departure is not recorded",field:c[0],priority:1});
-  else if(n<=2)out.push({text:c[1]+" "+shiftWhenPhrase(c[2],today),field:c[0],priority:2});});
+  if(n<0)out.push({text:c[1]+" was "+shiftWhenPhrase(c[2],today)+" and departure is not recorded",field:c[0],priority:1,urgent:true});
+  else if(n===0)out.push({text:c[1]+" is today",field:c[0],priority:1,urgent:true});
+  else if(n<=2)out.push({text:c[1]+" "+shiftWhenPhrase(c[2],today),field:c[0],priority:2,urgent:false});});
  var lf=shiftLastFree(r),gateOut=r.milestones&&shiftOpsDay(r.milestones.gateOut);
  if(lf&&!gateOut){var n2=Math.round((lf-today)/86400000);
-  if(n2<0)out.push({text:"Last free day was "+shiftWhenPhrase(lf,today)+". Demurrage or detention may now apply",field:"lastFreeDay",priority:0});
-  else if(n2<=2)out.push({text:"Last free day "+shiftWhenPhrase(lf,today)+". Plan gate out before demurrage or detention applies",field:"lastFreeDay",priority:1});}
+  if(n2<0)out.push({text:"Last free day was "+shiftWhenPhrase(lf,today)+". Demurrage or detention may now apply",field:"lastFreeDay",priority:0,urgent:true});
+  else if(n2===0)out.push({text:"Last free day is today. Plan gate out before demurrage or detention applies",field:"lastFreeDay",priority:0,urgent:true});
+  else if(n2<=2)out.push({text:"Last free day "+shiftWhenPhrase(lf,today)+". Plan gate out before demurrage or detention applies",field:"lastFreeDay",priority:2,urgent:false});}
  var due=shiftOpsDay(r.exceptionDue);
- if(due&&due<=today)out.push({text:"Follow up due "+shiftWhenPhrase(due,today)+(r.exceptionOwner?" for "+r.exceptionOwner:""),field:"exceptionDue",priority:1});
+ if(due&&due<=today)out.push({urgent:true,text:"Follow up due "+shiftWhenPhrase(due,today)+(r.exceptionOwner?" for "+r.exceptionOwner:""),field:"exceptionDue",priority:1});
  return out.sort(function(a,b){return a.priority-b.priority});
 }
 var SHIFT_DOC_STATUS=["draft","sent","checked","approved","issued","released"];
@@ -866,6 +868,7 @@ function shiftCarrierLink(r){
  return null;
 }
 
+function shiftUrgentOps(r){return shiftOpsWarnings(r).filter(function(x){return x.urgent})}
 function stageOf(r){
  const canon=canonicalStatus(r.status);
  if(canon.stage==="delivered")return "delivered";
@@ -878,13 +881,13 @@ function stageOf(r){
 }
 function stageName(stage){return stage==="planning"?"Planning":stage==="active"?"In transit":stage==="delivered"?"Delivered":"Needs classification"}
 function isOverdue(r){const eta=parseDateValue(r.eta),today=new Date();today.setHours(0,0,0,0);return !!(eta&&eta<today&&stageOf(r)!=="delivered"&&canonicalStatus(r.status).status!=="Cancelled")}
-function isAttention(r){if(canonicalStatus(r.status).status==="Cancelled")return false;if(shiftOpsWarnings(r).length)return true;return !!(r.duplicate||(r.issues&&r.issues.length)||/delay|at risk|late|breach|customs hold/i.test(String(r.status||""))||isOverdue(r)||(String(r.eta||"").trim()&&!parseDateValue(r.eta)))}
+function isAttention(r){if(canonicalStatus(r.status).status==="Cancelled")return false;if(shiftUrgentOps(r).length)return true;return !!(r.duplicate||(r.issues&&r.issues.length)||/delay|at risk|late|breach|customs hold/i.test(String(r.status||""))||isOverdue(r)||(String(r.eta||"").trim()&&!parseDateValue(r.eta)))}
 function isHandled(r){return !!(r._handled&&r._handled.signature===String(r.status||"")+"|"+String(r.eta||""))}
 function needsAttentionNow(r){
  if(canonicalStatus(r.status).status==="Cancelled")return false;
  if(!isAttention(r)&&stageOf(r)!=="unknown")return false;
  const onlyDelay=/delay|at risk|late|breach|customs hold/i.test(String(r.status||""))&&!r.duplicate&&!(r.issues||[]).some(i=>!/^(Customs hold|Cancelled)$/.test(i))&&stageOf(r)!=="unknown";
- if(onlyDelay&&isHandled(r)&&!shiftOpsWarnings(r).length)return false;
+ if(onlyDelay&&isHandled(r)&&!shiftUrgentOps(r).length)return false;
  if(isOverdue(r)&&isHandled(r)&&!r.duplicate&&!(r.issues&&r.issues.length))return false;
  return true;
 }
@@ -898,7 +901,7 @@ function attentionReason(r){
  const missing=[];
  const labels={reference:"a reference",origin:"an origin",destination:"a destination",carrier:"a carrier",eta:"an arrival date",status:"a status"};
  (r.issues||[]).forEach(i=>{const m=/^Missing (.+)$/.exec(i);if(m&&labels[m[1].toLowerCase()])missing.push(labels[m[1].toLowerCase()])});
- const parts=[];shiftOpsWarnings(r).slice(0,2).forEach(x=>parts.push(x.text.charAt(0).toLowerCase()+x.text.slice(1)));
+ const parts=[];shiftUrgentOps(r).slice(0,2).forEach(x=>parts.push(x.text.charAt(0).toLowerCase()+x.text.slice(1)));
  if(missing.length)parts.push("is missing "+joinList(missing));
  if(r.duplicate)parts.push("uses the same reference as another shipment");
  if(/delay|late|breach/i.test(String(r.status||"")))parts.push("is delayed");
@@ -911,7 +914,7 @@ function attentionReason(r){
  return parts.join(", and ")||"needs a closer look";
 }
 function firstFixField(r){
- const ops=shiftOpsWarnings(r);if(ops.length)return ops[0].field;
+ const ops=shiftUrgentOps(r);if(ops.length)return ops[0].field;
  const map={"Missing reference":"reference","Missing origin":"origin","Missing destination":"destination","Missing carrier":"carrier","Missing ETA":"eta","Missing status":"status"};
  for(const i of (r.issues||[]))if(map[i])return map[i];
  if(/delay|late|breach|at risk/i.test(String(r.status||"")))return "eta";
@@ -940,7 +943,7 @@ function attentionPriority(r,today){
  const overdue=eta&&eta<today&&stageOf(r)!=="delivered";
  const st=String(r.status||"");
  if(canonicalStatus(st).status==="Cancelled")return 99;
- const ops=shiftOpsWarnings(r,today);if(ops.length&&ops[0].priority===0)return 0;
+ const ops=shiftUrgentOps(r);if(ops.length&&ops[0].priority===0)return 0;
  if(overdue&&/delay|late|breach/i.test(st))return 0;
  if(overdue)return 1;
  if(/delay|late|breach|customs hold/i.test(st))return 2;
@@ -1069,12 +1072,12 @@ function revealSummary(text){
 }
 function render(){
  const dataCols=Object.keys(aliases);
- const colLabel=k=>({reference:"Reference",eta:"ETA",plannedDeparture:"Planned departure",actualDeparture:"Actual departure",actualDelivery:"Actual delivery",billOfLading:"Bill of Lading",bookingReference:"Booking reference",awb:"Air Waybill",consignmentNumber:"Consignment number",trackingUrl:"Tracking URL",notifyParty:"Notify party",goodsDescription:"Goods description",hsCode:"HS code",packageCount:"Packages",grossWeight:"Gross weight",netWeight:"Net weight",unitValue:"Unit value",totalValue:"Total value",invoiceNumber:"Invoice number",invoiceDate:"Invoice date",exporterAddress:"Exporter address",consigneeAddress:"Consignee address",notifyAddress:"Notify address",poReference:"PO reference",paymentTerms:"Payment terms",countryOfOrigin:"Country of origin",marksNumbers:"Marks and numbers",sealNumber:"Seal number",dangerousGoods:"Dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"Place of issue",signedBy:"Signed by",freightTerms:"Freight terms",siCutoff:"SI cutoff",vgmCutoff:"VGM cutoff",cargoCutoff:"Cargo cutoff",documentCutoff:"Document cutoff",lastFreeDay:"Last free day",freeTimeDays:"Free time days",exceptionOwner:"Owner",exceptionDue:"Follow up due",nextAction:"Next action",trailerNumber:"Trailer number",proNumber:"Pro number",specialInstructions:"Special instructions"}[k]||(k[0].toUpperCase()+k.slice(1)));
+ const colLabel=k=>({reference:"Reference",eta:"ETA",plannedDeparture:"Planned departure",actualDeparture:"Actual departure",actualDelivery:"Actual delivery",billOfLading:"Bill of Lading",bookingReference:"Booking reference",awb:"Air Waybill",consignmentNumber:"Consignment number",trackingUrl:"Tracking URL",notifyParty:"Notify party",goodsDescription:"Goods description",hsCode:"HS code",packageCount:"Packages",grossWeight:"Gross weight",netWeight:"Net weight",unitValue:"Unit value",totalValue:"Total value",invoiceNumber:"Invoice number",invoiceDate:"Invoice date",exporterAddress:"Exporter address",consigneeAddress:"Consignee address",notifyAddress:"Notify address",poReference:"PO reference",paymentTerms:"Payment terms",countryOfOrigin:"Country of origin",marksNumbers:"Marks and numbers",sealNumber:"Seal number",dangerousGoods:"Dangerous goods",vgmWeight:"VGM weight",placeOfIssue:"Place of issue",signedBy:"Signed by",freightTerms:"Freight terms",siCutoff:"SI cutoff (shipping instructions)",vgmCutoff:"VGM cutoff",cargoCutoff:"Cargo cutoff",documentCutoff:"Document cutoff",lastFreeDay:"Last free day",freeTimeDays:"Free time days",exceptionOwner:"Owner",exceptionDue:"Follow up due",nextAction:"Next action",trailerNumber:"Trailer number",proNumber:"Pro number",specialInstructions:"Special instructions"}[k]||(k[0].toUpperCase()+k.slice(1)));
  const matchesData=r=>{
   if(dataFilter==="attention"&&!needsAttentionNow(r))return false;
   if(["planning","active","delivered","unknown"].includes(dataFilter)&&stageOf(r)!==dataFilter)return false;
   if(!dataQuery)return true;
-  const hay=Object.values(r).join(" ").toLowerCase();
+  const hay=[r.reference,r.origin,r.destination,r.carrier,r.goodsDescription,r.status,r.container,r.billOfLading,r.bookingReference,r.exporter,r.consignee].join(" ").toLowerCase();
   return dataQuery.toLowerCase().split(/\s+/).filter(Boolean).every(t=>hay.includes(t));
  };
  const visibleCleaned=cleaned.filter(matchesData);
@@ -1099,7 +1102,6 @@ function render(){
  const byDate=(a,b)=>{const da=parseDateValue(a.eta||a.plannedDeparture),db=parseDateValue(b.eta||b.plannedDeparture);return (da?da.getTime():Infinity)-(db?db.getTime():Infinity)};
  const planning=cleaned.filter(r=>stageOf(r)==="planning").sort(byDate),active=cleaned.filter(r=>stageOf(r)==="active").sort(byDate),delivered=cleaned.filter(r=>stageOf(r)==="delivered").sort((a,b)=>byDate(b,a)),unknown=cleaned.filter(r=>stageOf(r)==="unknown");
  const attention=sortedAttention(cleaned);
- const attentionCount=cleaned.filter(needsAttentionNow).length;
  const showMore=document.getElementById("dataShowMore");
  if(showMore){const total=(typeof dataVisibleTotal==="number"?dataVisibleTotal:cleaned.length);showMore.hidden=total<=dataLimit;showMore.textContent="Show more ("+Math.min(dataLimit,total)+" of "+total+" shown)"}
  const now=new Date(),hour=now.getHours();
@@ -1108,15 +1110,15 @@ function render(){
  revealSummary(calmSummary(planning,active,delivered,unknown,attention));
  document.getElementById("drop").hidden=cleaned.length>0;document.querySelectorAll("[data-needs-data]").forEach(el=>el.hidden=!cleaned.length);
  renderArrivals(planning,active,delivered);
- const attentionSorted=sortedAttention(cleaned);
+ const attentionSorted=attention;
  const attentionHtml=attentionSorted.length?attentionSorted.slice(0,8).map(r=>{const eta=parseDateValue(r.eta);const phrase=(typeof window!=="undefined"&&window.shiftDayPhrase)?window.shiftDayPhrase(r):"";return "<div class='attentionRow'><p><strong>"+esc(r.reference||"One shipment")+"</strong> "+esc(attentionReason(r))+". <span class='attentionMeta'>"+esc((r.origin||"Origin not supplied")+" to "+(r.destination||"Destination not supplied")+(eta?", due "+fmtDay(eta):"")+(phrase?", "+phrase.charAt(0).toLowerCase()+phrase.slice(1):""))+"</span></p><button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(firstFixField(r))+"'>Fix</button></div>"}).join("")+(attentionSorted.length>8?"<p class='quiet'>And "+(attentionSorted.length-8)+" more in Data.</p>":""):"<p class='quiet'>Nothing needs your attention right now.</p>";
  document.getElementById("attentionList").innerHTML=attentionHtml;
  const planningAttention=document.getElementById("planningAttention");if(planningAttention)planningAttention.innerHTML=attentionHtml;
  document.getElementById("overviewPlanning").innerHTML=planning.length?planning.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No upcoming shipments yet.</p>";
  document.getElementById("overviewTracking").innerHTML=active.length?active.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No shipments in transit yet.</p>";
  document.getElementById("overviewDelivered").innerHTML=delivered.length?delivered.slice(0,6).map(calmRow).join(""):"<p class='quiet'>No delivered shipments yet.</p>";
- document.getElementById("planningList").innerHTML=planning.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned date</span><span>Stage</span></div>"+planning.map(r=>rowButton(r,"planning")).join(""):"<p class='quiet'>No future shipments were identified. Booked, pending, preparing and planned statuses appear here.</p>";
- document.getElementById("trackingList").innerHTML=cleaned.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Supplied ETA</span><span>Tracking details</span></div>"+cleaned.map(r=>{const ids=[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].filter(Boolean);const ready=ids.length>0;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(r.eta?displayDate(r.eta):"Date not supplied")+"</span><span class='shipState "+(ready?"active":"unknown")+"'>"+(ready?esc(ids.length+" identifier"+(ids.length===1?"":"s")):"Add identifier")+"</span>"+(shiftCarrierLink(r)?"<a class='carrierLink' href='"+esc(shiftCarrierLink(r).url)+"' target='_blank' rel='noopener' onclick='event.stopPropagation()'>"+esc(shiftCarrierLink(r).label)+"</a>":"")+"</button>"}).join(""):"<p class='quiet'>No shipment data loaded. Import a spreadsheet to start tracking readiness.</p>";
+ document.getElementById("planningList").innerHTML=planning.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned date</span><span>Stage</span></div>"+planning.slice(0,100).map(r=>rowButton(r,"planning")).join("")+(planning.length>100?"<p class='quiet'>Showing first 100 of "+planning.length+". Use Data search to find a shipment.</p>":""):"<p class='quiet'>No future shipments were identified. Booked, pending, preparing and planned statuses appear here.</p>";
+ document.getElementById("trackingList").innerHTML=cleaned.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Supplied ETA</span><span>Tracking details</span></div>"+cleaned.slice(0,100).map(r=>{const ids=[r.container,r.billOfLading,r.bookingReference,r.awb,r.consignmentNumber,r.tracking].filter(Boolean);const ready=ids.length>0;return "<button class='shipmentRow' type='button' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"Origin unknown")+" → "+(r.destination||"Destination unknown"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Carrier not supplied")+"</span><span class='shipDate'>"+esc(r.eta?displayDate(r.eta):"Date not supplied")+"</span><span class='shipState "+(ready?"active":"unknown")+"'>"+(ready?esc(ids.length+" identifier"+(ids.length===1?"":"s")):"Add identifier")+"</span>"+(shiftCarrierLink(r)?"<a class='carrierLink' href='"+esc(shiftCarrierLink(r).url)+"' target='_blank' rel='noopener' onclick='event.stopPropagation()'>"+esc(shiftCarrierLink(r).label)+"</a>":"")+"</button>"}).join("")+(cleaned.length>100?"<p class='quiet'>Showing first 100 of "+cleaned.length+". Use Data search to find a shipment.</p>":""):"<p class='quiet'>No shipment data loaded. Import a spreadsheet to start tracking readiness.</p>";
 }
 function showShipment(ref,sourceRow,fix,rowId){window.location.href="/shipment.html?reg="+encodeURIComponent(registerId)+"&row="+encodeURIComponent(rowId||"")+"&ref="+encodeURIComponent(ref||"")+(sourceRow?"&sourceRow="+encodeURIComponent(sourceRow):"")+(fix?"&fix="+encodeURIComponent(fix):"");}
 document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".workspaceNavBtn").forEach(x=>{x.classList.toggle("active",x===btn);if(x===btn)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});document.querySelectorAll(".workspaceView").forEach(x=>x.classList.toggle("active",x.id==="view-"+btn.dataset.view));document.getElementById("shipmentDetail").hidden=true}));
@@ -1259,7 +1261,7 @@ document.getElementById("tbody").addEventListener("change",e=>{
  if(window.shiftRefreshDocuments)window.shiftRefreshDocuments();
 });
 const dataSearch=document.getElementById("dataSearch"),dataFilterEl=document.getElementById("dataFilter"),dataShowMore=document.getElementById("dataShowMore");
-if(dataSearch)dataSearch.addEventListener("input",()=>{dataQuery=dataSearch.value.trim();dataLimit=100;render()});
+if(dataSearch){let searchTimer;dataSearch.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{dataQuery=dataSearch.value.trim();dataLimit=100;render()},150)})}
 if(dataFilterEl)dataFilterEl.addEventListener("change",()=>{dataFilter=dataFilterEl.value;dataLimit=100;render()});
 if(dataShowMore)dataShowMore.onclick=()=>{dataLimit+=100;render()};
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{currentTab=t.dataset.tab;dataLimit=100;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));render()});
@@ -1331,6 +1333,8 @@ function shiftReadiness(r){
   {key:"customs",label:"Customs fields",ok:customsMissing.length===0,fix:customsMissing.length?customsMissing[0][0]:"hsCode",missing:customsMissing.length?"customs fields: "+customsMissing.map(function(f){return f[1]}).join(", "):""},
   {key:"tracking",label:"Tracking ID",ok:!!shiftTrackingId(r),fix:"tracking",missing:"tracking ID"}
  ];
+ var urgentOps=(typeof shiftOpsWarnings==="function")?shiftOpsWarnings(r).filter(function(x){return x.urgent}):[];
+ if(urgentOps.length)checks.push({key:"cutoffs",label:"Cutoffs",ok:false,fix:urgentOps[0].field,missing:urgentOps[0].text.charAt(0).toLowerCase()+urgentOps[0].text.slice(1)});
  var missing=checks.filter(function(c){return !c.ok});
  return {checks:checks,missing:missing,ready:missing.length===0};
 }
@@ -1433,10 +1437,10 @@ function refreshPlanning(){
  const list=$("planningList"),schedule=$("planningSchedule"),readiness=$("readinessList");if(!list)return;
  const rows=cleaned.filter(r=>stageOf(r)==="planning").sort((a,b)=>(parseShiftDate(a.plannedDeparture)?.getTime()||Infinity)-(parseShiftDate(b.plannedDeparture)?.getTime()||Infinity));
  const row=r=>{const ready=shiftReadiness(r).ready;return "<button class='shipmentRow' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' type='button'><span class='shipRef'>"+esc(r.reference||"No reference")+"</span><span class='shipRoute'>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span><span class='shipCarrier'>"+esc(r.carrier||"Not assigned")+"</span><span class='shipDate'>"+esc(r.plannedDeparture?displayDate(r.plannedDeparture):"Not scheduled")+"</span><span class='shipState'>"+(ready?"Ready to depart":"Not ready")+"</span></button>"};
- list.innerHTML=rows.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned departure</span><span>Readiness</span></div>"+rows.map(row).join(""):"<p class='quiet'>No upcoming shipments.</p>";
+ list.innerHTML=rows.length?"<div class='listHead'><span>Reference</span><span>Route</span><span>Carrier</span><span>Planned departure</span><span>Readiness</span></div>"+rows.slice(0,100).map(row).join("")+(rows.length>100?"<p class='quiet'>Showing first 100 of "+rows.length+".</p>":""):"<p class='quiet'>No upcoming shipments.</p>";
  const dated=rows.filter(r=>r.plannedDeparture);
- schedule.innerHTML=dated.length?dated.map(r=>"<button type='button' class='scheduleItem' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='scheduleDate'>"+esc(displayDate(r.plannedDeparture))+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span></button>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";
- readiness.innerHTML=rows.length?rows.map(r=>{
+ schedule.innerHTML=dated.length?dated.slice(0,100).map(r=>"<button type='button' class='scheduleItem' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"'><span class='scheduleDate'>"+esc(displayDate(r.plannedDeparture))+"</span><span class='scheduleRoute'><strong>"+esc(r.reference)+"</strong><br>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"</span></button>").join(""):"<p class='quiet'>No planned departure dates recorded.</p>";
+ readiness.innerHTML=rows.length?rows.slice(0,100).map(r=>{
   const check=shiftReadiness(r);
   const opsLines=shiftOpsWarnings(r).map(x=>"<span class='opsWarn'>"+esc(x.text)+".</span>").join("");const lines=opsLines+check.checks.map(c=>c.ok?"<span>"+esc(c.label)+", done.</span>":"<span>Missing "+esc(c.missing)+".<button type='button' class='fixLink' data-shipment-ref='"+esc(r.reference)+"' data-source-row='"+esc(r.sourceRow||"")+"' data-row-id='"+esc(r._rowId||"")+"' data-fix-field='"+esc(c.fix)+"'>Fix</button></span>").join("");
   return "<div class='readinessItem'><strong>"+esc(r.reference||"No reference")+"</strong><div class='readinessText'>"+esc((r.origin||"?")+" \u2192 "+(r.destination||"?"))+"<span>"+(check.ready?"Ready to depart.":"Not ready to depart yet.")+"</span>"+lines+"</div></div>";
@@ -1784,7 +1788,7 @@ window.addEventListener("pageshow",()=>{
 </script>
 <div class="toast" id="toast" role="status"></div><script>
 (function(){
-const TPL_FIELDS=[["reference","Reference"],["carrier","Carrier"],["origin","Origin"],["destination","Destination"],["mode","Mode"],["status","Status"],["eta","ETA"],["plannedDeparture","Planned departure (ETD)"],["actualDeparture","Actual departure"],["actualDelivery","Actual delivery"],["tracking","Tracking ID"],["container","Container"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["vessel","Vessel"],["service","Voyage / service / flight"],["exporter","Exporter / shipper"],["exporterAddress","Exporter address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["volume","Volume"],["sealNumber","Seal number"],["marksNumbers","Marks and numbers"],["countryOfOrigin","Country of origin"],["poReference","PO reference"],["paymentTerms","Payment terms"],["freightTerms","Freight terms"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["cost","Cost"],["siCutoff","SI cutoff"],["vgmCutoff","VGM cutoff"],["cargoCutoff","Cargo cutoff"],["documentCutoff","Document cutoff"],["lastFreeDay","Last free day"],["freeTimeDays","Free time days"],["exceptionOwner","Owner"],["nextAction","Next action"],["trailerNumber","Trailer number"],["proNumber","Pro number"],["specialInstructions","Special instructions"],["__today","Today date"],["","Leave blank"]];
+const TPL_FIELDS=[["reference","Reference"],["carrier","Carrier"],["origin","Origin"],["destination","Destination"],["mode","Mode"],["status","Status"],["eta","ETA"],["plannedDeparture","Planned departure (ETD)"],["actualDeparture","Actual departure"],["actualDelivery","Actual delivery"],["tracking","Tracking ID"],["container","Container"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["vessel","Vessel"],["service","Voyage / service / flight"],["exporter","Exporter / shipper"],["exporterAddress","Exporter address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["volume","Volume"],["sealNumber","Seal number"],["marksNumbers","Marks and numbers"],["countryOfOrigin","Country of origin"],["poReference","PO reference"],["paymentTerms","Payment terms"],["freightTerms","Freight terms"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["cost","Cost"],["siCutoff","SI cutoff (shipping instructions)"],["vgmCutoff","VGM cutoff"],["cargoCutoff","Cargo cutoff"],["documentCutoff","Document cutoff"],["lastFreeDay","Last free day"],["freeTimeDays","Free time days"],["exceptionOwner","Owner"],["nextAction","Next action"],["trailerNumber","Trailer number"],["proNumber","Pro number"],["specialInstructions","Special instructions"],["__today","Today date"],["","Leave blank"]];
 const SYN={shipper:"exporter",seller:"exporter",supplier:"exporter",consignor:"exporter",shipfrom:"exporter",from:"origin",buyer:"consignee",receiver:"consignee",customer:"consignee",consigneename:"consignee",shipto:"consignee",deliverto:"consignee",notify:"notifyParty",alsonotify:"notifyParty",bol:"billOfLading",bl:"billOfLading",billoflading:"billOfLading",masterbol:"billOfLading",housebol:"billOfLading",hbl:"billOfLading",mbl:"billOfLading",airwaybill:"awb",hawb:"awb",mawb:"awb",etd:"plannedDeparture",departure:"plannedDeparture",sailingdate:"plannedDeparture",shipdate:"plannedDeparture",pickupdate:"plannedDeparture",collectiondate:"plannedDeparture",arrival:"eta",arrivaldate:"eta",etadate:"eta",estimatedarrival:"eta",etddate:"plannedDeparture",departuredate:"plannedDeparture",deliverydate:"eta",expecteddelivery:"eta",ata:"eta",atd:"actualDeparture",voyage:"service",flight:"service",flightnumber:"service",truck:"trailerNumber",trucknumber:"trailerNumber",vehicleregistration:"trailerNumber",goods:"goodsDescription",description:"goodsDescription",commodity:"goodsDescription",cargodescription:"goodsDescription",hs:"hsCode",tariffcode:"hsCode",weight:"grossWeight",grosswt:"grossWeight",netwt:"netWeight",value:"totalValue",declaredvalue:"totalValue",invoicevalue:"totalValue",packages:"packageCount",pieces:"packageCount",pkgs:"packageCount",cartons:"packageCount",pallets:"packageCount",seal:"sealNumber",incoterm:"incoterms",deliveryterms:"incoterms",date:"__today",today:"__today",issuedate:"__today",pol:"origin",pod:"destination",portofloading:"origin",loadingport:"origin",portofdischarge:"destination",dischargeport:"destination",placeofreceipt:"origin",placeofdelivery:"destination",originport:"origin",destinationport:"destination",booking:"bookingReference",bookingno:"bookingReference",trackingid:"tracking",trackingno:"tracking",containernumber:"container",containernr:"container",equipmentnumber:"container",lfd:"lastFreeDay",lastfreeday:"lastFreeDay",freeday:"lastFreeDay",consigneeaddress:"consigneeAddress",shiptoaddress:"consigneeAddress",buyeraddress:"consigneeAddress",shipperaddress:"exporterAddress",shipfromaddress:"exporterAddress",selleraddress:"exporterAddress",notifyaddress:"notifyAddress",invoiceno:"invoiceNumber",invoicenumber:"invoiceNumber",cbm:"volume",measurement:"volume",cubicmetres:"volume",qty:"quantity",billofladingno:"billOfLading",bolno:"billOfLading",carriername:"carrier",shippingline:"carrier",sealnumber:"sealNumber",sealnumbers:"sealNumber",customerorderno:"poReference",customerordernumber:"poReference",customerreference:"poReference",customerref:"poReference",pono:"poReference",purchaseorder:"poReference",commoditydescription:"goodsDescription",descriptionofgoods:"goodsDescription",specialinstructions:"specialInstructions",deliveryinstructions:"specialInstructions",handlinginstructions:"specialInstructions",handlingnotes:"specialInstructions",additionalshipperinfo:"exporterAddress",markandnumbers:"marksNumbers",marksnumbers:"marksNumbers",shippingmarks:"marksNumbers",freight:"freightTerms",freightchargeterms:"freightTerms",feeterms:"freightTerms",prono:"proNumber",pronumber:"proNumber",trailerno:"trailerNumber",trailernumber:"trailerNumber",trailer:"trailerNumber",shippersignature:"signedBy",signature:"signedBy",signed:"signedBy",sicutooff:"siCutoff",documentcutoff:"documentCutoff",cargocutoff:"cargoCutoff",vgmcutoff:"vgmCutoff",countryoforigin:"countryOfOrigin",originofgoods:"countryOfOrigin",paymentterms:"paymentTerms",dangerousgoods:"dangerousGoods",hazardousgoods:"dangerousGoods",vgm:"vgmWeight",placeofissue:"placeOfIssue",freightcost:"cost",shippingcost:"cost",unitprice:"unitValue",priceperunit:"unitValue",currencycode:"currency",consignmentno:"consignmentNumber",consignmentnote:"consignmentNumber",waybill:"awb",reference:"reference",shipmentreference:"reference",jobnumber:"reference",filenumber:"reference"};
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const ABBR={no:"number",nr:"number",num:"number",qty:"quantity",wt:"weight",amt:"amount",desc:"description",addr:"address",ref:"reference",dest:"destination",orig:"origin",pkgs:"packages",pkg:"packages",pcs:"pieces",ctns:"cartons",inv:"invoice",doc:"document",docs:"document",sig:"signature",tel:"phone",mob:"phone"};
@@ -2190,7 +2194,7 @@ function renderPreview(){
  }else{
   pre.innerHTML="<div class='tplPreviewEmpty'>No blanks found in this template.</div>";
  }
- const fill=$id("fillTemplate");if(fill)fill.disabled=!(tpl.placeholders.length&&row);const pr=$id("printTemplate");if(pr){pr.disabled=!(tpl.placeholders.length&&row);if(!pr.onclick)pr.onclick=()=>{document.body.classList.add("printing-template");const done=()=>{document.body.classList.remove("printing-template");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);window.print();setTimeout(done,1000)}}const zi=$id("tplZoomIn"),zo=$id("tplZoomOut");if(zi&&!zi.onclick)zi.onclick=()=>{tplZoom=Math.min(300,tplZoom+25);applyTplZoom()};if(zo&&!zo.onclick)zo.onclick=()=>{tplZoom=Math.max(50,tplZoom-25);applyTplZoom()};
+ ["fillTemplatePdf","fillTemplateDocx"].forEach(id=>{const b=$id(id);if(b)b.disabled=!(tpl.placeholders.length&&row)});const pr=$id("printTemplate");if(pr){pr.disabled=!(tpl.placeholders.length&&row);if(!pr.onclick)pr.onclick=()=>{document.body.classList.add("printing-template");const done=()=>{document.body.classList.remove("printing-template");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);window.print();setTimeout(done,1000)}}const zi=$id("tplZoomIn"),zo=$id("tplZoomOut");if(zi&&!zi.onclick)zi.onclick=()=>{tplZoom=Math.min(300,tplZoom+25);applyTplZoom()};if(zo&&!zo.onclick)zo.onclick=()=>{tplZoom=Math.max(50,tplZoom-25);applyTplZoom()};
  const meta=$id("templateMeta");
  if(meta&&tpl.placeholders.length)meta.textContent=tpl.placeholders.length+" blank"+(tpl.placeholders.length===1?"":"s")+" found. "+matchedCount()+" matched.";
 }
@@ -2245,17 +2249,48 @@ function renderMapping(){
  }));
 }
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-async function fillTemplate(){
+
+function tplFilledLines(row){
+ return tpl.placeholders.map(p=>[p,String((tpl.values||{})[p]||"").trim()]);
+}
+async function tplGeneratedPdf(row){
+ const {PDFDocument,StandardFonts,rgb}=await ensurePdf();
+ const pdf=await PDFDocument.create();const font=await pdf.embedFont(StandardFonts.Helvetica);const bold=await pdf.embedFont(StandardFonts.HelveticaBold);
+ let page=pdf.addPage([595,842]);let y=790;
+ const clean=t=>String(t).replace(/[^\x20-\x7E]/g,"");
+ page.drawText(clean(tpl.name.replace(/\.[^.]+$/,"")),{x:48,y,size:16,font:bold,color:rgb(0.1,0.12,0.1)});y-=28;
+ for(const [label,value] of tplFilledLines(row)){
+  const lines=[];let cur=label+": "+value;
+  while(cur.length>92){lines.push(cur.slice(0,92));cur=cur.slice(92)}lines.push(cur);
+  for(const ln of lines){if(y<56){page=pdf.addPage([595,842]);y=790}page.drawText(clean(ln),{x:48,y,size:11,font,color:rgb(0.1,0.12,0.1)});y-=17}
+  y-=4;
+ }
+ return new Blob([await pdf.save()],{type:"application/pdf"});
+}
+async function tplGeneratedDocx(row){
+ const JSZip=await ensureZip();const zip=new JSZip();
+ const escX=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const paras=tplFilledLines(row).map(([l,v])=>"<w:p><w:r><w:rPr><w:b/></w:rPr><w:t xml:space=\"preserve\">"+escX(l)+": </w:t></w:r><w:r><w:t xml:space=\"preserve\">"+escX(v)+"</w:t></w:r></w:p>").join("");
+ zip.file("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ zip.file("_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ zip.file("word/document.xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paras+'</w:body></w:document>');
+ return zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+async function fillTemplate(format){
  if(!tpl)return;
  const row=tplRow();
  if(!row){status("Pick a shipment first.");return}
  const missing=tpl.placeholders.filter(p=>tpl.mapping[p]&&!String((tpl.values||{})[p]||"").trim());
  if(missing.length&&!confirm("These values are missing and will be left blank: "+missing.join(", ")+". Download anyway?"))return;
  const base=tpl.name.replace(/\.[^.]+$/,"");
- const outName=((row.reference||"shipment")+"-"+base+"."+tpl.ext).replace(/[^a-z0-9.\-]+/gi,"-");
+ const wantPdf=format==="pdf",wantDocx=format==="docx";
+ const outExt=wantPdf?"pdf":wantDocx?"docx":tpl.ext;
+ const outName=((row.reference||"shipment")+"-"+base+"."+outExt).replace(/[^a-z0-9.\-]+/gi,"-");
  status("Filling "+outName+"...");
  try{
-  if(tpl.ext==="pdf"){
+  if(wantPdf&&tpl.ext!=="pdf"){download(await tplGeneratedPdf(row),outName);}
+  else if(wantDocx&&tpl.ext!=="docx"){download(await tplGeneratedDocx(row),outName);}
+  else if(tpl.ext==="pdf"){
    const {PDFDocument,StandardFonts,rgb}=await ensurePdf();const pdf=await PDFDocument.load(tpl.buffer);
    if(tpl.pdfMode==="printable"&&tpl.pdfLabels){
     const font=await pdf.embedFont(StandardFonts.Helvetica);
@@ -2307,7 +2342,7 @@ function init(){
    try{const l=savedTemplates().filter(t=>t.name!==f.name);l.push({name:f.name,data:bufToB64(buf),mapping:tpl.mapping,placeholders:tpl.placeholders,savedAt:Date.now()});localStorage.setItem("shiftTemplates",JSON.stringify(l));renderSaved()}catch(e){if(ok)status("Too large to save here. You can still download it.")}
   }
  });
- const fill=$id("fillTemplate");if(fill)fill.onclick=fillTemplate;
+ const fillPdf=$id("fillTemplatePdf");if(fillPdf)fillPdf.onclick=()=>fillTemplate("pdf");const fillDocx=$id("fillTemplateDocx");if(fillDocx)fillDocx.onclick=()=>fillTemplate("docx");
  const toggle=$id("toggleMatched");if(toggle)toggle.onclick=()=>{const m=$id("templateMatched");if(m){m.hidden=!m.hidden;renderMapping()}};
  document.querySelectorAll("[data-doc-view]").forEach(b=>b.onclick=()=>showDocView(b.dataset.docView));
  const changeBtn=$id("changeTemplate");if(changeBtn)changeBtn.onclick=()=>{const d=$id("templateDetail");if(d)d.hidden=true;syncTemplateChrome();renderSaved();status("")};
@@ -2317,7 +2352,7 @@ function init(){
  const docSel=$id("documentShipment");if(docSel)docSel.addEventListener("change",()=>{refreshTplShipments();if(tpl){refillValues();renderMapping()}renderPreview()});
  const sample=$id("sampleTemplate");
  if(sample)sample.onclick=()=>{
-  const sampleText="Shipping instructions\n\nDate: ____\nReference: [Reference]\nShipper: {Shipper}\nConsignee: ____\nConsignee address: ____\nOrigin: [Origin]\nDestination: [Destination]\nCarrier: ____\nVessel: ____\nVoyage: ____\nContainer: ____\nSeal: ____\nBill of Lading: ____\nGoods: ____\nHS code: ____\nPackages: ____\nGross weight: ____\nIncoterms: ____\nETD: ____\nETA: ____\nSI cutoff: ____\nLast free day: ____\n";
+  const sampleText="Shipping instructions\n\nDate: ____\nReference: [Reference]\nShipper: {Shipper}\nConsignee: ____\nConsignee address: ____\nOrigin: [Origin]\nDestination: [Destination]\nCarrier: ____\nVessel: ____\nVoyage: ____\nContainer: ____\nSeal: ____\nBill of Lading: ____\nGoods: ____\nHS code: ____\nPackages: ____\nGross weight: ____\nIncoterms: ____\nETD: ____\nETA: ____\nSI cutoff (shipping instructions): ____\nLast free day: ____\n";
   download(new Blob([sampleText],{type:"text/plain"}),"shift-sample-template.txt");
   status("Sample downloaded.");
  };
