@@ -642,6 +642,25 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 .docWatermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:700 64px Arial,sans-serif;letter-spacing:.18em;color:rgba(193,39,27,.10);transform:rotate(-24deg)}
 .documentPage{position:relative;overflow:hidden}
 </style>
+<style>
+@media(max-width:760px){
+ html,body{overflow-x:hidden;max-width:100%}
+ body.workspace-page .workspaceShell{grid-template-columns:minmax(0,1fr)!important;width:100%}
+ body.workspace-page .workspaceMain{min-width:0;padding:20px 16px 44px}
+ body.workspace-page .workspaceSidebar{min-width:0;padding:10px 12px}
+ body.workspace-page .workspaceNav{flex-wrap:wrap;overflow-x:visible;gap:2px}
+ body.workspace-page .workspaceNavBtn{padding:8px 7px;font-size:12px}
+ .calmSummary{font-size:21px;line-height:1.45;overflow-wrap:break-word}
+ .greeting{font-size:30px}
+ .chartInner{min-width:0}
+ .attentionRow,.calmRow{grid-template-columns:minmax(0,1fr);gap:6px}
+ .documentControls{grid-template-columns:1fr}
+ .documentWorkspace{grid-template-columns:minmax(0,1fr)}
+ .tplBoxes{grid-template-columns:1fr}
+ .dataTools{flex-direction:column;gap:12px}
+ select,input,textarea{max-width:100%}
+}
+</style>
 </head><body class="workspace-page">
 <section class="workspace" id="workspace">
 <div class="workspaceShell">
@@ -741,9 +760,9 @@ function buildSampleRows(){return [
 {reference:"SHP1081",carrier:"MSC",origin:"Montreal",destination:"Antwerp",mode:"Ocean",status:"Delayed",plannedDeparture:sampleDate(-15),actualDeparture:sampleDate(-14),eta:sampleDate(-2),cost:"EUR 2,930",container:"TCLU7654320",vessel:"MV Coral Star",service:"NE6",billOfLading:"MEDU664018237",bookingReference:"664018237",exporter:"Crescent Auto Parts Ltd",consignee:"EuroParts NV",notifyParty:"EuroParts NV",goodsDescription:"Automotive brake components",hsCode:"8708.30",quantity:"9600",unit:"pieces",packageCount:"240",grossWeight:"12,480 kg",netWeight:"11,760 kg",unitValue:"6.40",currency:"EUR",totalValue:"61,440",incoterms:"CIF Antwerp",invoiceNumber:"INV-0369",invoiceDate:sampleDate(-16)},
 {reference:"SHP1088",carrier:"ONE",origin:"Osaka",destination:"Los Angeles",mode:"Ocean",status:"In transit",plannedDeparture:sampleDate(-9),actualDeparture:sampleDate(-9),eta:sampleDate(6),cost:"USD 3,210",container:"ONEU5529077",vessel:"MV Pacific Bridge",service:"PS4",billOfLading:"ONEY552018760",bookingReference:"552018760",tracking:"ONEU5529077",exporter:"BluePeak Packaging Ltd",consignee:"FreshKart Retail Inc",goodsDescription:"Packaging materials",hsCode:"4819.10",quantity:"3000",unit:"pieces",packageCount:"150",grossWeight:"4,200 kg",netWeight:"3,950 kg",unitValue:"1.85",currency:"USD",totalValue:"5,550",incoterms:"DDP Los Angeles",invoiceNumber:"INV-0424",invoiceDate:sampleDate(-10)}
 ]}
-const sampleRows=buildSampleRows().map(r=>Object.assign({
+const ORIGIN_COUNTRY={Singapore:"Singapore",Toronto:"Canada",Santos:"Brazil",Chicago:"United States",Busan:"South Korea",Montreal:"Canada",Osaka:"Japan"};const sampleRows=buildSampleRows().map(r=>Object.assign({
  exporterAddress:r.origin+" export office",consigneeAddress:r.destination+" receiving office",notifyAddress:(r.notifyParty||r.consignee)+", "+r.destination,
- poReference:"PO-"+String(r.reference).replace("SHP",""),paymentTerms:"30 days from invoice date",countryOfOrigin:r.origin,
+ poReference:"PO-"+String(r.reference).replace("SHP",""),paymentTerms:"30 days from invoice date",countryOfOrigin:ORIGIN_COUNTRY[r.origin]||r.origin,
  marksNumbers:r.reference+" / 1-"+(r.packageCount||""),sealNumber:r.mode==="Ocean"?"SEAL"+String(r.reference).replace("SHP",""):"",
  volume:"12.5 CBM",dangerousGoods:"Not dangerous goods",vgmWeight:r.grossWeight,placeOfIssue:r.origin,signedBy:r.exporter,
  freightTerms:"Freight prepaid",
@@ -1362,7 +1381,9 @@ function shiftRouteRisk(r,signals,today){
  if(core.length){score+=Math.min(2,core.length);reasons.push("Missing "+core.map(function(f){return f[1]}).join(", ")+" makes this shipment harder to chase.")}
  if(!shiftTrackingId(r)){score+=1;reasons.push("No tracking ID is saved, so carrier updates cannot be matched yet.")}
  var w=signals.weather;
- if(w&&!w.missing){
+ var etaDays=eta?shiftDiffDays(eta,now):null;
+ var weatherRelevant=etaDays!==null&&etaDays<=7;
+ if(w&&!w.missing&&weatherRelevant){
   var gust=Number(w.peakGust)||0,rain=Number(w.peakRain)||0,wind=Number(w.current&&w.current.wind_speed_10m)||0;
   if(gust>=60){score+=2;reasons.push("Strong gusts near "+(dest||"the destination")+" are forecast in the next 24 hours, peak "+Math.round(gust)+" km/h.")}
   else if(gust>=40||wind>=40){score+=1;reasons.push("Wind near "+(dest||"the destination")+" may slow handling, peak gust "+Math.round(Math.max(gust,wind))+" km/h.")}

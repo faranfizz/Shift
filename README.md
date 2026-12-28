@@ -4,7 +4,7 @@
 
 Live prototype: https://shiftconcept.vercel.app
 
-Working prototype with fictional sample data. No live carrier tracking, user accounts or connected mailbox yet.
+Working prototype with fictional sample data. No live carrier tracking or user accounts yet.
 
 SHIFT turns a messy shipment spreadsheet into an operations workspace. Upload the file you already have, Excel or CSV, with whatever column names your carrier or warehouse used, and SHIFT standardises it into a shipment register, separates planning from shipments already moving, flags what needs attention, and gives you views for planning, tracking details, documents, route updates and the data itself.
 
@@ -21,7 +21,7 @@ SHIFT is my attempt to remove that first, tedious step and put the whole operati
 - **Operations workspace**: shipments are separated by lifecycle stage using the supplied status and dates: **Planning** (before departure, with departure schedule and readiness review), **Tracking** (confirmed dispatched or in transit), delivered, and needs-attention. The overview opens with a plain-language summary of the whole picture, arrivals by week, with the share needing attention in orange, a Needs your attention list with fix links, then Upcoming, In transit and Delivered as quiet lists.
 - **Tracking details**: SHIFT recognises the identifier each mode needs (container / Bill of Lading / booking reference for ocean, AWB for air, consignment number for road) and shows how many shipments have one. Carrier updates are **not** connected yet. Carrier links open the carrier site with the identifier filled in.
 - **Shipment records**: open any shipment for a detail page with movement dates, parties and cargo, editable fields, and a shipment history where you can record events (pickup confirmed, documents received, and so on). Edits are saved in your browser's local register.
-- **Documents**: commercial invoice, packing list, Bill of Lading draft and shipping instructions are shown as a document sheet filled from the shipment record, each with its own fields. Anything missing is marked `[MISSING]` and listed. Drafts export as PDF or DOCX, or print. They are working drafts, not carrier-issued or legally validated documents. You can also upload your own DOCX, XLSX, CSV, TXT, HTML or PDF template. SHIFT detects blanks and labels generically, placeholders like [Consignee] or {{consignee}}, label lines like Consignee: ____, table headers, PDF form fields, and printable PDF forms with printed labels and blank spaces. Each label is matched to shipment data by name, unknown labels are left blank unless you map them, and your mapping is saved with the template in your browser only. Check the label to value preview, and SHIFT fills it from the chosen shipment and downloads the filled file in the same format.
+- **Documents**: six drafts, commercial invoice, packing list, Bill of Lading draft, shipping instructions, arrival notice and delivery order, are shown as a document sheet filled from the shipment record, each with its own fields. Anything missing is marked `[MISSING]` and listed. Drafts export as PDF or DOCX, or print. They are working drafts, not carrier-issued or legally validated documents. You can also upload your own DOCX, XLSX, CSV, TXT, HTML or PDF template. SHIFT detects blanks and labels generically, placeholders like [Consignee] or {{consignee}}, label lines like Consignee: ____, table headers, PDF form fields, and printable PDF forms with printed labels and blank spaces. Each label is matched to shipment data by name and shown as an editable box with the value filled in. Unknown labels sit under Please fill the missing info for you to type into. The original page preview shows values in place, and Download PDF, Download DOCX and Print sit under it. Templates are saved in your browser only.
 - **Route updates**: search recent public reporting (Google News) and current port-area weather (Open-Meteo) for a port, city, route or carrier, with topic shortcuts for ports, routes, carriers, trade, strikes and weather. Reports are research leads, not confirmed events for your shipments, and they never change a shipment's status or ETA automatically.
 
 ## Try it
@@ -54,7 +54,9 @@ Then open http://localhost:8001. Note that a plain static server can't run the `
 
 ## Real versus demo
 
-Real: spreadsheet import and cleanup, calm overview and attention list, planning with cutoffs and readiness, milestone timelines, last free day warnings, tracking identifiers with carrier tracking links, shipment records, editable data, document drafts including arrival notice and delivery order with document status and PDF and DOCX export, your own template autofill for DOCX, XLSX, CSV, TXT, HTML and PDF, including printable PDF forms, exception owner and follow up dates, and route updates from public news and weather.
+Real: spreadsheet import and cleanup, calm overview and attention list, planning with cutoffs and readiness, milestone timelines, last free day warnings, tracking identifiers with carrier tracking links, shipment records, editable data, six document drafts with document status and PDF and DOCX export, your own template autofill for DOCX, XLSX, CSV, TXT, HTML and PDF, including printable PDF forms, exception owner and follow up dates, and route updates from public news and weather.
+
+Demo: fictional sample shipments, companies and values. No live carrier tracking, no user accounts, no shared registers, no customs filing and no carrier issued documents. Data lives in one browser. Documents are working drafts to check before use.
 
 
 ## Project status
