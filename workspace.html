@@ -463,6 +463,7 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .tplMap>span{font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f}
 .tplMap input{min-width:0;width:100%;box-sizing:border-box;height:40px}
 .tplPreviewSection{margin-top:34px}
+.tplDownloadRow{margin-top:18px}
 .tplPreviewHead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .tplPreviewToggle{display:flex;gap:0}
 .tplPreviewToggle button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 16px 8px 0;margin-right:22px;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f;cursor:pointer}
@@ -488,7 +489,7 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .tplHtmlTable td{padding:13px 14px 13px 0;font:500 15px/1.45 Georgia,serif;color:#252923;vertical-align:top;overflow-wrap:anywhere}
 .tplHtmlTable td.tplBlank{color:#b3261e;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 @media(max-width:900px){.templateMapping{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.templateMapping{grid-template-columns:1fr}.tplHtmlRows{grid-template-columns:1fr}.tplHtmlPreview{padding:28px 22px}.tplTopRow{align-items:stretch}.tplTopRow #fillTemplate{width:100%}}
+@media(max-width:680px){.templateMapping{grid-template-columns:1fr}.tplHtmlRows{grid-template-columns:1fr}.tplHtmlPreview{padding:28px 22px}.tplTopRow{align-items:stretch}.tplDownloadRow #fillTemplate{width:100%}}
 .tplChangeRow{margin:0 0 14px}
 .tplChangeRow button{background:none;border:0;padding:0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline;margin-right:22px}
 
@@ -715,7 +716,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div id="templateDetail" class="tplDetail" hidden>
 <h4 id="templateName"></h4><p id="templateMeta" class="tplMeta"></p>
 <div class="tplChangeRow"><button type="button" id="changeTemplate">Change template</button><button type="button" id="uploadNewTemplate">Upload a new template</button></div>
-<div class="tplTopRow"><div class="tplFillRow"><label>Shipment<select id="templateShipment"></select></label></div><button type="button" id="fillTemplate" disabled>Download</button></div>
+<div class="tplTopRow"><div class="tplFillRow"><label>Shipment<select id="templateShipment"></select></label></div></div>
 <div class="tplBoxes">
 <div id="templateCheck"></div>
 <button type="button" id="toggleMatched" class="tplToggle" aria-expanded="false" hidden>Show matched fields</button>
@@ -724,6 +725,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div class="tplPreviewSection">
 <div class="tplPreviewHead"><div class="tplPreviewToggle" role="tablist" aria-label="Template preview"><button type="button" role="tab" aria-selected="true" class="active" data-tpl-preview="html">Preview</button><button type="button" role="tab" aria-selected="false" data-tpl-preview="original">Original page</button></div><div class="tplZoom" id="tplZoom" hidden><button type="button" id="tplZoomOut">Zoom out</button><button type="button" id="tplZoomIn">Zoom in</button></div></div>
 <div id="templatePreview" class="tplPreview"></div>
+<div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download</button></div>
 </div>
 </div>
 </div>
@@ -2293,7 +2295,7 @@ function renderMapping(){
  if(!tpl.placeholders.length){check.innerHTML="";matched.innerHTML="";if(toggle)toggle.hidden=true;return}
  const checkList=tpl.placeholders.filter(isCheck);
  const matchedList=tpl.placeholders.filter(p=>!isCheck(p));
- check.innerHTML=checkList.length?"<h4 class='tplCheckHead'>Check these</h4><div class='templateMapping'>"+checkList.map(mapRow).join("")+"</div>":"";
+ check.innerHTML=checkList.length?"<h4 class='tplCheckHead'>Please fill the missing info</h4><div class='templateMapping'>"+checkList.map(mapRow).join("")+"</div>":"";
  matched.innerHTML=matchedList.map(mapRow).join("");
  if(toggle){toggle.hidden=!matchedList.length;toggle.textContent=(matched.hidden?"Show matched fields":"Hide matched fields")+" ("+matchedList.length+")";toggle.setAttribute("aria-expanded",String(!matched.hidden))}
  [check,matched].forEach(el=>el.querySelectorAll("[data-tpl-value]").forEach(inp=>inp.oninput=()=>{
