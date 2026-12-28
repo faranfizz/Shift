@@ -155,9 +155,7 @@ export default async function handler(req, res) {
           ],
           "consignmentNumber": [
                 "consignmentnumber",
-                "consignmentnote",
-                "pronumber",
-                "pro"
+                "consignmentnote"
           ],
           "trackingUrl": [
                 "trackingurl",
@@ -295,7 +293,10 @@ export default async function handler(req, res) {
           "vgmWeight": ["vgm","vgmweight","verifiedgrossmass"],
           "placeOfIssue": ["placeofissue","issuedat","issueplace"],
           "signedBy": ["signedby","signatory","authorisedsignatory","authorizedsignatory"],
-          "siCutoff":["sicutoff","shippinginstructioncutoff"],"vgmCutoff":["vgmcutoff"],"cargoCutoff":["cargocutoff","cycutoff","gateincutoff","closingdate"],"documentCutoff":["documentcutoff","doccutoff"],"lastFreeDay":["lastfreeday","lastfreedate"],"freeTimeDays":["freetimedays","freetime"],"exceptionOwner":["exceptionowner","owner","assignedto"],"exceptionDue":["exceptiondue","followupdue","duedate"],"nextAction":["nextaction","followupaction"]
+          "siCutoff":["sicutoff","shippinginstructioncutoff"],"vgmCutoff":["vgmcutoff"],"cargoCutoff":["cargocutoff","cycutoff","gateincutoff","closingdate"],"documentCutoff":["documentcutoff","doccutoff"],"lastFreeDay":["lastfreeday","lastfreedate"],"freeTimeDays":["freetimedays","freetime"],"exceptionOwner":["exceptionowner","owner","assignedto"],"exceptionDue":["exceptiondue","followupdue","duedate"],"nextAction":["nextaction","followupaction"],
+          "trailerNumber":["trailernumber","trailerno","trailer","trailerid"],
+          "proNumber":["pronumber","prono","pro","proreference"],
+          "specialInstructions":["specialinstructions","handlinginstructions","handlingnotes","deliveryinstructions","instructions"]
     };
     const DATE_FIELDS=["eta","plannedDeparture","actualDeparture","actualDelivery","invoiceDate","siCutoff","vgmCutoff","cargoCutoff","documentCutoff","lastFreeDay","exceptionDue"];
     function isoDateValue(v){
