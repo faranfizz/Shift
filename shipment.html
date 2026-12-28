@@ -314,7 +314,9 @@ function shiftRouteRisk(r,signals,today){
  if(core.length){score+=Math.min(2,core.length);reasons.push("Missing "+core.map(function(f){return f[1]}).join(", ")+" makes this shipment harder to chase.")}
  if(!shiftTrackingId(r)){score+=1;reasons.push("No tracking ID is saved, so carrier updates cannot be matched yet.")}
  var w=signals.weather;
- if(w&&!w.missing){
+ var etaDays=eta?shiftDiffDays(eta,now):null;
+ var weatherRelevant=etaDays!==null&&etaDays<=7;
+ if(w&&!w.missing&&weatherRelevant){
   var gust=Number(w.peakGust)||0,rain=Number(w.peakRain)||0,wind=Number(w.current&&w.current.wind_speed_10m)||0;
   if(gust>=60){score+=2;reasons.push("Strong gusts near "+(dest||"the destination")+" are forecast in the next 24 hours, peak "+Math.round(gust)+" km/h.")}
   else if(gust>=40||wind>=40){score+=1;reasons.push("Wind near "+(dest||"the destination")+" may slow handling, peak gust "+Math.round(Math.max(gust,wind))+" km/h.")}
@@ -410,7 +412,7 @@ function paintHeader(){
  $("routeTo").textContent=row.destination||"Destination not supplied";
  $("routeFromDate").textContent=row.actualDeparture?("Departed "+fmtFull(row.actualDeparture)):row.plannedDeparture?("Planned departure "+fmtFull(row.plannedDeparture)):"";
  $("routeToDate").textContent=row.actualDelivery?("Delivered "+fmtFull(row.actualDelivery)):row.eta?("Estimated arrival "+fmtFull(row.eta)):"";
- $("trackingId").value=row.tracking||"";
+ $("trackingId").value=shiftTrackingId(row);
  const delivered=stage(row)==="Delivered";
  $("deliverySection").hidden=!delivered;
  $("trackingForm").hidden=delivered;
