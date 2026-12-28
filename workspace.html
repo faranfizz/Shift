@@ -448,8 +448,8 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .tplDetail{margin-top:18px;border-top:1px solid #d9ded5;padding-top:18px}
 .tplDetail h4{margin:0 0 4px;font:700 16px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#293128}
 .tplMeta{color:#626b5f;font:13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0 0 16px}
-.tplPreview{background:#f8f7f2;border:1px solid #d9ded5;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#293128;max-height:320px;overflow:auto;margin:14px 0}
-.tplFillRow{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin-top:6px}
+.tplPreview{background:#f8f7f2;border:1px solid #d9ded5;padding:12px 16px;font:13px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#293128;max-height:220px;overflow:auto;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 22px}.tplPreview div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tplCheckHead{font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#293128;margin:18px 0 4px}.tplToggle{background:none;border:0;padding:6px 0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline}
+.tplFillRow{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin:6px 0 4px}
 .tplFillRow label{display:flex;flex-direction:column;gap:8px;min-width:260px;font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f}
 .tplFillRow select{height:40px;padding:0 10px;border:1px solid #cfd5cb;background:#fff;color:#293128;font:13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 #fillTemplate{height:44px;padding:0 26px;border:1px solid #354a35;background:#354a35;color:#fff;font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
@@ -655,9 +655,11 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <p id="templateStatus" class="tplStatus" aria-live="polite"></p>
 <div id="templateDetail" class="tplDetail" hidden>
 <h4 id="templateName"></h4><p id="templateMeta" class="tplMeta"></p>
-<div id="templateMapping" class="templateMapping"></div>
-<pre id="templatePreview" class="tplPreview"></pre>
 <div class="tplFillRow"><label>Shipment<select id="templateShipment"><option value="">Select a shipment</option></select></label><button type="button" id="fillTemplate" disabled>Fill template</button></div>
+<div id="templateCheck"></div>
+<button type="button" id="toggleMatched" class="tplToggle" aria-expanded="false" hidden>Show matched fields</button>
+<div id="templateMatched" class="templateMapping" hidden></div>
+<div id="templatePreview" class="tplPreview"></div>
 </div>
 <h4>Saved templates</h4><div id="savedTemplates"></div></div>
 <div class="sectionLine docSectionHead"><h3>SHIFT documents</h3></div>
@@ -1733,7 +1735,7 @@ window.addEventListener("pageshow",()=>{
 <div class="toast" id="toast" role="status"></div><script>
 (function(){
 const TPL_FIELDS=[["reference","Reference"],["carrier","Carrier"],["origin","Origin"],["destination","Destination"],["mode","Mode"],["status","Status"],["eta","ETA"],["plannedDeparture","Planned departure (ETD)"],["actualDeparture","Actual departure"],["actualDelivery","Actual delivery"],["tracking","Tracking ID"],["container","Container"],["billOfLading","Bill of Lading"],["bookingReference","Booking reference"],["awb","Air Waybill"],["consignmentNumber","Consignment number"],["vessel","Vessel"],["service","Voyage / service / flight"],["exporter","Exporter / shipper"],["exporterAddress","Exporter address"],["consignee","Consignee"],["consigneeAddress","Consignee address"],["notifyParty","Notify party"],["notifyAddress","Notify address"],["invoiceNumber","Invoice number"],["invoiceDate","Invoice date"],["goodsDescription","Goods description"],["hsCode","HS code"],["quantity","Quantity"],["unit","Unit"],["unitValue","Unit value"],["currency","Currency"],["totalValue","Total value"],["incoterms","Incoterms"],["packageCount","Packages"],["grossWeight","Gross weight"],["netWeight","Net weight"],["volume","Volume"],["sealNumber","Seal number"],["marksNumbers","Marks and numbers"],["countryOfOrigin","Country of origin"],["poReference","PO reference"],["paymentTerms","Payment terms"],["freightTerms","Freight terms"],["dangerousGoods","Dangerous goods"],["vgmWeight","VGM weight"],["placeOfIssue","Place of issue"],["signedBy","Signed by"],["cost","Cost"],["siCutoff","SI cutoff"],["vgmCutoff","VGM cutoff"],["cargoCutoff","Cargo cutoff"],["documentCutoff","Document cutoff"],["lastFreeDay","Last free day"],["freeTimeDays","Free time days"],["exceptionOwner","Owner"],["nextAction","Next action"],["trailerNumber","Trailer number"],["proNumber","Pro number"],["specialInstructions","Special instructions"],["__today","Today date"],["","Leave blank"]];
-const SYN={shipper:"exporter",seller:"exporter",supplier:"exporter",consignor:"exporter",shipfrom:"exporter",from:"origin",buyer:"consignee",receiver:"consignee",customer:"consignee",consigneename:"consignee",shipto:"consignee",deliverto:"consignee",notify:"notifyParty",alsonotify:"notifyParty",bol:"billOfLading",bl:"billOfLading",billoflading:"billOfLading",masterbol:"billOfLading",housebol:"billOfLading",hbl:"billOfLading",mbl:"billOfLading",airwaybill:"awb",hawb:"awb",mawb:"awb",etd:"plannedDeparture",departure:"plannedDeparture",sailingdate:"plannedDeparture",shipdate:"plannedDeparture",pickupdate:"plannedDeparture",collectiondate:"plannedDeparture",arrival:"eta",arrivaldate:"eta",etadate:"eta",estimatedarrival:"eta",etddate:"plannedDeparture",departuredate:"plannedDeparture",deliverydate:"eta",expecteddelivery:"eta",ata:"eta",atd:"actualDeparture",voyage:"service",flight:"service",flightnumber:"service",truck:"trailerNumber",trucknumber:"trailerNumber",vehicleregistration:"trailerNumber",goods:"goodsDescription",description:"goodsDescription",commodity:"goodsDescription",cargodescription:"goodsDescription",hs:"hsCode",tariffcode:"hsCode",weight:"grossWeight",grosswt:"grossWeight",netwt:"netWeight",value:"totalValue",amount:"totalValue",declaredvalue:"totalValue",codamt:"totalValue",invoicevalue:"totalValue",packages:"packageCount",pieces:"packageCount",pkgs:"packageCount",cartons:"packageCount",pallets:"packageCount",seal:"sealNumber",incoterm:"incoterms",deliveryterms:"incoterms",date:"__today",today:"__today",issuedate:"__today",pol:"origin",pod:"destination",portofloading:"origin",loadingport:"origin",portofdischarge:"destination",dischargeport:"destination",placeofreceipt:"origin",placeofdelivery:"destination",originport:"origin",destinationport:"destination",booking:"bookingReference",bookingno:"bookingReference",trackingid:"tracking",trackingno:"tracking",containernumber:"container",containernr:"container",equipmentnumber:"container",lfd:"lastFreeDay",lastfreeday:"lastFreeDay",freeday:"lastFreeDay",consigneeaddress:"consigneeAddress",shiptoaddress:"consigneeAddress",buyeraddress:"consigneeAddress",shipperaddress:"exporterAddress",shipfromaddress:"exporterAddress",selleraddress:"exporterAddress",notifyaddress:"notifyAddress",invoiceno:"invoiceNumber",invoicenumber:"invoiceNumber",cbm:"volume",measurement:"volume",cubicmetres:"volume",qty:"quantity",billofladingno:"billOfLading",bolno:"billOfLading",carriername:"carrier",shippingline:"carrier",sealnumber:"sealNumber",sealnumbers:"sealNumber",customerorderno:"poReference",customerordernumber:"poReference",customerreference:"poReference",customerref:"poReference",pono:"poReference",purchaseorder:"poReference",commoditydescription:"goodsDescription",descriptionofgoods:"goodsDescription",specialinstructions:"specialInstructions",deliveryinstructions:"specialInstructions",handlinginstructions:"specialInstructions",handlingnotes:"specialInstructions",thirdpartyfreightchargesbillto:"notifyParty",additionalshipperinfo:"exporterAddress",markandnumbers:"marksNumbers",marksnumbers:"marksNumbers",shippingmarks:"marksNumbers",freight:"freightTerms",freightchargeterms:"freightTerms",feeterms:"freightTerms",prono:"proNumber",pronumber:"proNumber",trailerno:"trailerNumber",trailernumber:"trailerNumber",trailer:"trailerNumber",shippersignature:"signedBy",signature:"signedBy",signed:"signedBy",scac:"carrier",sicutooff:"siCutoff",documentcutoff:"documentCutoff",cargocutoff:"cargoCutoff",vgmcutoff:"vgmCutoff",countryoforigin:"countryOfOrigin",originofgoods:"countryOfOrigin",paymentterms:"paymentTerms",dangerousgoods:"dangerousGoods",hazardousgoods:"dangerousGoods",vgm:"vgmWeight",placeofissue:"placeOfIssue",freightcost:"cost",shippingcost:"cost",unitprice:"unitValue",priceperunit:"unitValue",currencycode:"currency",consignmentno:"consignmentNumber",consignmentnote:"consignmentNumber",waybill:"awb",reference:"reference",shipmentreference:"reference",jobnumber:"reference",filenumber:"reference"};
+const SYN={shipper:"exporter",seller:"exporter",supplier:"exporter",consignor:"exporter",shipfrom:"exporter",from:"origin",buyer:"consignee",receiver:"consignee",customer:"consignee",consigneename:"consignee",shipto:"consignee",deliverto:"consignee",notify:"notifyParty",alsonotify:"notifyParty",bol:"billOfLading",bl:"billOfLading",billoflading:"billOfLading",masterbol:"billOfLading",housebol:"billOfLading",hbl:"billOfLading",mbl:"billOfLading",airwaybill:"awb",hawb:"awb",mawb:"awb",etd:"plannedDeparture",departure:"plannedDeparture",sailingdate:"plannedDeparture",shipdate:"plannedDeparture",pickupdate:"plannedDeparture",collectiondate:"plannedDeparture",arrival:"eta",arrivaldate:"eta",etadate:"eta",estimatedarrival:"eta",etddate:"plannedDeparture",departuredate:"plannedDeparture",deliverydate:"eta",expecteddelivery:"eta",ata:"eta",atd:"actualDeparture",voyage:"service",flight:"service",flightnumber:"service",truck:"trailerNumber",trucknumber:"trailerNumber",vehicleregistration:"trailerNumber",goods:"goodsDescription",description:"goodsDescription",commodity:"goodsDescription",cargodescription:"goodsDescription",hs:"hsCode",tariffcode:"hsCode",weight:"grossWeight",grosswt:"grossWeight",netwt:"netWeight",value:"totalValue",declaredvalue:"totalValue",invoicevalue:"totalValue",packages:"packageCount",pieces:"packageCount",pkgs:"packageCount",cartons:"packageCount",pallets:"packageCount",seal:"sealNumber",incoterm:"incoterms",deliveryterms:"incoterms",date:"__today",today:"__today",issuedate:"__today",pol:"origin",pod:"destination",portofloading:"origin",loadingport:"origin",portofdischarge:"destination",dischargeport:"destination",placeofreceipt:"origin",placeofdelivery:"destination",originport:"origin",destinationport:"destination",booking:"bookingReference",bookingno:"bookingReference",trackingid:"tracking",trackingno:"tracking",containernumber:"container",containernr:"container",equipmentnumber:"container",lfd:"lastFreeDay",lastfreeday:"lastFreeDay",freeday:"lastFreeDay",consigneeaddress:"consigneeAddress",shiptoaddress:"consigneeAddress",buyeraddress:"consigneeAddress",shipperaddress:"exporterAddress",shipfromaddress:"exporterAddress",selleraddress:"exporterAddress",notifyaddress:"notifyAddress",invoiceno:"invoiceNumber",invoicenumber:"invoiceNumber",cbm:"volume",measurement:"volume",cubicmetres:"volume",qty:"quantity",billofladingno:"billOfLading",bolno:"billOfLading",carriername:"carrier",shippingline:"carrier",sealnumber:"sealNumber",sealnumbers:"sealNumber",customerorderno:"poReference",customerordernumber:"poReference",customerreference:"poReference",customerref:"poReference",pono:"poReference",purchaseorder:"poReference",commoditydescription:"goodsDescription",descriptionofgoods:"goodsDescription",specialinstructions:"specialInstructions",deliveryinstructions:"specialInstructions",handlinginstructions:"specialInstructions",handlingnotes:"specialInstructions",additionalshipperinfo:"exporterAddress",markandnumbers:"marksNumbers",marksnumbers:"marksNumbers",shippingmarks:"marksNumbers",freight:"freightTerms",freightchargeterms:"freightTerms",feeterms:"freightTerms",prono:"proNumber",pronumber:"proNumber",trailerno:"trailerNumber",trailernumber:"trailerNumber",trailer:"trailerNumber",shippersignature:"signedBy",signature:"signedBy",signed:"signedBy",sicutooff:"siCutoff",documentcutoff:"documentCutoff",cargocutoff:"cargoCutoff",vgmcutoff:"vgmCutoff",countryoforigin:"countryOfOrigin",originofgoods:"countryOfOrigin",paymentterms:"paymentTerms",dangerousgoods:"dangerousGoods",hazardousgoods:"dangerousGoods",vgm:"vgmWeight",placeofissue:"placeOfIssue",freightcost:"cost",shippingcost:"cost",unitprice:"unitValue",priceperunit:"unitValue",currencycode:"currency",consignmentno:"consignmentNumber",consignmentnote:"consignmentNumber",waybill:"awb",reference:"reference",shipmentreference:"reference",jobnumber:"reference",filenumber:"reference"};
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const ABBR={no:"number",nr:"number",num:"number",qty:"quantity",wt:"weight",amt:"amount",desc:"description",addr:"address",ref:"reference",dest:"destination",orig:"origin",pkgs:"packages",pkg:"packages",pcs:"pieces",ctns:"cartons",inv:"invoice",doc:"document",docs:"document",sig:"signature",tel:"phone",mob:"phone"};
 const STOP=new Set(["the","of","for","and","please","enter","your","a","an","in","on","at","to","by","details","detail","information","info","name"]);
@@ -1741,15 +1743,17 @@ function labelTokens(s){
  const raw=String(s||"").replace(/([a-z])([A-Z])/g,"$1 $2").toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
  return raw.map(w=>ABBR[w]||w).filter(w=>!STOP.has(w));
 }
-function autoMap(ph){
+const TPL_BLOCK=new Set(["scac","codamt","codamount","cod","thirdpartyfreightchargesbillto","thirdparty","billto","sid","cid","locationno","palletslip","nmfc","class","type","hmx"]);
+function autoMapInfo(ph){
  const n=norm(ph);
- if(SYN[n])return SYN[n];
- for(const [k] of TPL_FIELDS){if(k&&norm(k)===n)return k}
- try{for(const k in aliases){if((aliases[k]||[]).some(a=>norm(a)===n))return k}}catch(e){}
- for(const [k,label] of TPL_FIELDS){if(k&&norm(label)===n)return k}
- // Fuzzy: token overlap against synonym phrases, field labels and import aliases.
+ if(TPL_BLOCK.has(n))return{key:"",conf:"none"};
+ if(SYN[n])return{key:SYN[n],conf:"exact"};
+ for(const [k] of TPL_FIELDS){if(k&&norm(k)===n)return{key:k,conf:"exact"}}
+ try{for(const k in aliases){if((aliases[k]||[]).some(a=>norm(a)===n))return{key:k,conf:"exact"}}}catch(e){}
+ for(const [k,label] of TPL_FIELDS){if(k&&norm(label)===n)return{key:k,conf:"exact"}}
+ try{for(const [l,k] of PDF_LABELS){if(norm(l)===n)return{key:k,conf:"exact"}}}catch(e){}
  const toks=labelTokens(ph);
- if(!toks.length)return "";
+ if(!toks.length)return{key:"",conf:"none"};
  const tset=new Set(toks);
  let best="",bestScore=0;
  const consider=(phrase,key)=>{
@@ -1765,8 +1769,11 @@ function autoMap(ph){
  for(const phrase in SYN)consider(phrase.replace(/([a-z])([A-Z])/g,"$1 $2"),SYN[phrase]);
  for(const [k,label] of TPL_FIELDS){if(k)consider(label,k);if(k)consider(k,k)}
  try{for(const k in aliases)for(const a of (aliases[k]||[]))consider(a,k)}catch(e){}
- return bestScore>=0.62?best:"";
+ if(bestScore>=0.95)return{key:best,conf:"exact"};
+ if(bestScore>=0.62)return{key:best,conf:"low"};
+ return{key:"",conf:"none"};
 }
+function autoMap(ph){return autoMapInfo(ph).key}
 function cleanName(p){return String(p||"").trim().replace(/\s+/g," ")}
 function validName(p){
  p=cleanName(p);
@@ -1888,7 +1895,7 @@ async function ensurePdfJs(){
  return window.pdfjsLib;
 }
 const PDF_LABELS=[
- ["Third Party Freight Charges - Bill To","notifyParty"],["Additional Shipper Info","exporterAddress"],
+ ["Additional Shipper Info","exporterAddress"],
  ["Bill of Lading No","billOfLading"],["Bill of Lading Number","billOfLading"],["BOL Number","billOfLading"],["B/L No","billOfLading"],
  ["Port of Loading","origin"],["Port of Discharge","destination"],["Place of Receipt","origin"],["Place of Delivery","destination"],
  ["Marks and Numbers","marksNumbers"],["Marks & Numbers","marksNumbers"],["Number of Packages","packageCount"],
@@ -1896,8 +1903,8 @@ const PDF_LABELS=[
  ["Customer Order Number","poReference"],["Special Instructions","specialInstructions"],["Handling Instructions","specialInstructions"],["Freight Charge Terms","freightTerms"],
  ["Seal Number(s)","sealNumber"],["Seal Number","sealNumber"],["Carrier Name","carrier"],["Ship From","exporter"],["Ship To","consignee"],
  ["Notify Party","notifyParty"],["Gross Weight","grossWeight"],["Net Weight","netWeight"],["Trailer No","trailerNumber"],["Trailer Number","trailerNumber"],
- ["Pro No","proNumber"],["Pro Number","proNumber"],["PRO Number","proNumber"],["SCAC","carrier"],["Pickup Date","plannedDeparture"],["Shipper Signature","signedBy"],["COD Amt","totalValue"],["# Pkgs","packageCount"],
- ["Shipper","exporter"],["Consignee","consignee"],["Notify","notifyParty"],["Vessel","vessel"],["Voyage","service"],
+ ["Pro No","proNumber"],["Pro Number","proNumber"],["PRO Number","proNumber"],["Pickup Date","plannedDeparture"],["Shipper Signature","signedBy"],["# Pkgs","packageCount"],
+ ["Handling Unit","unit"],["Package","packageCount"],["QTY","quantity"],["Shipper","exporter"],["Consignee","consignee"],["Notify","notifyParty"],["Vessel","vessel"],["Voyage","service"],
  ["Container","container"],["Seal","sealNumber"],["Booking","bookingReference"],["Carrier","carrier"],["Freight","freightTerms"],
  ["Measurement","volume"],["Packages","packageCount"],["Weight","grossWeight"],["Goods","goodsDescription"],["Date","__today"]
 ];
@@ -2037,18 +2044,22 @@ function refreshTplShipments(){
  if(rows.some(r=>r._rowId===current))sel.value=current;
  else if(rows.length)sel.value=rows[0]._rowId||"";
 }
+function isCheck(p){return !tpl.mapping[p]||tpl.confidence[p]!=="exact"}
+function matchedCount(){return tpl?tpl.placeholders.filter(p=>!isCheck(p)).length:0}
 function renderPreview(){
  const pre=$id("templatePreview");if(!pre||!tpl)return;
  const row=tplRow();
  if(tpl.placeholders.length){
-  pre.textContent=tpl.placeholders.map(p=>{
+  pre.innerHTML=tpl.placeholders.filter(p=>tpl.mapping[p]).map(p=>{
    const v=row?fmtVal(row,tpl.mapping[p]):"";
-   return p+" -> "+(v||"(blank)");
-  }).join("\n");
+   return "<div title='"+esc(p)+"'>"+esc(p)+" \u2192 "+esc(v||"(blank)")+"</div>";
+  }).join("")||"<div>Nothing matched yet.</div>";
  }else{
-  pre.textContent="No blanks found in this template.";
+  pre.innerHTML="<div>No blanks found in this template.</div>";
  }
  const fill=$id("fillTemplate");if(fill)fill.disabled=!(tpl.placeholders.length&&row);
+ const meta=$id("templateMeta");
+ if(meta&&tpl.placeholders.length)meta.textContent=tpl.placeholders.length+" blank"+(tpl.placeholders.length===1?"":"s")+" found. "+matchedCount()+" matched.";
 }
 async function setTemplate(name,buffer,savedMapping){
  const ext=(name.split(".").pop()||"").toLowerCase();
@@ -2058,27 +2069,42 @@ async function setTemplate(name,buffer,savedMapping){
  let found;
  try{found=await extractTemplate(ext,buffer,text)}catch(e){status("Could not read "+name+". "+e.message);if(detail)detail.hidden=true;return false}
  const placeholders=found.placeholders;
- const mapping={};placeholders.forEach(p=>{let m=(savedMapping&&savedMapping[p]!==undefined)?savedMapping[p]:autoMap(p);const n=norm(p);if((n==="trailerno"||n==="trailernumber")&&m==="consignmentNumber")m="trailerNumber";if((n==="prono"||n==="pronumber")&&m==="tracking")m="proNumber";if(n==="specialinstructions"&&m==="nextAction")m="specialInstructions";mapping[p]=m});
- tpl={name,ext,buffer,text,placeholders,mapping,previewText:found.previewText,pdfLabels:found.pdfLabels||null,pdfMode:found.pdfMode||null};
+ const mapping={},confidence={};placeholders.forEach(p=>{const info=autoMapInfo(p);let m=info.key;confidence[p]=info.conf;
+  if(info.conf!=="exact"&&savedMapping&&savedMapping[p]!==undefined&&!TPL_BLOCK.has(norm(p))){m=savedMapping[p];if(m)confidence[p]="exact"}
+  const n=norm(p);if((n==="trailerno"||n==="trailernumber")&&m==="consignmentNumber")m="trailerNumber";if((n==="prono"||n==="pronumber")&&m==="tracking")m="proNumber";if(n==="specialinstructions"&&m==="nextAction")m="specialInstructions";mapping[p]=m});
+ tpl={name,ext,buffer,text,placeholders,mapping,confidence,previewText:found.previewText,pdfLabels:found.pdfLabels||null,pdfMode:found.pdfMode||null};
  if(detail)detail.hidden=false;
  const nameEl=$id("templateName");if(nameEl)nameEl.textContent=name;
  const meta=$id("templateMeta");
- if(meta)meta.textContent=ext.toUpperCase()+" template. "+(placeholders.length?placeholders.length+" blank"+(placeholders.length===1?"":"s")+" found: "+placeholders.join(", ")+".":"No blanks found.");
+ if(meta)meta.textContent=placeholders.length?placeholders.length+" blank"+(placeholders.length===1?"":"s")+" found. "+matchedCount()+" matched.":"No blanks found.";
  renderMapping();
  refreshTplShipments();
  renderPreview();
  if(placeholders.length){
-  status("Template ready. Check the matching, pick a shipment, then Fill template.");
+  status("Template ready. Pick a shipment, then Fill template.");
  }else{
   status(ext==="pdf"?("No labels or blanks found in "+name+". SHIFT could not read fields to fill in this PDF."):("No blanks found in "+name+". Add blanks like [Consignee], {Consignee} or a line that says Consignee: ____ and upload again."));
  }
  return placeholders.length>0;
 }
+function mapRow(p){
+ return "<label class='tplMap'><span>"+esc(p)+"</span><select data-tpl-map='"+esc(p)+"'>"+TPL_FIELDS.map(([k,label])=>"<option value='"+k+"'"+(tpl.mapping[p]===k?" selected":"")+">"+esc(label)+"</option>").join("")+"</select></label>";
+}
 function renderMapping(){
- const el=$id("templateMapping");if(!el||!tpl)return;
- if(!tpl.placeholders.length){el.innerHTML="";return}
- el.innerHTML=tpl.placeholders.map(p=>"<label class='tplMap'><span>"+esc(p)+"</span><select data-tpl-map='"+esc(p)+"'>"+TPL_FIELDS.map(([k,label])=>"<option value='"+k+"'"+(tpl.mapping[p]===k?" selected":"")+">"+esc(label)+"</option>").join("")+"</select></label>").join("");
- el.querySelectorAll("[data-tpl-map]").forEach(sel=>sel.onchange=()=>{tpl.mapping[sel.dataset.tplMap]=sel.value;renderPreview();try{const l=savedTemplates();const t=l.find(x=>x.name===tpl.name);if(t){t.mapping=tpl.mapping;localStorage.setItem("shiftTemplates",JSON.stringify(l))}}catch(e){}});
+ const check=$id("templateCheck"),matched=$id("templateMatched"),toggle=$id("toggleMatched");
+ if(!check||!matched||!tpl)return;
+ if(!tpl.placeholders.length){check.innerHTML="";matched.innerHTML="";if(toggle)toggle.hidden=true;return}
+ const checkList=tpl.placeholders.filter(isCheck);
+ const matchedList=tpl.placeholders.filter(p=>!isCheck(p));
+ check.innerHTML=checkList.length?"<h4 class='tplCheckHead'>Check these</h4><div class='templateMapping'>"+checkList.map(mapRow).join("")+"</div>":"";
+ matched.innerHTML=matchedList.map(mapRow).join("");
+ if(toggle){toggle.hidden=!matchedList.length;toggle.textContent=(matched.hidden?"Show matched fields":"Hide matched fields")+" ("+matchedList.length+")";toggle.setAttribute("aria-expanded",String(!matched.hidden))}
+ [check,matched].forEach(el=>el.querySelectorAll("[data-tpl-map]").forEach(sel=>sel.onchange=()=>{
+  tpl.mapping[sel.dataset.tplMap]=sel.value;
+  if(sel.value)tpl.confidence[sel.dataset.tplMap]="exact";
+  renderMapping();renderPreview();
+  try{const l=savedTemplates();const t=l.find(x=>x.name===tpl.name);if(t){t.mapping=tpl.mapping;localStorage.setItem("shiftTemplates",JSON.stringify(l))}}catch(e){}
+ }));
 }
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function fillTemplate(){
@@ -2142,6 +2168,7 @@ function init(){
   }
  });
  const fill=$id("fillTemplate");if(fill)fill.onclick=fillTemplate;
+ const toggle=$id("toggleMatched");if(toggle)toggle.onclick=()=>{const m=$id("templateMatched");if(m){m.hidden=!m.hidden;renderMapping()}};
  const shipSel=$id("templateShipment");if(shipSel)shipSel.onchange=renderPreview;
  const docSel=$id("documentShipment");if(docSel)docSel.addEventListener("change",()=>{refreshTplShipments();renderPreview()});
  const sample=$id("sampleTemplate");
@@ -2152,7 +2179,7 @@ function init(){
  };
  renderSaved();
 }
-window.__shiftTemplate={detectPlaceholders,autoMap,replaceText,fillXml,fmtVal,setTemplate,detectPdfLabels,extractPdfTemplate};
+window.__shiftTemplate={detectPlaceholders,autoMap,autoMapInfo,replaceText,fillXml,fmtVal,setTemplate,detectPdfLabels,extractPdfTemplate};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script></body></html>
