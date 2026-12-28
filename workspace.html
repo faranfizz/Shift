@@ -467,7 +467,11 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .docDownloadRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .tplPreviewHead{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .tplZoom{display:flex;gap:8px;align-items:center}.tplZoom[hidden]{display:none!important}
-.tplZoom button{border:1px solid #cfd5cb;background:#fff;padding:7px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;color:#293128}
+.tplZoom button{border:1px solid #cfd5cb;background:#fff;width:36px;height:36px;padding:0;font:600 18px/1 system-ui,sans-serif;cursor:pointer;color:#293128;display:grid;place-items:center}
+.docPreviewHead{display:flex;justify-content:flex-end;margin-bottom:12px}
+.tplDownloadRow{display:flex;gap:8px;flex-wrap:wrap}
+#printTemplate{height:44px;padding:0 26px;border:1px solid #354a35;background:#fff;color:#354a35;font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
+#printTemplate:disabled{opacity:.4;cursor:default}
 .tplPreview{width:100%;max-height:none}
 .tplLive{width:100%}
 @media(max-width:900px){.templateMapping{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -619,7 +623,12 @@ body.workspace-page .intelTopics button:hover,body.workspace-page .intelSuggesti
 @media print{
  body.workspace-page *{visibility:hidden}
  #documentSheet,#documentSheet *{visibility:visible}
- #documentSheet{position:absolute;inset:0;box-shadow:none;min-height:0}
+ #documentSheet{position:absolute;inset:0;box-shadow:none;min-height:0;zoom:1!important}
+ body.printing-template #documentSheet,body.printing-template #documentSheet *{visibility:hidden}
+ body.printing-template #templatePreview,body.printing-template #templatePreview *{visibility:visible}
+ body.printing-template #templatePreview{position:absolute;inset:0;overflow:visible;max-height:none}
+ body.printing-template .tplLive{width:100%!important}
+ body.printing-template .tplOverlay,body.printing-template .tplOverlay *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style><style>
 /* Phase 1 trust and accessibility */
@@ -684,6 +693,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 </div>
 <div class="documentEditor">
 <div class="sectionLine"><h4>Document</h4></div>
+<div class="docPreviewHead"><div class="tplZoom"><button type="button" id="docZoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="docZoomIn" aria-label="Zoom in" title="Zoom in">+</button></div></div>
 <div id="documentSheet" class="documentPage docSheet"><p class="docEmpty">Choose a shipment and the document will appear here.</p></div>
 <div class="docDownloadRow"><button type="button" id="exportPdf" disabled>Download PDF</button><button type="button" id="exportDocx" disabled>Download DOCX</button><button type="button" id="printDocument" disabled>Print</button></div>
 <textarea id="documentPreview" hidden></textarea>
@@ -705,9 +715,9 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div id="templateMatched" class="templateMapping" hidden></div>
 </div>
 <div class="tplPreviewSection">
-<div class="tplPreviewHead"><div class="tplZoom" id="tplZoom"><button type="button" id="tplZoomOut">Zoom out</button><button type="button" id="tplZoomIn">Zoom in</button></div></div>
+<div class="tplPreviewHead"><div class="tplZoom" id="tplZoom"><button type="button" id="tplZoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="tplZoomIn" aria-label="Zoom in" title="Zoom in">+</button></div></div>
 <div id="templatePreview" class="tplPreview"></div>
-<div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download</button></div>
+<div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download</button><button type="button" id="printTemplate" disabled>Print</button></div>
 </div>
 </div>
 </div>
@@ -1738,6 +1748,9 @@ $("documentType").addEventListener("change",prepareDocument);
 $("exportPdf").onclick=exportPdf;
 $("exportDocx").onclick=exportDocx;
 $("printDocument").onclick=()=>{const d=docData();if(d&&confirmExport(d))window.print()};
+let docZoom=100;function applyDocZoom(){const sh=$("documentSheet");if(sh)sh.style.zoom=docZoom+"%"}
+$("docZoomIn").onclick=()=>{docZoom=Math.min(200,docZoom+25);applyDocZoom()};
+$("docZoomOut").onclick=()=>{docZoom=Math.max(50,docZoom-25);applyDocZoom()};
 document.querySelectorAll(".workspaceNavBtn").forEach(btn=>btn.addEventListener("click",()=>{
  if(btn.dataset.view==="intelligence")setupRouteUpdates();
  if(btn.dataset.view==="documents")refreshDocumentOptions();
@@ -2177,7 +2190,7 @@ function renderPreview(){
  }else{
   pre.innerHTML="<div class='tplPreviewEmpty'>No blanks found in this template.</div>";
  }
- const fill=$id("fillTemplate");if(fill)fill.disabled=!(tpl.placeholders.length&&row);const zi=$id("tplZoomIn"),zo=$id("tplZoomOut");if(zi&&!zi.onclick)zi.onclick=()=>{tplZoom=Math.min(300,tplZoom+25);applyTplZoom()};if(zo&&!zo.onclick)zo.onclick=()=>{tplZoom=Math.max(50,tplZoom-25);applyTplZoom()};
+ const fill=$id("fillTemplate");if(fill)fill.disabled=!(tpl.placeholders.length&&row);const pr=$id("printTemplate");if(pr){pr.disabled=!(tpl.placeholders.length&&row);if(!pr.onclick)pr.onclick=()=>{document.body.classList.add("printing-template");const done=()=>{document.body.classList.remove("printing-template");window.removeEventListener("afterprint",done)};window.addEventListener("afterprint",done);window.print();setTimeout(done,1000)}}const zi=$id("tplZoomIn"),zo=$id("tplZoomOut");if(zi&&!zi.onclick)zi.onclick=()=>{tplZoom=Math.min(300,tplZoom+25);applyTplZoom()};if(zo&&!zo.onclick)zo.onclick=()=>{tplZoom=Math.max(50,tplZoom-25);applyTplZoom()};
  const meta=$id("templateMeta");
  if(meta&&tpl.placeholders.length)meta.textContent=tpl.placeholders.length+" blank"+(tpl.placeholders.length===1?"":"s")+" found. "+matchedCount()+" matched.";
 }
