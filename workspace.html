@@ -448,7 +448,7 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .tplDetail{margin-top:18px;border-top:1px solid #d9ded5;padding-top:18px}
 .tplDetail h4{margin:0 0 4px;font:700 16px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#293128}
 .tplMeta{color:#626b5f;font:13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0 0 16px}
-.tplPreview{background:#f8f7f2;border:1px solid #d9ded5;padding:12px 16px;font:13px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#293128;max-height:220px;overflow:auto;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px 22px}.tplPreview div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tplCheckHead{font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#293128;margin:18px 0 4px}.tplToggle{background:none;border:0;padding:6px 0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline}
+.tplPreview{background:#f8f7f2;border:1px solid #d9ded5;box-shadow:0 18px 45px rgba(24,29,23,.12);color:#252923;overflow:auto;margin:0}.tplLive{position:relative;line-height:0}.tplLive canvas{width:100%;height:auto;display:block}.tplOverlay{position:absolute;inset:0;line-height:1.25}.tplOverlay span{position:absolute;color:#0d1a59;font:600 11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;white-space:pre-wrap;word-break:break-word;transform:translateY(-100%)}.tplTextPreview{padding:34px 38px;font:14px/1.7 Georgia,serif;white-space:pre-wrap;word-break:break-word;min-height:430px}.tplPreviewEmpty{padding:34px 38px;font:14px Georgia,serif}.tplCheckHead{font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#293128;margin:18px 0 4px}.tplToggle{background:none;border:0;padding:6px 0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline}
 .tplFillRow{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin:6px 0 4px}
 .tplFillRow label{display:flex;flex-direction:column;gap:8px;min-width:260px;font:600 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f}
 .tplFillRow select{height:40px;padding:0 10px;border:1px solid #cfd5cb;background:#fff;color:#293128;font:13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
@@ -670,13 +670,12 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div id="documentFields" class="documentFields"></div>
 </div>
 <div class="documentEditor">
-<div class="sectionLine"><h4>Document</h4><div><button type="button" id="exportPdf" disabled>Export PDF</button><button type="button" id="exportDocx" disabled>Export DOCX</button><button type="button" id="printDocument" disabled>Print</button></div></div>
+<div class="sectionLine"><h4>Document</h4><div><button type="button" id="exportPdf" disabled>Download PDF</button><button type="button" id="exportDocx" disabled>Download DOCX</button><button type="button" id="printDocument" disabled>Print</button></div></div>
 <div id="documentSheet" class="documentPage docSheet"><p class="docEmpty">Choose a shipment and the document will appear here.</p></div>
 <textarea id="documentPreview" hidden></textarea>
 </div>
 </div></div>
 <div id="docViewYour" hidden>
-<p class="quiet">SHIFT comes with ready document templates. If you use your own template, upload it here and SHIFT will fill it from your data.</p>
 <div id="templateStart">
 <div class="documentControls"><button type="button" id="uploadTemplate">Upload your template</button><input type="file" id="templateFile" accept=".docx,.xlsx,.csv,.txt,.html,.htm,.pdf" hidden><button type="button" id="sampleTemplate">Sample template</button></div>
 <div id="savedTemplatesBlock"><h4>Saved templates</h4><div id="savedTemplates"></div></div>
@@ -694,7 +693,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 </div>
 <div id="templatePreview" class="tplPreview"></div>
 </div>
-<div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download filled template</button></div>
+<div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download</button></div>
 </div>
 </div>
 </div><div class="workspaceView" id="view-data"><div class="viewIntro"><div><h3>Data</h3></div></div><div class="sourceActions"><button class="sourceAction" id="editData">Edit data</button><button class="sourceAction" id="export">Export spreadsheet</button><button class="sourceAction" id="reset">Start a new register</button></div>
@@ -2044,7 +2043,14 @@ async function extractPdfTemplate(buffer){
  const {PDFDocument}=await ensurePdf();
  const pdf=await PDFDocument.load(buffer);
  const fields=pdf.getForm().getFields().map(f=>f.getName()).filter(Boolean);
- if(fields.length)return{placeholders:fields,previewText:fields.map(f=>f+": ____").join("\n"),pdfMode:"form"};
+ const pdfjs0=await ensurePdfJs();
+ const doc0=await pdfjs0.getDocument({data:new Uint8Array(buffer.slice(0))}).promise;
+ const page0=await doc0.getPage(1);const vp0=page0.getViewport({scale:1});
+ if(fields.length){
+  let ann=[];try{ann=await page0.getAnnotations()}catch(e){}
+  const pdfFields=ann.filter(a=>a.fieldName&&a.rect).map(a=>({name:a.fieldName,x:a.rect[0],y:a.rect[3],width:Math.max(60,a.rect[2]-a.rect[0])}));
+  return{placeholders:fields,previewText:fields.map(f=>f+": ____").join("\n"),pdfMode:"form",pdfFields,pdfPage:{width:vp0.width,height:vp0.height}};
+ }
  const pdfjs=await ensurePdfJs();
  const doc=await pdfjs.getDocument({data:new Uint8Array(buffer.slice(0))}).promise;
  const pages=[];
@@ -2055,7 +2061,7 @@ async function extractPdfTemplate(buffer){
   pages.push({page:n-1,width:vp.width,height:vp.height,items:tc.items});
  }
  const labels=detectPdfLabels(pages);
- return{placeholders:labels.map(l=>l.name),previewText:labels.map(l=>l.name+": ____").join("\n"),pdfLabels:labels,pdfMode:"printable"};
+ return{placeholders:labels.map(l=>l.name),previewText:labels.map(l=>l.name+": ____").join("\n"),pdfLabels:labels,pdfMode:"printable",pdfPage:pages[0]?{width:pages[0].width,height:pages[0].height}:null};
 }
 async function extractTemplate(ext,buffer,text){
  if(ext==="pdf")return extractPdfTemplate(buffer);
@@ -2089,16 +2095,60 @@ function refillValues(){
  tpl.placeholders.forEach(p=>{tpl.values[p]=row?fmtVal(row,tpl.mapping[p]):""});
 }
 function matchedCount(){return tpl?tpl.placeholders.filter(p=>!isCheck(p)).length:0}
+let tplPaintToken=0;
+function overlayHtml(){
+ const pg=tpl.pdfPage;if(!pg)return "";
+ const items=[];
+ if(tpl.pdfMode==="printable"&&tpl.pdfLabels){
+  for(const lab of tpl.pdfLabels){
+   if(lab.page!==0)continue;
+   const v=String((tpl.values||{})[lab.name]||"").trim();if(!v)continue;
+   const x=lab.below?lab.x:lab.endX+8;
+   const y=lab.below?lab.y-(lab.dy||13):lab.y;
+   const w=lab.below?Math.min(240,pg.width-lab.x-36):lab.width;
+   items.push({v,x,y,w});
+  }
+ }else if(tpl.pdfFields){
+  for(const f of tpl.pdfFields){
+   const v=String((tpl.values||{})[f.name]||"").trim();if(!v)continue;
+   items.push({v,x:f.x+2,y:f.y-2,w:f.width});
+  }
+ }
+ return items.map(it=>"<span style='left:"+(it.x/pg.width*100)+"%;top:"+((1-it.y/pg.height)*100)+"%;max-width:"+(it.w/pg.width*100)+"%'>"+esc(it.v)+"</span>").join("");
+}
+async function paintPdfPreview(){
+ const pre=$id("templatePreview");if(!pre||!tpl||tpl.previewPainted||tpl.previewPainting)return;
+ tpl.previewPainting=true;
+ const token=++tplPaintToken;const mine=tpl;
+ pre.innerHTML="<div class='tplLive'><canvas></canvas><div class='tplOverlay'></div></div>";
+ try{
+  const pdfjs=await ensurePdfJs();
+  const doc=await pdfjs.getDocument({data:new Uint8Array(mine.buffer.slice(0))}).promise;
+  const page=await doc.getPage(1);
+  const vp=page.getViewport({scale:1.6});
+  if(token!==tplPaintToken||tpl!==mine)return;
+  const canvas=pre.querySelector("canvas");if(!canvas)return;
+  canvas.width=vp.width;canvas.height=vp.height;
+  const ctx=canvas.getContext("2d");
+  if(ctx)await page.render({canvasContext:ctx,viewport:vp}).promise;
+  if(tpl!==mine)return;
+  mine.previewPainted=true;mine.previewPainting=false;
+  const ov=pre.querySelector(".tplOverlay");if(ov)ov.innerHTML=overlayHtml();
+ }catch(e){
+  mine.previewPainting=false;if(tpl===mine)pre.innerHTML="<div class='tplPreviewEmpty'>Preview could not load.</div>";
+ }
+}
 function renderPreview(){
  const pre=$id("templatePreview");if(!pre||!tpl)return;
  const row=tplRow();
- if(tpl.placeholders.length){
-  pre.innerHTML=tpl.placeholders.map(p=>{
-   const v=tpl.values?String(tpl.values[p]||""):"";
-   return "<div title='"+esc(p)+"'>"+esc(p)+" \u2192 "+esc(v||"(blank)")+"</div>";
-  }).join("");
+ if(tpl.ext==="pdf"&&tpl.pdfPage){
+  if(!tpl.previewPainted||!pre.querySelector(".tplLive"))paintPdfPreview();
+  else{const ov=pre.querySelector(".tplOverlay");if(ov)ov.innerHTML=overlayHtml()}
+ }else if(tpl.placeholders.length){
+  const filled=replaceText(tpl.previewText||"",row,tpl.mapping,tpl.values);
+  pre.innerHTML="<div class='tplTextPreview'>"+esc(filled.trim()||tpl.placeholders.map(p=>p+": "+((tpl.values||{})[p]||"")).join("\n"))+"</div>";
  }else{
-  pre.innerHTML="<div>No blanks found in this template.</div>";
+  pre.innerHTML="<div class='tplPreviewEmpty'>No blanks found in this template.</div>";
  }
  const fill=$id("fillTemplate");if(fill)fill.disabled=!(tpl.placeholders.length&&row);
  const meta=$id("templateMeta");
@@ -2115,7 +2165,7 @@ async function setTemplate(name,buffer,savedMapping){
  const mapping={},confidence={};placeholders.forEach(p=>{const info=autoMapInfo(p);let m=info.key;confidence[p]=info.conf;
   if(info.conf!=="exact"&&savedMapping&&savedMapping[p]!==undefined&&!TPL_BLOCK.has(norm(p))){m=savedMapping[p];if(m)confidence[p]="exact"}
   const n=norm(p);if((n==="trailerno"||n==="trailernumber")&&m==="consignmentNumber")m="trailerNumber";if((n==="prono"||n==="pronumber")&&m==="tracking")m="proNumber";if(n==="specialinstructions"&&m==="nextAction")m="specialInstructions";mapping[p]=m});
- tpl={name,ext,buffer,text,placeholders,mapping,confidence,previewText:found.previewText,pdfLabels:found.pdfLabels||null,pdfMode:found.pdfMode||null};
+ tpl={name,ext,buffer,text,placeholders,mapping,confidence,previewText:found.previewText,pdfLabels:found.pdfLabels||null,pdfFields:found.pdfFields||null,pdfPage:found.pdfPage||null,pdfMode:found.pdfMode||null,previewPainted:false};
  if(detail)detail.hidden=false;
  const nameEl=$id("templateName");if(nameEl)nameEl.textContent=name;
  const meta=$id("templateMeta");
@@ -2126,7 +2176,7 @@ async function setTemplate(name,buffer,savedMapping){
  renderMapping();
  renderPreview();
  if(placeholders.length){
-  status("Template ready. Pick a shipment, then Download filled template.");
+  status("");
  }else{
   status(ext==="pdf"?("No labels or blanks found in "+name+". SHIFT could not read fields to fill in this PDF."):("No blanks found in "+name+". Add blanks like [Consignee], {Consignee} or a line that says Consignee: ____ and upload again."));
  }
@@ -2156,7 +2206,7 @@ function download(blob,name){const a=document.createElement("a");a.href=URL.crea
 async function fillTemplate(){
  if(!tpl)return;
  const row=tplRow();
- if(!row){status("Pick a shipment first, then Download filled template.");return}
+ if(!row){status("Pick a shipment first.");return}
  const missing=tpl.placeholders.filter(p=>tpl.mapping[p]&&!String((tpl.values||{})[p]||"").trim());
  if(missing.length&&!confirm("These values are missing and will be left blank: "+missing.join(", ")+". Download anyway?"))return;
  const base=tpl.name.replace(/\.[^.]+$/,"");
@@ -2195,7 +2245,7 @@ async function fillTemplate(){
    const type=tpl.ext==="html"||tpl.ext==="htm"?"text/html":tpl.ext==="csv"?"text/csv":"text/plain";
    download(new Blob([replaceText(tpl.text,row,tpl.mapping,tpl.values)],{type}),outName);
   }
-  status("Filled "+outName+". Please double check before sending.");
+  status("Downloaded.");
  }catch(e){status("Could not fill that template. "+e.message)}
 }
 function init(){
@@ -2212,7 +2262,7 @@ function init(){
   const ok=await setTemplate(f.name,buf);
   input.value="";
   if(tpl){
-   try{const l=savedTemplates().filter(t=>t.name!==f.name);l.push({name:f.name,data:bufToB64(buf),mapping:tpl.mapping,placeholders:tpl.placeholders,savedAt:Date.now()});localStorage.setItem("shiftTemplates",JSON.stringify(l));renderSaved()}catch(e){if(ok)status("Template ready. It is too large to save in this browser, but you can fill it now.")}
+   try{const l=savedTemplates().filter(t=>t.name!==f.name);l.push({name:f.name,data:bufToB64(buf),mapping:tpl.mapping,placeholders:tpl.placeholders,savedAt:Date.now()});localStorage.setItem("shiftTemplates",JSON.stringify(l));renderSaved()}catch(e){if(ok)status("Too large to save here. You can still download it.")}
   }
  });
  const fill=$id("fillTemplate");if(fill)fill.onclick=fillTemplate;
@@ -2227,7 +2277,7 @@ function init(){
  if(sample)sample.onclick=()=>{
   const sampleText="Shipping instructions\n\nDate: ____\nReference: [Reference]\nShipper: {Shipper}\nConsignee: ____\nConsignee address: ____\nOrigin: [Origin]\nDestination: [Destination]\nCarrier: ____\nVessel: ____\nVoyage: ____\nContainer: ____\nSeal: ____\nBill of Lading: ____\nGoods: ____\nHS code: ____\nPackages: ____\nGross weight: ____\nIncoterms: ____\nETD: ____\nETA: ____\nSI cutoff: ____\nLast free day: ____\n";
   download(new Blob([sampleText],{type:"text/plain"}),"shift-sample-template.txt");
-  status("Sample template downloaded. Upload it back here to see it fill.");
+  status("Sample downloaded.");
  };
  renderSaved();
 }
