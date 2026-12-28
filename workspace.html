@@ -464,33 +464,14 @@ body.workspace-page .sourceActions{display:flex;gap:10px;margin:-10px 0 22px}bod
 .tplMap input{min-width:0;width:100%;box-sizing:border-box;height:40px}
 .tplPreviewSection{margin-top:34px}
 .tplDownloadRow{margin-top:18px}
-.tplPreviewHead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-.tplPreviewToggle{display:flex;gap:0}
-.tplPreviewToggle button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 16px 8px 0;margin-right:22px;font:600 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f;cursor:pointer}
-.tplPreviewToggle button.active{color:#293128;border-bottom-color:#354a35}
+.docDownloadRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tplPreviewHead{display:flex;justify-content:flex-end;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .tplZoom{display:flex;gap:8px;align-items:center}.tplZoom[hidden]{display:none!important}
 .tplZoom button{border:1px solid #cfd5cb;background:#fff;padding:7px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;color:#293128}
 .tplPreview{width:100%;max-height:none}
 .tplLive{width:100%}
-.tplHtmlPreview{background:#fff;padding:42px 46px 36px;color:#252923}
-.tplHtmlPreview h5{margin:0 0 6px;font:600 24px Georgia,serif;color:#252923}
-.tplHtmlPreview .tplHtmlSub{margin:0 0 26px;font:12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#747b70}
-.tplHtmlPage{margin-top:30px}
-.tplHtmlPage:first-of-type{margin-top:0}
-.tplHtmlPageTitle{font:700 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#626b5f;margin:0 0 14px}
-.tplHtmlRows{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
-.tplHtmlRow{display:flex;flex-direction:column;gap:5px;padding:13px 0;border-bottom:1px solid #e2e4dc;min-width:0}
-.tplHtmlRow span{font:600 11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#747b70}
-.tplHtmlRow b{font:500 16px/1.45 Georgia,serif;color:#252923;overflow-wrap:anywhere}
-.tplHtmlRow b.tplBlank{color:#b3261e;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-.tplHtmlTableWrap{overflow-x:auto;margin:18px 0 6px;border-top:1px solid #c8cbc2;border-bottom:1px solid #c8cbc2}
-.tplHtmlTable{width:100%;border-collapse:collapse;min-width:560px}
-.tplHtmlTable th{text-align:left;padding:12px 14px 10px 0;font:600 11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#747b70;border-bottom:1px solid #8f968b;vertical-align:top}
-.tplHtmlTable td{padding:13px 14px 13px 0;font:500 15px/1.45 Georgia,serif;color:#252923;vertical-align:top;overflow-wrap:anywhere}
-.tplHtmlTable td.tplBlank{color:#b3261e;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 @media(max-width:900px){.templateMapping{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.templateMapping{grid-template-columns:1fr}.tplHtmlRows{grid-template-columns:1fr}.tplHtmlPreview{padding:28px 22px}.tplTopRow{align-items:stretch}.tplDownloadRow #fillTemplate{width:100%}}
-.tplChangeRow{margin:0 0 14px}
+@media(max-width:680px){.templateMapping{grid-template-columns:1fr}.tplChangeRow{margin:0 0 14px}
 .tplChangeRow button{background:none;border:0;padding:0;color:#354a35;font:600 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer;text-decoration:underline;margin-right:22px}
 
 #fillTemplate{height:44px;padding:0 26px;border:1px solid #354a35;background:#354a35;color:#fff;font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
@@ -702,8 +683,9 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div id="documentFields" class="documentFields"></div>
 </div>
 <div class="documentEditor">
-<div class="sectionLine"><h4>Document</h4><div><button type="button" id="exportPdf" disabled>Download PDF</button><button type="button" id="exportDocx" disabled>Download DOCX</button><button type="button" id="printDocument" disabled>Print</button></div></div>
+<div class="sectionLine"><h4>Document</h4></div>
 <div id="documentSheet" class="documentPage docSheet"><p class="docEmpty">Choose a shipment and the document will appear here.</p></div>
+<div class="docDownloadRow"><button type="button" id="exportPdf" disabled>Download PDF</button><button type="button" id="exportDocx" disabled>Download DOCX</button><button type="button" id="printDocument" disabled>Print</button></div>
 <textarea id="documentPreview" hidden></textarea>
 </div>
 </div></div>
@@ -723,7 +705,7 @@ body.workspace-page button:focus-visible,body.workspace-page a:focus-visible,bod
 <div id="templateMatched" class="templateMapping" hidden></div>
 </div>
 <div class="tplPreviewSection">
-<div class="tplPreviewHead"><div class="tplPreviewToggle" role="tablist" aria-label="Template preview"><button type="button" role="tab" aria-selected="true" class="active" data-tpl-preview="html">Preview</button><button type="button" role="tab" aria-selected="false" data-tpl-preview="original">Original page</button></div><div class="tplZoom" id="tplZoom" hidden><button type="button" id="tplZoomOut">Zoom out</button><button type="button" id="tplZoomIn">Zoom in</button></div></div>
+<div class="tplPreviewHead"><div class="tplZoom" id="tplZoom"><button type="button" id="tplZoomOut">Zoom out</button><button type="button" id="tplZoomIn">Zoom in</button></div></div>
 <div id="templatePreview" class="tplPreview"></div>
 <div class="tplDownloadRow"><button type="button" id="fillTemplate" disabled>Download</button></div>
 </div>
@@ -2183,65 +2165,10 @@ async function paintPdfPreview(){
   mine.previewPainting=false;if(tpl===mine)pre.innerHTML="<div class='tplPreviewEmpty'>Preview could not load.</div>";
  }
 }
-let tplPreviewMode="html";
-function tplLabelText(p){return String(p).replace(/^[{\[<]+/,"").replace(/[}\]>]+$/,"").replace(/_+/g," ").trim()||String(p)}
-function tplValueHtml(p){const v=String((tpl.values||{})[p]||"").trim();return v?esc(v):"Blank"}
-function tplValueClass(p){return String((tpl.values||{})[p]||"").trim()?"":" class='tplBlank'"}
-function htmlPreview(){
- const row=tplRow();
- const title=tpl.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim()||"Template";
- const sub=row?((row.reference||"Shipment")+", "+(row.origin||"")+" to "+(row.destination||"")):"";
- const labelInfo={};
- if(tpl.pdfLabels)tpl.pdfLabels.forEach(l=>{labelInfo[l.name]=l});
- const pages=[...new Set(tpl.placeholders.map(p=>labelInfo[p]?labelInfo[p].page:0))].sort((a,b)=>a-b);
- let body="";
- for(const pg of pages){
-  const items=tpl.placeholders.filter(p=>(labelInfo[p]?labelInfo[p].page:0)===pg);
-  let inner="",i=0;
-  const csvHead=tpl.ext==="csv"&&pg===0?(tpl.previewText||"").split(/\r?\n/)[0].split(",").map(x=>x.trim()):[];
-  const csvTable=csvHead.length>=3&&csvHead.filter(h=>items.includes(h)).length>=3;
-  if(csvTable){
-   inner+="<div class='tplHtmlTableWrap'><table class='tplHtmlTable'><thead><tr>"+csvHead.map(h=>"<th>"+esc(tplLabelText(h))+"</th>").join("")+"</tr></thead><tbody><tr>"+csvHead.map(h=>"<td"+tplValueClass(h)+">"+tplValueHtml(h)+"</td>").join("")+"</tr></tbody></table></div>";
-   i=items.length;
-  }
-  while(i<items.length){
-   const lab=labelInfo[items[i]];
-   if(lab&&lab.below&&(lab.dy||0)>=20){
-    let j=i;while(j<items.length&&labelInfo[items[j]]&&labelInfo[items[j]].below&&(labelInfo[items[j]].dy||0)>=20&&Math.abs(labelInfo[items[j]].y-lab.y)<=4)j++;
-    if(j-i>=3){
-     const cols=items.slice(i,j);
-     inner+="<div class='tplHtmlTableWrap'><table class='tplHtmlTable'><thead><tr>"+cols.map(p=>"<th>"+esc(tplLabelText(p))+"</th>").join("")+"</tr></thead><tbody><tr>"+cols.map(p=>"<td"+tplValueClass(p)+">"+tplValueHtml(p)+"</td>").join("")+"</tr></tbody></table></div>";
-     i=j;continue;
-    }
-   }
-   let rows="";
-   while(i<items.length){
-    const l2=labelInfo[items[i]];
-    if(l2&&l2.below&&(l2.dy||0)>=20){
-     let j=i;while(j<items.length&&labelInfo[items[j]]&&labelInfo[items[j]].below&&(labelInfo[items[j]].dy||0)>=20&&Math.abs(labelInfo[items[j]].y-l2.y)<=4)j++;
-     if(j-i>=3)break;
-    }
-    const p=items[i];
-    rows+="<div class='tplHtmlRow'><span>"+esc(tplLabelText(p))+"</span><b"+tplValueClass(p)+">"+tplValueHtml(p)+"</b></div>";
-    i++;
-   }
-   if(rows)inner+="<div class='tplHtmlRows'>"+rows+"</div>";
-  }
-  body+="<div class='tplHtmlPage'>"+(pages.length>1?"<p class='tplHtmlPageTitle'>Page "+(pg+1)+"</p>":"")+inner+"</div>";
- }
- return "<div class='tplHtmlPreview'><h5>"+esc(title)+"</h5>"+(sub?"<p class='tplHtmlSub'>"+esc(sub)+"</p>":"")+body+"</div>";
-}
-function syncPreviewToggle(){
- document.querySelectorAll("[data-tpl-preview]").forEach(b=>{const on=b.dataset.tplPreview===tplPreviewMode;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on))});
- const z=$id("tplZoom");if(z)z.hidden=tplPreviewMode!=="original";
-}
 function renderPreview(){
  const pre=$id("templatePreview");if(!pre||!tpl)return;
  const row=tplRow();
- syncPreviewToggle();
- if(tplPreviewMode==="html"&&tpl.placeholders.length){
-  pre.innerHTML=htmlPreview();
- }else if(tpl.ext==="pdf"&&tpl.pdfPage){
+ if(tpl.ext==="pdf"&&tpl.pdfPage){
   if(!pre.querySelector(".tplLive")){tpl.previewPainted=false;paintPdfPreview()}
   else{const ov=pre.querySelector(".tplOverlay");if(ov)ov.innerHTML=overlayHtml()}
  }else if(tpl.placeholders.length){
@@ -2267,7 +2194,7 @@ async function setTemplate(name,buffer,savedMapping){
  const mapping={},confidence={};placeholders.forEach(p=>{const info=autoMapInfo(p);let m=info.key;confidence[p]=info.conf;
   if(info.conf!=="exact"&&savedMapping&&savedMapping[p]!==undefined&&!TPL_BLOCK.has(norm(p))){m=savedMapping[p];if(m)confidence[p]="exact"}
   const n=norm(p);if((n==="trailerno"||n==="trailernumber")&&m==="consignmentNumber")m="trailerNumber";if((n==="prono"||n==="pronumber")&&m==="tracking")m="proNumber";if(n==="specialinstructions"&&m==="nextAction")m="specialInstructions";mapping[p]=m});
- tpl={name,ext,buffer,text,placeholders,mapping,confidence,previewText:found.previewText,pdfLabels:found.pdfLabels||null,pdfFields:found.pdfFields||null,pdfPage:found.pdfPage||null,pdfMode:found.pdfMode||null,previewPainted:false};tplPreviewMode="html";tplZoom=100;
+ tpl={name,ext,buffer,text,placeholders,mapping,confidence,previewText:found.previewText,pdfLabels:found.pdfLabels||null,pdfFields:found.pdfFields||null,pdfPage:found.pdfPage||null,pdfMode:found.pdfMode||null,previewPainted:false};tplZoom=100;
  if(detail)detail.hidden=false;
  const nameEl=$id("templateName");if(nameEl)nameEl.textContent=name;
  const meta=$id("templateMeta");
@@ -2369,7 +2296,7 @@ function init(){
  });
  const fill=$id("fillTemplate");if(fill)fill.onclick=fillTemplate;
  const toggle=$id("toggleMatched");if(toggle)toggle.onclick=()=>{const m=$id("templateMatched");if(m){m.hidden=!m.hidden;renderMapping()}};
- document.querySelectorAll("[data-doc-view]").forEach(b=>b.onclick=()=>showDocView(b.dataset.docView));document.querySelectorAll("[data-tpl-preview]").forEach(b=>b.onclick=()=>{tplPreviewMode=b.dataset.tplPreview;renderPreview()});
+ document.querySelectorAll("[data-doc-view]").forEach(b=>b.onclick=()=>showDocView(b.dataset.docView));
  const changeBtn=$id("changeTemplate");if(changeBtn)changeBtn.onclick=()=>{const d=$id("templateDetail");if(d)d.hidden=true;syncTemplateChrome();renderSaved();status("")};
  const uploadNewBtn=$id("uploadNewTemplate");if(uploadNewBtn)uploadNewBtn.onclick=()=>{const input=$id("templateFile");if(input)input.click()};
  syncTemplateChrome();refreshTplShipments(true);
@@ -2383,7 +2310,7 @@ function init(){
  };
  renderSaved();
 }
-window.__shiftTemplate={detectPlaceholders,autoMap,autoMapInfo,replaceText,fillXml,fmtVal,setTemplate,detectPdfLabels,extractPdfTemplate,htmlPreview,renderPreview,getTpl:()=>tpl,setPreviewMode:m=>{tplPreviewMode=m;renderPreview()}};
+window.__shiftTemplate={detectPlaceholders,autoMap,autoMapInfo,replaceText,fillXml,fmtVal,setTemplate,detectPdfLabels,extractPdfTemplate,renderPreview,getTpl:()=>tpl};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script></body></html>
